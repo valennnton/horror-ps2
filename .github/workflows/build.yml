@@ -25,7 +25,7 @@ jobs:
           make
           make install
           find /usr/local/ps2dev -name "gsKit.h"
-          find /usr/local/ps2dev -name "libgskit*"
+          find /usr/local/ps2dev -name "audsrv.h"
 
       - name: Build
         run: |
@@ -34,10 +34,12 @@ jobs:
           export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
           GSKIT_INC=$(find /usr/local/ps2dev -name "gsKit.h" | head -1 | xargs dirname)
           GSKIT_LIB=$(find /usr/local/ps2dev -name "libgskit*" | head -1 | xargs dirname)
+          AUDSRV_INC=$(find /usr/local/ps2dev -name "audsrv.h" | head -1 | xargs dirname)
+          AUDSRV_LIB=$(find /usr/local/ps2dev -name "libaudsrv*" | head -1 | xargs dirname)
           echo "GSKIT_INC=$GSKIT_INC"
-          echo "GSKIT_LIB=$GSKIT_LIB"
+          echo "AUDSRV_INC=$AUDSRV_INC"
           make clean
-          make EE_INCS="-I$PS2SDK/include -I$PS2SDK/common/include -I$GSKIT_INC -I$PS2DEV/ps2sdk/ports/include" EE_LIBS="-L$GSKIT_LIB -L$PS2DEV/ps2sdk/ports/lib -lgskit -ldmakit"
+          make EE_INCS="-I$PS2SDK/include -I$PS2SDK/common/include -I$GSKIT_INC -I$AUDSRV_INC -I$PS2DEV/ps2sdk/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2DEV/ps2sdk/ports/lib -lgskit -ldmakit -laudsrv"
 
       - name: Upload ELF
         uses: actions/upload-artifact@v4
