@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install make
         run: |
-          apt-get update
-          apt-get install -y make
+          apk update
+          apk add make
       - name: Build
         run: |
           export PS2DEV=/usr/local/ps2dev
