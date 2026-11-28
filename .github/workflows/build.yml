@@ -12,7 +12,7 @@ jobs:
       - name: Install tools
         run: |
           apk update
-          apk add make git cmake
+          apk add make git cmake pkgconf pkg-config
 
       - name: Build gsKit
         run: |
@@ -30,7 +30,7 @@ jobs:
           export PS2SDK=$PS2DEV/ps2sdk
           export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
           make clean
-          make EE_INCS="-I$PS2DEV/gsKit/include" EE_LIBS="-L$PS2DEV/gsKit/lib -lgskit -ldmakit"
+          make EE_INCS="-I$PS2DEV/ps2sdk/ports/include" EE_LIBS="-L$PS2DEV/ps2sdk/ports/lib -lgskit -ldmakit"
 
       - name: Upload ELF
         uses: actions/upload-artifact@v4
