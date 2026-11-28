@@ -1,13 +1,22 @@
 name: Build PS2
-on: [push]
+
+on: [push, pull_request]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     container: ps2dev/ps2dev:latest
     steps:
       - uses: actions/checkout@v4
-      - run: make
-      - uses: actions/upload-artifact@v4
+      - name: Build
+        run: |
+          export PS2DEV=/usr/local/ps2dev
+          export PS2SDK=$PS2DEV/ps2sdk
+          export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
+          make clean
+          make
+      - name: Upload ELF
+        uses: actions/upload-artifact@v4
         with:
           name: horror-elf
-          path: horror.elf
+          path: "*.elf"
