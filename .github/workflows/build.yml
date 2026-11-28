@@ -31,7 +31,7 @@ jobs:
           export PS2SDK=$PS2DEV/ps2sdk
           export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
           make clean
-          make EE_INCS="-I$PS2DEV/ps2sdk/ports/include" EE_LIBS="-L$PS2DEV/ps2sdk/ports/lib -lgskit -ldmakit"
+          make EE_INCS="-I$PS2SDK/include -I$PS2SDK/common/include -I$PS2DEV/ps2sdk/ports/include" EE_LIBS="-L$PS2DEV/ps2sdk/ports/lib -lgskit -ldmakit"
 
       - name: Upload ELF
         uses: actions/upload-artifact@v4
