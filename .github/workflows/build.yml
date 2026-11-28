@@ -12,13 +12,14 @@ jobs:
       - name: Install tools
         run: |
           apk update
-          apk add make git cmake pkgconf pkg-config
+          apk add make git cmake pkgconf
 
       - name: Build gsKit
         run: |
           export PS2DEV=/usr/local/ps2dev
           export PS2SDK=$PS2DEV/ps2sdk
           export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
+          export PKG_CONFIG=/usr/bin/pkgconf
           git clone https://github.com/ps2dev/gsKit.git /tmp/gsKit
           cd /tmp/gsKit
           make
