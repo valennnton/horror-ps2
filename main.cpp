@@ -18,7 +18,7 @@ int main(int argc, char *argv[]) {
 
     while(1) {
         gsKit_queue_reset(gs->CurQueue);
-        gsKit_queue_exec(gs->CurQueue);
+        gsKit_queue_exec(gs);
         gsKit_sync_flip(gs);
     }
 
