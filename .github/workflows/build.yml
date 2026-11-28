@@ -8,17 +8,30 @@ jobs:
     container: ps2dev/ps2dev:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install make
+
+      - name: Install tools
         run: |
           apk update
-          apk add make
+          apk add make git
+
+      - name: Build gsKit
+        run: |
+          export PS2DEV=/usr/local/ps2dev
+          export PS2SDK=$PS2DEV/ps2sdk
+          export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
+          git clone https://github.com/ps2dev/gsKit.git /tmp/gsKit
+          cd /tmp/gsKit
+          make
+          make install
+
       - name: Build
         run: |
           export PS2DEV=/usr/local/ps2dev
           export PS2SDK=$PS2DEV/ps2sdk
           export PATH=$PATH:$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PS2DEV/dvp/bin:$PS2SDK/bin
           make clean
-          make
+          make EE_INCS="-I$PS2DEV/gsKit/include" EE_LIBS="-L$PS2DEV/gsKit/lib -lgskit -ldmakit"
+
       - name: Upload ELF
         uses: actions/upload-artifact@v4
         with:
