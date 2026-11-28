@@ -12,7 +12,7 @@ jobs:
       - name: Install tools
         run: |
           apk update
-          apk add make git
+          apk add make git cmake
 
       - name: Build gsKit
         run: |
