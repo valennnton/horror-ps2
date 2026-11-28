@@ -12,7 +12,7 @@
 #include <libpad.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdio.h>
+#include <math.h>
 
 static char s_padBuf[256] __attribute__((aligned(64)));
 
@@ -337,7 +337,7 @@ void Player::OnGUI(GSGLOBAL* gs, GSFONTM* font, float dt)
     if (showMessage)
     {
         char buf[32];
-        snprintf(buf, sizeof(buf), "Lights %d/%d", ligthFounded, totalLights);
+        sprintf(buf, "Lights %d/%d", ligthFounded, totalLights);
         gsKit_fontm_print_scaled(gs, font, (float)(gs->Width / 2), 10.0f, 3, 0.8f, white, buf);
 
         currentTimeToDisplayMessage += dt;
