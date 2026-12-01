@@ -12,7 +12,7 @@
 #include <math.h>
 #include <gsKit.h>
 #include <gsFontM.h>   // si tu versión del SDK no lo encuentra, probá <gsToolkit.h> o <gsFont.h>
-#include "audio.h"
+#include "engine/audio.h"
 
 // ---------------------------------------------------------------------------
 // Tipos básicos (reemplazan a Vector3 de Unity)
