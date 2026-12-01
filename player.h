@@ -12,7 +12,7 @@
 #include <math.h>
 #include <gsKit.h>
 #include <gsFontM.h>   // si tu versión del SDK no lo encuentra, probá <gsToolkit.h> o <gsFont.h>
-#include <audsrv.h>
+#include "audio.h"
 
 // ---------------------------------------------------------------------------
 // Tipos básicos (reemplazan a Vector3 de Unity)
@@ -23,30 +23,6 @@ struct Vec3 {
     Vec3(float X, float Y, float Z) : x(X), y(Y), z(Z) {}
     float magnitude() const { return sqrtf(x * x + y * y + z * z); }
     bool  isZero() const { return x == 0.0f && y == 0.0f && z == 0.0f; }
-};
-
-// ---------------------------------------------------------------------------
-// Audio (reemplaza a AudioClip / AudioSource con audsrv)
-// ---------------------------------------------------------------------------
-struct Clip {
-    audsrv_adpcm_t adpcm;   // sonido ya cargado con audsrv_load_adpcm()
-    float          length;  // duración en segundos (para repetir el loop)
-    Clip() : length(0.0f) {}
-};
-
-struct AudioSource {
-    Clip* clip;
-    bool  mute;
-    bool  loop;
-    float volume;
-    bool  started;
-    float timer;
-
-    AudioSource() : clip(0), mute(false), loop(true), volume(1.0f), started(false), timer(0.0f) {}
-
-    void SetClip(Clip* c);    // cambia el clip
-    void Play();              // reproduce el clip actual ahora mismo
-    void Tick(float dt);      // mantiene el loop (se llama una vez por frame)
 };
 
 // ---------------------------------------------------------------------------
@@ -124,6 +100,7 @@ struct PlayerHooks {
 
 // Entrada del joystick ya "traducida" a lo que usaba el script original
 struct PadInput {
+    float lookX, lookY; // stick derecho (-1..1, arriba = +1): mirar
     float horizontal;   // stick izquierdo X (-1..1)
     float vertical;     // stick izquierdo Y (-1..1, arriba = +1)
     bool  interact;     // X (Cruz)       -> tecla E
@@ -132,8 +109,10 @@ struct PadInput {
     bool  flashlight;   // Cuadrado (flanco) -> tecla F
     bool  jump;         // Círculo        -> Jump
     bool  quit;         // Start (flanco) -> Escape
-    PadInput() : horizontal(0), vertical(0), interact(false), objectives(false),
-                 sprint(false), flashlight(false), jump(false), quit(false) {}
+    bool  confirm;      // X (flanco)             -> tecla S
+    bool  cancel;       // Círculo (flanco)       -> tecla N
+    PadInput() : lookX(0), lookY(0), horizontal(0), vertical(0), interact(false), objectives(false),
+                 sprint(false), flashlight(false), jump(false), quit(false), confirm(false), cancel(false) {}
 };
 
 // ---------------------------------------------------------------------------
@@ -145,7 +124,8 @@ public:
 
     void Awake();                       // inicialización previa (motor + joystick)
     void Start();                       // valores iniciales del juego
-    void Update(float dt);              // lógica de cada frame (dt en segundos)
+    void Update(float dt, const PadInput& in);   // lógica de cada frame (dt en segundos); 'in' viene de readPad()
+    void readPad(PadInput& in);         // lee el joystick UNA vez por frame y reparte la entrada
     void OnGUI(GSGLOBAL* gs, GSFONTM* font, float dt);  // HUD con gsKit
 
     void AddLight();                    // el jugador encontró una luz
@@ -155,6 +135,8 @@ public:
 
     // --- Estado "de transform" ---
     float  yaw;                         // rotación horizontal del jugador (radianes)
+    float  pitch;                       // mirar arriba/abajo (radianes)
+    float  lookSpeed;                   // velocidad de giro del stick derecho (rad/s)
 
     // --- Subsistemas (antes eran componentes de Unity) ---
     PlayerHooks    hooks;
@@ -175,7 +157,7 @@ public:
     GSTEXTURE*     handTexture;         // ya subida a la GS con gsKit_texture_upload
 
     // --- Clips ---
-    Clip *walk, *run, *lastWords, *voiceDeadWin, *audioFear;
+    PcmClip *walk, *run, *lastWords, *voiceDeadWin, *audioFear;
 
     // --- Parámetros públicos (valores por defecto del original) ---
     float minTimeToHorror;
@@ -195,8 +177,9 @@ public:
     bool  handLanternaActive;
     float chargeFlashLight;
 
+    bool   enabled;                     // Behaviour.enabled de Unity: false = no corre Update (intro del juego)
+
 private:
-    void readPad(PadInput& in);
     void initPad();
     void applyMusicVolume();
 

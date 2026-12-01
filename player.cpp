@@ -12,7 +12,6 @@
 #include <libpad.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 static char s_padBuf[256] __attribute__((aligned(64)));
 
@@ -24,50 +23,20 @@ static float RandomRange(float a, float b)
 static float MinF(float a, float b) { return a < b ? a : b; }
 
 // ===========================================================================
-// AudioSource
-// ===========================================================================
-
-// Cambia el clip y reinicia el control del loop.
-void AudioSource::SetClip(Clip* c)
-{
-    clip    = c;
-    timer   = 0.0f;
-    started = false;
-}
-
-// Dispara el sonido ahora mismo (audsrv reproduce ADPCM "one-shot").
-void AudioSource::Play()
-{
-    if (!clip) return;
-    audsrv_play_adpcm(&clip->adpcm);
-    started = true;
-    timer   = 0.0f;
-}
-
-// audsrv no tiene loop automático para ADPCM, así que lo simulamos:
-// si el sonido está en loop y no está muteado, lo relanzamos cuando termina.
-void AudioSource::Tick(float dt)
-{
-    if (mute || !loop || !clip) return;
-    timer += dt;
-    if (!started || timer >= clip->length) Play();
-}
-
-// ===========================================================================
 // Player
 // ===========================================================================
 
 Player::Player()
-    : yaw(0.0f),
+    : yaw(0.0f), pitch(0.0f), lookSpeed(2.2f),
       handTexture(0),
       walk(0), run(0), lastWords(0), voiceDeadWin(0), audioFear(0),
       minTimeToHorror(200.0f), maxTimeToHorror(300.0f),
       ligthFounded(0), life(4), haveKey(false),
-      runVelocity(6.0f),               // en Unity venía del Inspector: ajustalo
-      runView(30.0f), timeSprint(5.0f), decreaseSprint(0.5f),
-      timeToDisplayMessage(3.0f), timeToRestar(4.0f), audioMusicIncrease(0.02f),
+      runVelocity(6.0f),               // valores leídos de la escena de Unity (Inspector)
+      runView(45.0f), timeSprint(10.0f), decreaseSprint(0.5f),
+      timeToDisplayMessage(3.0f), timeToRestar(4.0f), audioMusicIncrease(0.1f),
       canScary(false), selectedItem(0), handLanternaActive(false),
-      chargeFlashLight(10.0f),
+      enabled(true), chargeFlashLight(30.0f),
       startVelocity(0.0f), startView(0.0f), timeToHorror(0.0f), currentTimeToHorror(0.0f),
       totalLights(3), curretSprint(0.0f), currentTimeToRecoverSprint(0.0f),
       currentTimeToDisplayMessage(0.0f), showMessage(false), totalImagesToShow(1),
@@ -149,10 +118,18 @@ void Player::AddHorror()
 //   4) Movimiento con el stick, correr con R1, stamina, FOV, pasos y cámara.
 //   5) Muerte, reinicio, sonido de muerte, salir con Start y linterna con Cuadrado.
 // ---------------------------------------------------------------------------
-void Player::Update(float dt)
+void Player::Update(float dt, const PadInput& in)
 {
-    PadInput in;
-    readPad(in);
+    if (!enabled) return;                       // Behaviour desactivado
+
+    // Mirar con el stick derecho (reemplaza al MouseLook de Unity)
+    if (!isDead)
+    {
+        yaw   += in.lookX * lookSpeed * dt;
+        pitch += in.lookY * lookSpeed * dt;
+        if (pitch >  1.3f) pitch =  1.3f;
+        if (pitch < -1.3f) pitch = -1.3f;
+    }
 
     // 1) Raycast de 3 unidades desde el centro de la cámara
     selectedItem = 0;
@@ -285,9 +262,6 @@ void Player::Update(float dt)
         hudFlashLight.active = false;
     }
 
-    // Mantener los loops de audio vivos
-    footsteps.Tick(dt);
-    otherSounds.Tick(dt);
 }
 
 // ---------------------------------------------------------------------------
@@ -337,7 +311,7 @@ void Player::OnGUI(GSGLOBAL* gs, GSFONTM* font, float dt)
     if (showMessage)
     {
         char buf[32];
-        sprintf(buf, "Lights %d/%d", ligthFounded, totalLights);
+        snprintf(buf, sizeof(buf), "Lights %d/%d", ligthFounded, totalLights);
         gsKit_fontm_print_scaled(gs, font, (float)(gs->Width / 2), 10.0f, 3, 0.8f, white, buf);
 
         currentTimeToDisplayMessage += dt;
@@ -373,14 +347,13 @@ void Player::OnGUI(GSGLOBAL* gs, GSFONTM* font, float dt)
 }
 
 // ---------------------------------------------------------------------------
-// applyMusicVolume: sube/baja el volumen. Con audsrv el volumen es global (0-100).
-// Si más adelante hacés streaming de música aparte, ajustá solo ese canal.
+// applyMusicVolume: sube/baja el volumen de la música (se limita a 0..1).
 // ---------------------------------------------------------------------------
 void Player::applyMusicVolume()
 {
     if (music.volume > 1.0f) music.volume = 1.0f;
     if (music.volume < 0.0f) music.volume = 0.0f;
-    audsrv_set_volume((int)(music.volume * 100.0f));
+    // el volumen lo aplica el mezclador (audio.h) a este AudioSource
 }
 
 // ---------------------------------------------------------------------------
@@ -425,6 +398,13 @@ void Player::readPad(PadInput& in)
     if (fabsf(h) < dead) h = 0.0f;
     if (fabsf(v) < dead) v = 0.0f;
 
+    float lx = ((int)b.rjoy_h - 128) / 128.0f;
+    float ly = (128 - (int)b.rjoy_v) / 128.0f;
+    if (fabsf(lx) < dead) lx = 0.0f;
+    if (fabsf(ly) < dead) ly = 0.0f;
+    in.lookX = lx;
+    in.lookY = ly;
+
     in.horizontal = h;
     in.vertical   = v;
     in.interact   = (pad & PAD_CROSS)   != 0;
@@ -433,4 +413,6 @@ void Player::readPad(PadInput& in)
     in.jump       = (pad & PAD_CIRCLE)  != 0;
     in.flashlight = (pressed & PAD_SQUARE) != 0;
     in.quit       = (pressed & PAD_START)  != 0;
+    in.confirm    = (pressed & PAD_CROSS)  != 0;
+    in.cancel     = (pressed & PAD_CIRCLE) != 0;
 }
