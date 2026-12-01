@@ -1,0 +1,1954 @@
+[
+ {
+  "source": "sharedassets0.assets",
+  "unity_id": 3,
+  "name": "logo_Intro",
+  "file": "sa0_3_logo_Intro.png",
+  "orig": [
+   1024,
+   768
+  ],
+  "size": [
+   128,
+   96
+  ],
+  "alpha": false,
+  "vram_bytes": 13312
+ },
+ {
+  "source": "sharedassets1.assets",
+  "unity_id": 3,
+  "name": "menu_chaves",
+  "file": "sa1_3_menu_chaves.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 114,
+  "name": "StarryNight_back",
+  "file": "sa3_114_StarryNight_back.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 115,
+  "name": "hand",
+  "file": "sa3_115_hand.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 116,
+  "name": "lanterna",
+  "file": "sa3_116_lanterna.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 117,
+  "name": "objetivo2Check",
+  "file": "sa3_117_objetivo2Check.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 118,
+  "name": "calcaKico",
+  "file": "sa3_118_calcaKico.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 119,
+  "name": "texture0_normal",
+  "file": "sa3_119_texture0_normal.png",
+  "orig": [
+   64,
+   64
+  ],
+  "size": [
+   64,
+   64
+  ],
+  "alpha": true,
+  "vram_bytes": 5120
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 120,
+  "name": "chair1",
+  "file": "sa3_120_chair1.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 121,
+  "name": "objetivo5Check",
+  "file": "sa3_121_objetivo5Check.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 122,
+  "name": "madrugaSkin",
+  "file": "sa3_122_madrugaSkin.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 123,
+  "name": "objetivo6Check",
+  "file": "sa3_123_objetivo6Check.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 124,
+  "name": "Path (Rocky)",
+  "file": "sa3_124_Path__Rocky_.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 125,
+  "name": "MoonShine_down",
+  "file": "sa3_125_MoonShine_down.png",
+  "orig": [
+   128,
+   128
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 126,
+  "name": "door_normal",
+  "file": "sa3_126_door_normal.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 127,
+  "name": "fogao",
+  "file": "sa3_127_fogao.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 128,
+  "name": "skinBarriga",
+  "file": "sa3_128_skinBarriga.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 129,
+  "name": "vaso",
+  "file": "sa3_129_vaso.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 130,
+  "name": "LightmapNear-2",
+  "file": "sa3_130_LightmapNear-2.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 131,
+  "name": "Flashlight",
+  "file": "sa3_131_Flashlight.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 132,
+  "name": "bujao",
+  "file": "sa3_132_bujao.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 133,
+  "name": "pia_cozinha",
+  "file": "sa3_133_pia_cozinha.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 134,
+  "name": "cloth2",
+  "file": "sa3_134_cloth2.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 135,
+  "name": "LightmapFar-0",
+  "file": "sa3_135_LightmapFar-0.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 136,
+  "name": "StarryNight_up",
+  "file": "sa3_136_StarryNight_up.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 137,
+  "name": "quadro2",
+  "file": "sa3_137_quadro2.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 138,
+  "name": "flameB",
+  "file": "sa3_138_flameB.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 139,
+  "name": "Cliff (Sandstone)",
+  "file": "sa3_139_Cliff__Sandstone_.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 140,
+  "name": "MoonShine_back",
+  "file": "sa3_140_MoonShine_back.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 141,
+  "name": "heart",
+  "file": "sa3_141_heart.png",
+  "orig": [
+   128,
+   256
+  ],
+  "size": [
+   64,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 142,
+  "name": "cortina",
+  "file": "sa3_142_cortina.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 143,
+  "name": "closet1",
+  "file": "sa3_143_closet1.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 144,
+  "name": "LightmapFar-1",
+  "file": "sa3_144_LightmapFar-1.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 145,
+  "name": "WhiteFlowers",
+  "file": "sa3_145_WhiteFlowers.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 146,
+  "name": "quadro",
+  "file": "sa3_146_quadro.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 147,
+  "name": "couch1",
+  "file": "sa3_147_couch1.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 148,
+  "name": "LightmapFar-2",
+  "file": "sa3_148_LightmapFar-2.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 149,
+  "name": "material_2",
+  "file": "sa3_149_material_2.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 150,
+  "name": "bandeiras",
+  "file": "sa3_150_bandeiras.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 151,
+  "name": "MoonShine_front",
+  "file": "sa3_151_MoonShine_front.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 152,
+  "name": "pilha",
+  "file": "sa3_152_pilha.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 153,
+  "name": "camisa",
+  "file": "sa3_153_camisa.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 154,
+  "name": "couch1-2",
+  "file": "sa3_154_couch1-2.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 155,
+  "name": "pia_cozinha_normal",
+  "file": "sa3_155_pia_cozinha_normal.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 156,
+  "name": "quadro4",
+  "file": "sa3_156_quadro4.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 157,
+  "name": "objetivo4Check",
+  "file": "sa3_157_objetivo4Check.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 158,
+  "name": "quadro3",
+  "file": "sa3_158_quadro3.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 159,
+  "name": "smokepuff1",
+  "file": "sa3_159_smokepuff1.png",
+  "orig": [
+   64,
+   64
+  ],
+  "size": [
+   64,
+   64
+  ],
+  "alpha": false,
+  "vram_bytes": 5120
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 160,
+  "name": "MoonShine_left",
+  "file": "sa3_160_MoonShine_left.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 161,
+  "name": "piso5",
+  "file": "sa3_161_piso5.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 162,
+  "name": "marreta Bionica",
+  "file": "sa3_162_marreta_Bionica.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 163,
+  "name": "chave",
+  "file": "sa3_163_chave.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 164,
+  "name": "cama",
+  "file": "sa3_164_cama.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 165,
+  "name": "camisaChaves",
+  "file": "sa3_165_camisaChaves.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 166,
+  "name": "laternaHudBG",
+  "file": "sa3_166_laternaHudBG.png",
+  "orig": [
+   128,
+   256
+  ],
+  "size": [
+   64,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 167,
+  "name": "piso1",
+  "file": "sa3_167_piso1.png",
+  "orig": [
+   256,
+   512
+  ],
+  "size": [
+   64,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 168,
+  "name": "piso9",
+  "file": "sa3_168_piso9.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 169,
+  "name": "pia",
+  "file": "sa3_169_pia.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 170,
+  "name": "piso6",
+  "file": "sa3_170_piso6.png",
+  "orig": [
+   256,
+   128
+  ],
+  "size": [
+   128,
+   64
+  ],
+  "alpha": false,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 171,
+  "name": "objetivo1Check",
+  "file": "sa3_171_objetivo1Check.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 172,
+  "name": "LightmapNear-1",
+  "file": "sa3_172_LightmapNear-1.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 173,
+  "name": "LightmapNear-0",
+  "file": "sa3_173_LightmapNear-0.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 174,
+  "name": "Fern",
+  "file": "sa3_174_Fern.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 175,
+  "name": "tv",
+  "file": "sa3_175_tv.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 176,
+  "name": "tv_normal",
+  "file": "sa3_176_tv_normal.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 177,
+  "name": "travesseiro",
+  "file": "sa3_177_travesseiro.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 178,
+  "name": "MoonShine_up",
+  "file": "sa3_178_MoonShine_up.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 179,
+  "name": "armario2",
+  "file": "sa3_179_armario2.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 180,
+  "name": "texture2_normal",
+  "file": "sa3_180_texture2_normal.png",
+  "orig": [
+   128,
+   128
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 181,
+  "name": "Sand (with pebbles)",
+  "file": "sa3_181_Sand__with_pebbles_.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 182,
+  "name": "jeans_texture",
+  "file": "sa3_182_jeans_texture.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 183,
+  "name": "calefacao",
+  "file": "sa3_183_calefacao.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 184,
+  "name": "objetivo3Check",
+  "file": "sa3_184_objetivo3Check.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 185,
+  "name": "table3",
+  "file": "sa3_185_table3.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 186,
+  "name": "Waterbump",
+  "file": "sa3_186_Waterbump.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 187,
+  "name": "fonte",
+  "file": "sa3_187_fonte.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 188,
+  "name": "muro",
+  "file": "sa3_188_muro.png",
+  "orig": [
+   256,
+   128
+  ],
+  "size": [
+   128,
+   64
+  ],
+  "alpha": true,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 189,
+  "name": "DawnDusk_up",
+  "file": "sa3_189_DawnDusk_up.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 190,
+  "name": "table1",
+  "file": "sa3_190_table1.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 191,
+  "name": "attack",
+  "file": "sa3_191_attack.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 192,
+  "name": "chavesSkin",
+  "file": "sa3_192_chavesSkin.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 193,
+  "name": "door",
+  "file": "sa3_193_door.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 194,
+  "name": "chapeu kico",
+  "file": "sa3_194_chapeu_kico.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 195,
+  "name": "escoba6hilosespecial",
+  "file": "sa3_195_escoba6hilosespecial.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 196,
+  "name": "StarryNight_down",
+  "file": "sa3_196_StarryNight_down.png",
+  "orig": [
+   128,
+   128
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 197,
+  "name": "piso7",
+  "file": "sa3_197_piso7.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 198,
+  "name": "vaso_planta",
+  "file": "sa3_198_vaso_planta.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 199,
+  "name": "concreto 1",
+  "file": "sa3_199_concreto_1.png",
+  "orig": [
+   512,
+   256
+  ],
+  "size": [
+   128,
+   64
+  ],
+  "alpha": false,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 200,
+  "name": "jeans_texture_barriga",
+  "file": "sa3_200_jeans_texture_barriga.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 201,
+  "name": "couch2",
+  "file": "sa3_201_couch2.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 202,
+  "name": "woodBox",
+  "file": "sa3_202_woodBox.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 203,
+  "name": "kikoSkin",
+  "file": "sa3_203_kikoSkin.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 204,
+  "name": "sangue",
+  "file": "sa3_204_sangue.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 205,
+  "name": "Water fallback",
+  "file": "sa3_205_Water_fallback.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 206,
+  "name": "StarryNight_left",
+  "file": "sa3_206_StarryNight_left.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 207,
+  "name": "Metal_Corrogated_Shiny",
+  "file": "sa3_207_Metal_Corrogated_Shiny.png",
+  "orig": [
+   128,
+   128
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 208,
+  "name": "escada",
+  "file": "sa3_208_escada.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 209,
+  "name": "papel_objetivos",
+  "file": "sa3_209_papel_objetivos.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 210,
+  "name": "chaves-chiquinha",
+  "file": "sa3_210_chaves-chiquinha.png",
+  "orig": [
+   128,
+   256
+  ],
+  "size": [
+   64,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 211,
+  "name": "container padr\u00e3o",
+  "file": "sa3_211_container_padr\u00e3o.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 212,
+  "name": "hand-texture",
+  "file": "sa3_212_hand-texture.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 213,
+  "name": "lanternaNormal",
+  "file": "sa3_213_lanternaNormal.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 214,
+  "name": "MoonShine_right",
+  "file": "sa3_214_MoonShine_right.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 215,
+  "name": "bolaQuadrada",
+  "file": "sa3_215_bolaQuadrada.png",
+  "orig": [
+   1024,
+   1024
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 216,
+  "name": "StarryNight_front",
+  "file": "sa3_216_StarryNight_front.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 217,
+  "name": "table2",
+  "file": "sa3_217_table2.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 218,
+  "name": "window",
+  "file": "sa3_218_window.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 219,
+  "name": "Cliff (Layered Rock)Normal",
+  "file": "sa3_219_Cliff__Layered_Rock_Normal.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 220,
+  "name": "calcaChaves",
+  "file": "sa3_220_calcaChaves.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 221,
+  "name": "container padr\u00e3o 1",
+  "file": "sa3_221_container_padr\u00e3o_1.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 222,
+  "name": "StarryNight_right",
+  "file": "sa3_222_StarryNight_right.png",
+  "orig": [
+   512,
+   512
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 223,
+  "name": "shirt_texture_seu_barriga",
+  "file": "sa3_223_shirt_texture_seu_barriga.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 224,
+  "name": "Fencing_Metal_Straight_",
+  "file": "sa3_224_Fencing_Metal_Straight_.png",
+  "orig": [
+   256,
+   128
+  ],
+  "size": [
+   128,
+   64
+  ],
+  "alpha": true,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 225,
+  "name": "_03_-_Default1",
+  "file": "sa3_225__03_-_Default1.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 226,
+  "name": "cloth",
+  "file": "sa3_226_cloth.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 227,
+  "name": "piso8",
+  "file": "sa3_227_piso8.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 228,
+  "name": "tapete",
+  "file": "sa3_228_tapete.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 229,
+  "name": "piso1_nromal",
+  "file": "sa3_229_piso1_nromal.png",
+  "orig": [
+   256,
+   512
+  ],
+  "size": [
+   64,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 9216
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 230,
+  "name": "piso2",
+  "file": "sa3_230_piso2.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 231,
+  "name": "blusaKico",
+  "file": "sa3_231_blusaKico.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets3.assets",
+  "unity_id": 232,
+  "name": "tanque",
+  "file": "sa3_232_tanque.png",
+  "orig": [
+   256,
+   256
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": false,
+  "vram_bytes": 17408
+ },
+ {
+  "source": "sharedassets4.assets",
+  "unity_id": 3,
+  "name": "sandman",
+  "file": "sa4_3_sandman.png",
+  "orig": [
+   128,
+   128
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "alpha": true,
+  "vram_bytes": 17408
+ }
+]
