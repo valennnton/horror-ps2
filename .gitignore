@@ -1,0 +1,8 @@
+# Assets originales del juego: NO subir si no tenés permiso del autor (personajes/imágenes de Chaves = Televisa)
+meshes/
+textures/
+level*.json
+audio/
+*.lvl
+*.elf
+*.o
