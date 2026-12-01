@@ -1,0 +1,5345 @@
+{
+ "sharedassets0.assets:4": {
+  "name": "SimplePlane",
+  "file": "sa0_4.msh",
+  "verts": 4,
+  "tris": 2,
+  "submeshes": 1,
+  "center": [
+   0.5,
+   0.5,
+   0.0
+  ],
+  "radius": 0.7071
+ },
+ "sharedassets3.assets:233": {
+  "name": "MarugaRorkimaruMesh_001",
+  "file": "sa3_233.msh",
+  "verts": 158,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   -0.0133,
+   0.1764,
+   4.6562
+  ],
+  "radius": 0.3855
+ },
+ "sharedassets3.assets:234": {
+  "name": "Cube",
+  "file": "sa3_234.msh",
+  "verts": 150,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0022,
+   0.0022,
+   0.0
+  ],
+  "radius": 0.5038
+ },
+ "sharedassets3.assets:235": {
+  "name": "SketchUp",
+  "file": "sa3_235.msh",
+  "verts": 484,
+  "tris": 388,
+  "submeshes": 1,
+  "center": [
+   0.0802,
+   0.1732,
+   0.8366
+  ],
+  "radius": 1.3982
+ },
+ "sharedassets3.assets:236": {
+  "name": "Cylinder",
+  "file": "sa3_236.msh",
+  "verts": 530,
+  "tris": 504,
+  "submeshes": 2,
+  "center": [
+   -0.3772,
+   0.1778,
+   0.0094
+  ],
+  "radius": 0.5924
+ },
+ "sharedassets3.assets:237": {
+  "name": "Cube",
+  "file": "sa3_237.msh",
+  "verts": 63,
+  "tris": 124,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.1744,
+   0.0
+  ],
+  "radius": 0.3073
+ },
+ "sharedassets3.assets:238": {
+  "name": "Television_014",
+  "file": "sa3_238.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:239": {
+  "name": "MarugaClassicShoes_gameMesh",
+  "file": "sa3_239.msh",
+  "verts": 558,
+  "tris": 728,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.1813,
+   0.1547
+  ],
+  "radius": 0.5093
+ },
+ "sharedassets3.assets:240": {
+  "name": "Cylinder",
+  "file": "sa3_240.msh",
+  "verts": 534,
+  "tris": 712,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.5474
+  ],
+  "radius": 0.6524
+ },
+ "sharedassets3.assets:241": {
+  "name": "MarugaClassicShoes_gameMesh",
+  "file": "sa3_241.msh",
+  "verts": 558,
+  "tris": 728,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.1813,
+   0.1547
+  ],
+  "radius": 0.5093
+ },
+ "sharedassets3.assets:242": {
+  "name": "Cube",
+  "file": "sa3_242.msh",
+  "verts": 795,
+  "tris": 1112,
+  "submeshes": 1,
+  "center": [
+   0.0473,
+   -0.2121,
+   0.0119
+  ],
+  "radius": 1.0047
+ },
+ "sharedassets3.assets:243": {
+  "name": "SketchUp",
+  "file": "sa3_243.msh",
+  "verts": 32,
+  "tris": 32,
+  "submeshes": 1,
+  "center": [
+   -0.665,
+   0.665,
+   0.66
+  ],
+  "radius": 1.1489
+ },
+ "sharedassets3.assets:244": {
+  "name": "polySurface1",
+  "file": "sa3_244.msh",
+  "verts": 40,
+  "tris": 20,
+  "submeshes": 1,
+  "center": [
+   -0.0056,
+   0.1719,
+   -0.0085
+  ],
+  "radius": 0.2701
+ },
+ "sharedassets3.assets:245": {
+  "name": "Seu_barrigashirt_mediumMesh",
+  "file": "sa3_245.msh",
+  "verts": 7316,
+  "tris": 12775,
+  "submeshes": 1,
+  "center": [
+   0.0009,
+   0.0768,
+   3.496
+  ],
+  "radius": 1.9645
+ },
+ "sharedassets3.assets:246": {
+  "name": "Cube_035",
+  "file": "sa3_246.msh",
+  "verts": 6,
+  "tris": 4,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 10.3923
+ },
+ "sharedassets3.assets:247": {
+  "name": "mesh1",
+  "file": "sa3_247.msh",
+  "verts": 184,
+  "tris": 64,
+  "submeshes": 1,
+  "center": [
+   1.0994,
+   0.1365,
+   2.191
+  ],
+  "radius": 0.0524
+ },
+ "sharedassets3.assets:248": {
+  "name": "Cube",
+  "file": "sa3_248.msh",
+  "verts": 108,
+  "tris": 216,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   -0.0942,
+   0.0
+  ],
+  "radius": 0.8711
+ },
+ "sharedassets3.assets:249": {
+  "name": "Cube",
+  "file": "sa3_249.msh",
+  "verts": 558,
+  "tris": 458,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.8374
+  ],
+  "radius": 1.0446
+ },
+ "sharedassets3.assets:250": {
+  "name": "Cube_001",
+  "file": "sa3_250.msh",
+  "verts": 223,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -1.8454
+  ],
+  "radius": 3.4231
+ },
+ "sharedassets3.assets:251": {
+  "name": "ID137",
+  "file": "sa3_251.msh",
+  "verts": 82,
+  "tris": 76,
+  "submeshes": 1,
+  "center": [
+   0.0214,
+   0.1752,
+   1.8303
+  ],
+  "radius": 0.3502
+ },
+ "sharedassets3.assets:252": {
+  "name": "Bush7",
+  "file": "sa3_252.msh",
+  "verts": 543,
+  "tris": 360,
+  "submeshes": 1,
+  "center": [
+   0.0043,
+   0.1796,
+   0.0
+  ],
+  "radius": 0.2083
+ },
+ "sharedassets3.assets:253": {
+  "name": "MarugaTshirt_shortsleeves_gameMesh",
+  "file": "sa3_253.msh",
+  "verts": 389,
+  "tris": 432,
+  "submeshes": 1,
+  "center": [
+   0.0214,
+   0.1305,
+   3.3314
+  ],
+  "radius": 1.7726
+ },
+ "sharedassets3.assets:254": {
+  "name": "MarugaTshirt_shortsleeves_gameMesh",
+  "file": "sa3_254.msh",
+  "verts": 207,
+  "tris": 320,
+  "submeshes": 1,
+  "center": [
+   0.0168,
+   0.1815,
+   3.3314
+  ],
+  "radius": 0.9057
+ },
+ "sharedassets3.assets:255": {
+  "name": "ID15",
+  "file": "sa3_255.msh",
+  "verts": 8,
+  "tris": 8,
+  "submeshes": 1,
+  "center": [
+   -1.33,
+   0.665,
+   0.66
+  ],
+  "radius": 0.9369
+ },
+ "sharedassets3.assets:256": {
+  "name": "Seu_barrigaJeans_MediumMesh",
+  "file": "sa3_256.msh",
+  "verts": 1206,
+  "tris": 1964,
+  "submeshes": 1,
+  "center": [
+   -0.0006,
+   0.1429,
+   1.5607
+  ],
+  "radius": 1.3959
+ },
+ "sharedassets3.assets:257": {
+  "name": "mesh2",
+  "file": "sa3_257.msh",
+  "verts": 208,
+  "tris": 72,
+  "submeshes": 1,
+  "center": [
+   1.1787,
+   0.0865,
+   2.1471
+  ],
+  "radius": 0.0834
+ },
+ "sharedassets3.assets:258": {
+  "name": "MarugaClassicShoes_gameMesh",
+  "file": "sa3_258.msh",
+  "verts": 558,
+  "tris": 728,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.1813,
+   0.1547
+  ],
+  "radius": 0.5093
+ },
+ "sharedassets3.assets:259": {
+  "name": "ID145",
+  "file": "sa3_259.msh",
+  "verts": 50,
+  "tris": 40,
+  "submeshes": 1,
+  "center": [
+   0.0214,
+   0.1752,
+   1.7963
+  ],
+  "radius": 0.3364
+ },
+ "sharedassets3.assets:260": {
+  "name": "Cube_032",
+  "file": "sa3_260.msh",
+  "verts": 607,
+  "tris": 572,
+  "submeshes": 1,
+  "center": [
+   -0.1369,
+   0.0,
+   0.0
+  ],
+  "radius": 0.9517
+ },
+ "sharedassets3.assets:261": {
+  "name": "MarugaJeans_GameMesh",
+  "file": "sa3_261.msh",
+  "verts": 367,
+  "tris": 486,
+  "submeshes": 1,
+  "center": [
+   -0.0052,
+   0.1807,
+   1.8975
+  ],
+  "radius": 0.9522
+ },
+ "sharedassets3.assets:262": {
+  "name": "MarugaJeans_GameMesh",
+  "file": "sa3_262.msh",
+  "verts": 269,
+  "tris": 342,
+  "submeshes": 1,
+  "center": [
+   0.001,
+   0.1775,
+   1.9536
+  ],
+  "radius": 0.9196
+ },
+ "sharedassets3.assets:263": {
+  "name": "ID28",
+  "file": "sa3_263.msh",
+  "verts": 8,
+  "tris": 8,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.665,
+   0.66
+  ],
+  "radius": 0.9369
+ },
+ "sharedassets3.assets:264": {
+  "name": "Seu_barrigaClassicShoes_gameMesh",
+  "file": "sa3_264.msh",
+  "verts": 560,
+  "tris": 728,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.1832,
+   0.1612
+  ],
+  "radius": 0.5323
+ },
+ "sharedassets3.assets:265": {
+  "name": "mesh3",
+  "file": "sa3_265.msh",
+  "verts": 336,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   1.2242,
+   0.1053,
+   2.1738
+  ],
+  "radius": 0.1104
+ },
+ "sharedassets3.assets:266": {
+  "name": "MarugaTshirt_shortsleeves_gameMesh",
+  "file": "sa3_266.msh",
+  "verts": 225,
+  "tris": 320,
+  "submeshes": 1,
+  "center": [
+   0.0168,
+   0.1815,
+   3.3314
+  ],
+  "radius": 0.9057
+ },
+ "sharedassets3.assets:267": {
+  "name": "ID153",
+  "file": "sa3_267.msh",
+  "verts": 48,
+  "tris": 32,
+  "submeshes": 2,
+  "center": [
+   0.0592,
+   -0.7776,
+   0.5355
+  ],
+  "radius": 0.1217
+ },
+ "sharedassets3.assets:268": {
+  "name": "Cube_031",
+  "file": "sa3_268.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:269": {
+  "name": "MarugaRorkimaruMesh",
+  "file": "sa3_269.msh",
+  "verts": 1190,
+  "tris": 1580,
+  "submeshes": 2,
+  "center": [
+   -0.0,
+   0.1878,
+   2.4089
+  ],
+  "radius": 2.6168
+ },
+ "sharedassets3.assets:270": {
+  "name": "MarugaRorkimaruMesh",
+  "file": "sa3_270.msh",
+  "verts": 1293,
+  "tris": 1688,
+  "submeshes": 2,
+  "center": [
+   -0.0,
+   0.1781,
+   2.4447
+  ],
+  "radius": 2.5982
+ },
+ "sharedassets3.assets:271": {
+  "name": "ID36",
+  "file": "sa3_271.msh",
+  "verts": 20,
+  "tris": 10,
+  "submeshes": 1,
+  "center": [
+   -0.6613,
+   0.6586,
+   1.285
+  ],
+  "radius": 0.7009
+ },
+ "sharedassets3.assets:272": {
+  "name": "Seu_barrigaascottkMesh",
+  "file": "sa3_272.msh",
+  "verts": 2403,
+  "tris": 3534,
+  "submeshes": 1,
+  "center": [
+   -0.0017,
+   0.1082,
+   2.515
+  ],
+  "radius": 2.7839
+ },
+ "sharedassets3.assets:273": {
+  "name": "mesh4",
+  "file": "sa3_273.msh",
+  "verts": 344,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   1.1957,
+   0.1945,
+   2.1729
+  ],
+  "radius": 0.0956
+ },
+ "sharedassets3.assets:274": {
+  "name": "waterPlaneMesh",
+  "file": "sa3_274.msh",
+  "verts": 57,
+  "tris": 80,
+  "submeshes": 1,
+  "center": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 1.0
+ },
+ "sharedassets3.assets:275": {
+  "name": "MarugaJeans_GameMesh",
+  "file": "sa3_275.msh",
+  "verts": 367,
+  "tris": 486,
+  "submeshes": 1,
+  "center": [
+   0.0013,
+   0.2347,
+   1.5233
+  ],
+  "radius": 1.2932
+ },
+ "sharedassets3.assets:276": {
+  "name": "ID161",
+  "file": "sa3_276.msh",
+  "verts": 40,
+  "tris": 20,
+  "submeshes": 2,
+  "center": [
+   0.0583,
+   -0.7764,
+   0.5513
+  ],
+  "radius": 0.1128
+ },
+ "sharedassets3.assets:277": {
+  "name": "Cube_030",
+  "file": "sa3_277.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:278": {
+  "name": "ID44",
+  "file": "sa3_278.msh",
+  "verts": 20,
+  "tris": 10,
+  "submeshes": 1,
+  "center": [
+   -0.6568,
+   1.295,
+   0.6626
+  ],
+  "radius": 0.7009
+ },
+ "sharedassets3.assets:279": {
+  "name": "mesh5",
+  "file": "sa3_279.msh",
+  "verts": 344,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   1.2198,
+   0.1685,
+   2.1759
+  ],
+  "radius": 0.1108
+ },
+ "sharedassets3.assets:280": {
+  "name": "MarugaRorkimaruMesh",
+  "file": "sa3_280.msh",
+  "verts": 1242,
+  "tris": 1620,
+  "submeshes": 2,
+  "center": [
+   -0.0,
+   0.1878,
+   2.4447
+  ],
+  "radius": 2.5982
+ },
+ "sharedassets3.assets:281": {
+  "name": "ID169",
+  "file": "sa3_281.msh",
+  "verts": 8,
+  "tris": 4,
+  "submeshes": 1,
+  "center": [
+   0.0592,
+   -0.8484,
+   0.5355
+  ],
+  "radius": 0.0989
+ },
+ "sharedassets3.assets:282": {
+  "name": "Chair_015",
+  "file": "sa3_282.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:283": {
+  "name": "ID52",
+  "file": "sa3_283.msh",
+  "verts": 20,
+  "tris": 10,
+  "submeshes": 1,
+  "center": [
+   -1.295,
+   0.6568,
+   0.6605
+  ],
+  "radius": 0.6938
+ },
+ "sharedassets3.assets:284": {
+  "name": "mesh6",
+  "file": "sa3_284.msh",
+  "verts": 332,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   1.2274,
+   0.1411,
+   2.1727
+  ],
+  "radius": 0.1162
+ },
+ "sharedassets3.assets:285": {
+  "name": "ID177",
+  "file": "sa3_285.msh",
+  "verts": 96,
+  "tris": 96,
+  "submeshes": 2,
+  "center": [
+   0.0773,
+   0.3516,
+   0.4015
+  ],
+  "radius": 0.4568
+ },
+ "sharedassets3.assets:286": {
+  "name": "Cube_029",
+  "file": "sa3_286.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:287": {
+  "name": "ID60",
+  "file": "sa3_287.msh",
+  "verts": 20,
+  "tris": 10,
+  "submeshes": 1,
+  "center": [
+   -0.6604,
+   0.035,
+   0.6609
+  ],
+  "radius": 0.6938
+ },
+ "sharedassets3.assets:288": {
+  "name": "mesh7",
+  "file": "sa3_288.msh",
+  "verts": 30,
+  "tris": 12,
+  "submeshes": 1,
+  "center": [
+   1.091,
+   0.1804,
+   2.1886
+  ],
+  "radius": 0.0125
+ },
+ "sharedassets3.assets:289": {
+  "name": "ID185",
+  "file": "sa3_289.msh",
+  "verts": 24,
+  "tris": 22,
+  "submeshes": 1,
+  "center": [
+   0.534,
+   0.3516,
+   0.4015
+  ],
+  "radius": 0.0118
+ },
+ "sharedassets3.assets:290": {
+  "name": "Cube_028",
+  "file": "sa3_290.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:291": {
+  "name": "ID68",
+  "file": "sa3_291.msh",
+  "verts": 20,
+  "tris": 10,
+  "submeshes": 1,
+  "center": [
+   -0.035,
+   0.6598,
+   0.6593
+  ],
+  "radius": 0.7009
+ },
+ "sharedassets3.assets:292": {
+  "name": "mesh8",
+  "file": "sa3_292.msh",
+  "verts": 706,
+  "tris": 236,
+  "submeshes": 1,
+  "center": [
+   0.8579,
+   0.1406,
+   2.1851
+  ],
+  "radius": 0.2159
+ },
+ "sharedassets3.assets:293": {
+  "name": "ID191",
+  "file": "sa3_293.msh",
+  "verts": 154,
+  "tris": 96,
+  "submeshes": 2,
+  "center": [
+   0.5948,
+   0.7799,
+   0.7825
+  ],
+  "radius": 0.0354
+ },
+ "sharedassets3.assets:294": {
+  "name": "Cube_027",
+  "file": "sa3_294.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:295": {
+  "name": "ID76",
+  "file": "sa3_295.msh",
+  "verts": 20,
+  "tris": 10,
+  "submeshes": 1,
+  "center": [
+   -0.6567,
+   0.6604,
+   0.035
+  ],
+  "radius": 0.7009
+ },
+ "sharedassets3.assets:296": {
+  "name": "mesh9",
+  "file": "sa3_296.msh",
+  "verts": 634,
+  "tris": 212,
+  "submeshes": 1,
+  "center": [
+   0.8805,
+   0.1118,
+   2.2002
+  ],
+  "radius": 0.2078
+ },
+ "sharedassets3.assets:297": {
+  "name": "ID199",
+  "file": "sa3_297.msh",
+  "verts": 192,
+  "tris": 96,
+  "submeshes": 2,
+  "center": [
+   0.5948,
+   0.7799,
+   0.801
+  ],
+  "radius": 0.0393
+ },
+ "sharedassets3.assets:298": {
+  "name": "Table1_007",
+  "file": "sa3_298.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.4332,
+   0.2944,
+   1.5583
+  ],
+  "radius": 3.6318
+ },
+ "sharedassets3.assets:299": {
+  "name": "mesh10",
+  "file": "sa3_299.msh",
+  "verts": 854,
+  "tris": 286,
+  "submeshes": 1,
+  "center": [
+   -0.1177,
+   0.0154,
+   0.4096
+  ],
+  "radius": 0.3538
+ },
+ "sharedassets3.assets:300": {
+  "name": "ID209",
+  "file": "sa3_300.msh",
+  "verts": 48,
+  "tris": 44,
+  "submeshes": 2,
+  "center": [
+   0.5948,
+   0.7799,
+   0.8195
+  ],
+  "radius": 0.0071
+ },
+ "sharedassets3.assets:301": {
+  "name": "mesh11",
+  "file": "sa3_301.msh",
+  "verts": 506,
+  "tris": 170,
+  "submeshes": 1,
+  "center": [
+   -0.1572,
+   0.0268,
+   0.3858
+  ],
+  "radius": 0.3224
+ },
+ "sharedassets3.assets:302": {
+  "name": "ID222",
+  "file": "sa3_302.msh",
+  "verts": 144,
+  "tris": 140,
+  "submeshes": 1,
+  "center": [
+   0.5771,
+   0.7836,
+   0.8125
+  ],
+  "radius": 0.0406
+ },
+ "sharedassets3.assets:303": {
+  "name": "mesh12",
+  "file": "sa3_303.msh",
+  "verts": 114,
+  "tris": 38,
+  "submeshes": 1,
+  "center": [
+   -0.1504,
+   -0.0595,
+   0.743
+  ],
+  "radius": 0.0372
+ },
+ "sharedassets3.assets:304": {
+  "name": "ID228",
+  "file": "sa3_304.msh",
+  "verts": 24,
+  "tris": 22,
+  "submeshes": 1,
+  "center": [
+   0.5397,
+   0.7836,
+   0.8125
+  ],
+  "radius": 0.0153
+ },
+ "sharedassets3.assets:305": {
+  "name": "mesh13",
+  "file": "sa3_305.msh",
+  "verts": 1524,
+  "tris": 510,
+  "submeshes": 1,
+  "center": [
+   0.1559,
+   0.013,
+   1.1126
+  ],
+  "radius": 0.378
+ },
+ "sharedassets3.assets:306": {
+  "name": "ID234",
+  "file": "sa3_306.msh",
+  "verts": 4,
+  "tris": 2,
+  "submeshes": 1,
+  "center": [
+   0.0802,
+   0.1732,
+   0.0
+  ],
+  "radius": 1.1203
+ },
+ "sharedassets3.assets:307": {
+  "name": "table2_007",
+  "file": "sa3_307.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -0.8685
+  ],
+  "radius": 2.727
+ },
+ "sharedassets3.assets:308": {
+  "name": "mesh14",
+  "file": "sa3_308.msh",
+  "verts": 1524,
+  "tris": 510,
+  "submeshes": 1,
+  "center": [
+   -0.1557,
+   0.0127,
+   1.1129
+  ],
+  "radius": 0.378
+ },
+ "sharedassets3.assets:309": {
+  "name": "ID240",
+  "file": "sa3_309.msh",
+  "verts": 192,
+  "tris": 96,
+  "submeshes": 1,
+  "center": [
+   0.5368,
+   0.3516,
+   0.4015
+  ],
+  "radius": 0.0122
+ },
+ "sharedassets3.assets:310": {
+  "name": "Chair_014",
+  "file": "sa3_310.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:311": {
+  "name": "mesh15",
+  "file": "sa3_311.msh",
+  "verts": 2403,
+  "tris": 804,
+  "submeshes": 1,
+  "center": [
+   0.1024,
+   0.038,
+   1.5289
+  ],
+  "radius": 0.1848
+ },
+ "sharedassets3.assets:312": {
+  "name": "ID248",
+  "file": "sa3_312.msh",
+  "verts": 24,
+  "tris": 22,
+  "submeshes": 1,
+  "center": [
+   0.5948,
+   0.7799,
+   0.5153
+  ],
+  "radius": 0.0551
+ },
+ "sharedassets3.assets:313": {
+  "name": "Chair_013",
+  "file": "sa3_313.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:314": {
+  "name": "mesh16",
+  "file": "sa3_314.msh",
+  "verts": 2392,
+  "tris": 802,
+  "submeshes": 1,
+  "center": [
+   -0.1024,
+   0.038,
+   1.5289
+  ],
+  "radius": 0.1848
+ },
+ "sharedassets3.assets:315": {
+  "name": "ID254",
+  "file": "sa3_315.msh",
+  "verts": 192,
+  "tris": 96,
+  "submeshes": 2,
+  "center": [
+   0.5948,
+   0.7799,
+   0.6489
+  ],
+  "radius": 0.1445
+ },
+ "sharedassets3.assets:316": {
+  "name": "Comoda_005",
+  "file": "sa3_316.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:317": {
+  "name": "mesh17",
+  "file": "sa3_317.msh",
+  "verts": 1686,
+  "tris": 562,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.065,
+   1.5514
+  ],
+  "radius": 0.1086
+ },
+ "sharedassets3.assets:318": {
+  "name": "Comoda_004",
+  "file": "sa3_318.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:319": {
+  "name": "mesh18",
+  "file": "sa3_319.msh",
+  "verts": 842,
+  "tris": 282,
+  "submeshes": 1,
+  "center": [
+   0.1179,
+   0.0157,
+   0.4093
+  ],
+  "radius": 0.3538
+ },
+ "sharedassets3.assets:320": {
+  "name": "Comoda_003",
+  "file": "sa3_320.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:321": {
+  "name": "mesh19",
+  "file": "sa3_321.msh",
+  "verts": 510,
+  "tris": 170,
+  "submeshes": 1,
+  "center": [
+   0.1573,
+   0.0271,
+   0.3855
+  ],
+  "radius": 0.3224
+ },
+ "sharedassets3.assets:322": {
+  "name": "Comoda_002",
+  "file": "sa3_322.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:323": {
+  "name": "mesh20",
+  "file": "sa3_323.msh",
+  "verts": 114,
+  "tris": 38,
+  "submeshes": 1,
+  "center": [
+   0.1504,
+   -0.0589,
+   0.7427
+  ],
+  "radius": 0.0371
+ },
+ "sharedassets3.assets:324": {
+  "name": "closet1_005",
+  "file": "sa3_324.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:325": {
+  "name": "mesh21",
+  "file": "sa3_325.msh",
+  "verts": 2607,
+  "tris": 880,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0114,
+   2.5632
+  ],
+  "radius": 0.1868
+ },
+ "sharedassets3.assets:326": {
+  "name": "mesh22",
+  "file": "sa3_326.msh",
+  "verts": 3,
+  "tris": 1,
+  "submeshes": 1,
+  "center": [
+   0.0912,
+   -0.0232,
+   2.5053
+  ],
+  "radius": 0.0108
+ },
+ "sharedassets3.assets:327": {
+  "name": "Comoda",
+  "file": "sa3_327.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:328": {
+  "name": "mesh23",
+  "file": "sa3_328.msh",
+  "verts": 3,
+  "tris": 1,
+  "submeshes": 1,
+  "center": [
+   -0.0912,
+   -0.0232,
+   2.5053
+  ],
+  "radius": 0.0108
+ },
+ "sharedassets3.assets:329": {
+  "name": "table2_006",
+  "file": "sa3_329.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -1.1991
+  ],
+  "radius": 2.8588
+ },
+ "sharedassets3.assets:330": {
+  "name": "mesh24",
+  "file": "sa3_330.msh",
+  "verts": 1602,
+  "tris": 615,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0529,
+   1.7271
+  ],
+  "radius": 0.1387
+ },
+ "sharedassets3.assets:331": {
+  "name": "mesh25",
+  "file": "sa3_331.msh",
+  "verts": 5689,
+  "tris": 1900,
+  "submeshes": 1,
+  "center": [
+   0.0001,
+   0.0093,
+   2.0438
+  ],
+  "radius": 0.3206
+ },
+ "sharedassets3.assets:332": {
+  "name": "Cube_025",
+  "file": "sa3_332.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:333": {
+  "name": "mesh26",
+  "file": "sa3_333.msh",
+  "verts": 132,
+  "tris": 44,
+  "submeshes": 1,
+  "center": [
+   0.0708,
+   0.0917,
+   1.8534
+  ],
+  "radius": 0.059
+ },
+ "sharedassets3.assets:334": {
+  "name": "Cube_024",
+  "file": "sa3_334.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:335": {
+  "name": "mesh27",
+  "file": "sa3_335.msh",
+  "verts": 252,
+  "tris": 84,
+  "submeshes": 1,
+  "center": [
+   0.0935,
+   0.0771,
+   1.8614
+  ],
+  "radius": 0.1147
+ },
+ "sharedassets3.assets:336": {
+  "name": "Chair_012",
+  "file": "sa3_336.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:337": {
+  "name": "mesh28",
+  "file": "sa3_337.msh",
+  "verts": 250,
+  "tris": 84,
+  "submeshes": 1,
+  "center": [
+   -0.0935,
+   0.077,
+   1.8614
+  ],
+  "radius": 0.1147
+ },
+ "sharedassets3.assets:338": {
+  "name": "Chair_011",
+  "file": "sa3_338.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:339": {
+  "name": "mesh29",
+  "file": "sa3_339.msh",
+  "verts": 132,
+  "tris": 44,
+  "submeshes": 1,
+  "center": [
+   -0.0708,
+   0.0917,
+   1.8534
+  ],
+  "radius": 0.059
+ },
+ "sharedassets3.assets:340": {
+  "name": "Cube_023",
+  "file": "sa3_340.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:341": {
+  "name": "mesh30",
+  "file": "sa3_341.msh",
+  "verts": 3931,
+  "tris": 1561,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.1152,
+   2.0522
+  ],
+  "radius": 0.2422
+ },
+ "sharedassets3.assets:342": {
+  "name": "Cube_022",
+  "file": "sa3_342.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:343": {
+  "name": "mesh31",
+  "file": "sa3_343.msh",
+  "verts": 690,
+  "tris": 232,
+  "submeshes": 1,
+  "center": [
+   -0.125,
+   0.0194,
+   2.2539
+  ],
+  "radius": 0.1192
+ },
+ "sharedassets3.assets:344": {
+  "name": "Cube_014",
+  "file": "sa3_344.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:345": {
+  "name": "mesh32",
+  "file": "sa3_345.msh",
+  "verts": 1716,
+  "tris": 574,
+  "submeshes": 1,
+  "center": [
+   -0.1741,
+   0.0981,
+   2.1471
+  ],
+  "radius": 0.151
+ },
+ "sharedassets3.assets:346": {
+  "name": "table2_002",
+  "file": "sa3_346.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -1.1991
+  ],
+  "radius": 2.8588
+ },
+ "sharedassets3.assets:347": {
+  "name": "mesh33",
+  "file": "sa3_347.msh",
+  "verts": 1791,
+  "tris": 703,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0784,
+   2.3763
+  ],
+  "radius": 0.1075
+ },
+ "sharedassets3.assets:348": {
+  "name": "mesh34",
+  "file": "sa3_348.msh",
+  "verts": 348,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   0.125,
+   0.0194,
+   2.2539
+  ],
+  "radius": 0.1192
+ },
+ "sharedassets3.assets:349": {
+  "name": "Table1_005",
+  "file": "sa3_349.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.3271,
+   0.2944,
+   1.5583
+  ],
+  "radius": 2.7517
+ },
+ "sharedassets3.assets:350": {
+  "name": "mesh35",
+  "file": "sa3_350.msh",
+  "verts": 1720,
+  "tris": 574,
+  "submeshes": 1,
+  "center": [
+   0.174,
+   0.0982,
+   2.1471
+  ],
+  "radius": 0.151
+ },
+ "sharedassets3.assets:351": {
+  "name": "Table1_004",
+  "file": "sa3_351.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.3271,
+   0.2944,
+   1.5583
+  ],
+  "radius": 2.7517
+ },
+ "sharedassets3.assets:352": {
+  "name": "mesh36",
+  "file": "sa3_352.msh",
+  "verts": 184,
+  "tris": 64,
+  "submeshes": 1,
+  "center": [
+   -1.0994,
+   0.1365,
+   2.191
+  ],
+  "radius": 0.0524
+ },
+ "sharedassets3.assets:353": {
+  "name": "Table1_003",
+  "file": "sa3_353.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.3271,
+   0.2944,
+   1.5583
+  ],
+  "radius": 2.7517
+ },
+ "sharedassets3.assets:354": {
+  "name": "mesh37",
+  "file": "sa3_354.msh",
+  "verts": 208,
+  "tris": 72,
+  "submeshes": 1,
+  "center": [
+   -1.1787,
+   0.0865,
+   2.1471
+  ],
+  "radius": 0.0834
+ },
+ "sharedassets3.assets:355": {
+  "name": "Table1_002",
+  "file": "sa3_355.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.3271,
+   0.2944,
+   1.5583
+  ],
+  "radius": 2.7517
+ },
+ "sharedassets3.assets:356": {
+  "name": "mesh38",
+  "file": "sa3_356.msh",
+  "verts": 336,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   -1.2242,
+   0.1053,
+   2.1738
+  ],
+  "radius": 0.1104
+ },
+ "sharedassets3.assets:357": {
+  "name": "Television_012",
+  "file": "sa3_357.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:358": {
+  "name": "mesh39",
+  "file": "sa3_358.msh",
+  "verts": 344,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   -1.1957,
+   0.1945,
+   2.1729
+  ],
+  "radius": 0.0956
+ },
+ "sharedassets3.assets:359": {
+  "name": "mesa_tv_012",
+  "file": "sa3_359.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:360": {
+  "name": "mesh40",
+  "file": "sa3_360.msh",
+  "verts": 344,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   -1.2198,
+   0.1685,
+   2.1759
+  ],
+  "radius": 0.1108
+ },
+ "sharedassets3.assets:361": {
+  "name": "mesa_tv_011",
+  "file": "sa3_361.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:362": {
+  "name": "mesh41",
+  "file": "sa3_362.msh",
+  "verts": 332,
+  "tris": 120,
+  "submeshes": 1,
+  "center": [
+   -1.2274,
+   0.1411,
+   2.1727
+  ],
+  "radius": 0.1162
+ },
+ "sharedassets3.assets:363": {
+  "name": "Television_011",
+  "file": "sa3_363.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:364": {
+  "name": "mesh42",
+  "file": "sa3_364.msh",
+  "verts": 30,
+  "tris": 12,
+  "submeshes": 1,
+  "center": [
+   -1.091,
+   0.1804,
+   2.1886
+  ],
+  "radius": 0.0125
+ },
+ "sharedassets3.assets:365": {
+  "name": "Television_010",
+  "file": "sa3_365.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:366": {
+  "name": "mesh43",
+  "file": "sa3_366.msh",
+  "verts": 706,
+  "tris": 236,
+  "submeshes": 1,
+  "center": [
+   -0.8579,
+   0.1406,
+   2.1851
+  ],
+  "radius": 0.2159
+ },
+ "sharedassets3.assets:367": {
+  "name": "mesa_tv_010",
+  "file": "sa3_367.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:368": {
+  "name": "mesh44",
+  "file": "sa3_368.msh",
+  "verts": 634,
+  "tris": 212,
+  "submeshes": 1,
+  "center": [
+   -0.8805,
+   0.1118,
+   2.2002
+  ],
+  "radius": 0.2078
+ },
+ "sharedassets3.assets:369": {
+  "name": "mesa_tv_009",
+  "file": "sa3_369.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:370": {
+  "name": "mesh45",
+  "file": "sa3_370.msh",
+  "verts": 108,
+  "tris": 44,
+  "submeshes": 1,
+  "center": [
+   0.0761,
+   -0.0461,
+   0.0457
+  ],
+  "radius": 0.0431
+ },
+ "sharedassets3.assets:371": {
+  "name": "Television_009",
+  "file": "sa3_371.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:372": {
+  "name": "mesh46",
+  "file": "sa3_372.msh",
+  "verts": 340,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   0.1025,
+   -0.1409,
+   0.0246
+  ],
+  "radius": 0.1002
+ },
+ "sharedassets3.assets:373": {
+  "name": "Television_008",
+  "file": "sa3_373.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:374": {
+  "name": "mesh47",
+  "file": "sa3_374.msh",
+  "verts": 340,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   0.1183,
+   -0.1323,
+   0.025
+  ],
+  "radius": 0.0951
+ },
+ "sharedassets3.assets:375": {
+  "name": "mesa_tv_008",
+  "file": "sa3_375.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:376": {
+  "name": "mesh48",
+  "file": "sa3_376.msh",
+  "verts": 140,
+  "tris": 48,
+  "submeshes": 1,
+  "center": [
+   0.0748,
+   0.0409,
+   0.0867
+  ],
+  "radius": 0.045
+ },
+ "sharedassets3.assets:377": {
+  "name": "pia_Cozinha_012",
+  "file": "sa3_377.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:378": {
+  "name": "mesh49",
+  "file": "sa3_378.msh",
+  "verts": 332,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   0.1344,
+   -0.1203,
+   0.0177
+  ],
+  "radius": 0.0913
+ },
+ "sharedassets3.assets:379": {
+  "name": "pia_Cozinha_011",
+  "file": "sa3_379.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:380": {
+  "name": "mesh50",
+  "file": "sa3_380.msh",
+  "verts": 304,
+  "tris": 108,
+  "submeshes": 1,
+  "center": [
+   0.07,
+   -0.1506,
+   0.0263
+  ],
+  "radius": 0.0891
+ },
+ "sharedassets3.assets:381": {
+  "name": "pia_Cozinha_010",
+  "file": "sa3_381.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:382": {
+  "name": "mesh51",
+  "file": "sa3_382.msh",
+  "verts": 290,
+  "tris": 104,
+  "submeshes": 1,
+  "center": [
+   0.1517,
+   -0.0984,
+   0.0122
+  ],
+  "radius": 0.0814
+ },
+ "sharedassets3.assets:383": {
+  "name": "pia_Cozinha_009",
+  "file": "sa3_383.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:384": {
+  "name": "mesh52",
+  "file": "sa3_384.msh",
+  "verts": 92,
+  "tris": 32,
+  "submeshes": 1,
+  "center": [
+   0.0845,
+   0.064,
+   0.0349
+  ],
+  "radius": 0.0658
+ },
+ "sharedassets3.assets:385": {
+  "name": "pia_Cozinha_008",
+  "file": "sa3_385.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:386": {
+  "name": "mesh53",
+  "file": "sa3_386.msh",
+  "verts": 92,
+  "tris": 32,
+  "submeshes": 1,
+  "center": [
+   0.058,
+   -0.0127,
+   0.0513
+  ],
+  "radius": 0.0312
+ },
+ "sharedassets3.assets:387": {
+  "name": "pia_Cozinha_007",
+  "file": "sa3_387.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:388": {
+  "name": "mesh54",
+  "file": "sa3_388.msh",
+  "verts": 80,
+  "tris": 28,
+  "submeshes": 1,
+  "center": [
+   0.1053,
+   -0.0152,
+   0.0346
+  ],
+  "radius": 0.0365
+ },
+ "sharedassets3.assets:389": {
+  "name": "pia_Cozinha_006",
+  "file": "sa3_389.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:390": {
+  "name": "mesh55",
+  "file": "sa3_390.msh",
+  "verts": 783,
+  "tris": 261,
+  "submeshes": 1,
+  "center": [
+   0.4624,
+   0.0789,
+   2.1866
+  ],
+  "radius": 0.2256
+ },
+ "sharedassets3.assets:391": {
+  "name": "mesh56",
+  "file": "sa3_391.msh",
+  "verts": 783,
+  "tris": 261,
+  "submeshes": 1,
+  "center": [
+   -0.4624,
+   0.0789,
+   2.1866
+  ],
+  "radius": 0.2256
+ },
+ "sharedassets3.assets:392": {
+  "name": "pia_Cozinha_004",
+  "file": "sa3_392.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:393": {
+  "name": "mesh57",
+  "file": "sa3_393.msh",
+  "verts": 110,
+  "tris": 44,
+  "submeshes": 1,
+  "center": [
+   -0.076,
+   -0.0461,
+   0.0459
+  ],
+  "radius": 0.0431
+ },
+ "sharedassets3.assets:394": {
+  "name": "pia_Cozinha_003",
+  "file": "sa3_394.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:395": {
+  "name": "mesh58",
+  "file": "sa3_395.msh",
+  "verts": 342,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   -0.1024,
+   -0.1409,
+   0.0249
+  ],
+  "radius": 0.1002
+ },
+ "sharedassets3.assets:396": {
+  "name": "pia_Cozinha_002",
+  "file": "sa3_396.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:397": {
+  "name": "mesh59",
+  "file": "sa3_397.msh",
+  "verts": 342,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   -0.1182,
+   -0.1323,
+   0.0252
+  ],
+  "radius": 0.0951
+ },
+ "sharedassets3.assets:398": {
+  "name": "mesh60",
+  "file": "sa3_398.msh",
+  "verts": 92,
+  "tris": 32,
+  "submeshes": 1,
+  "center": [
+   -0.0844,
+   0.064,
+   0.0351
+  ],
+  "radius": 0.0658
+ },
+ "sharedassets3.assets:399": {
+  "name": "table2_005",
+  "file": "sa3_399.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -1.1991
+  ],
+  "radius": 2.8588
+ },
+ "sharedassets3.assets:400": {
+  "name": "mesh61",
+  "file": "sa3_400.msh",
+  "verts": 92,
+  "tris": 32,
+  "submeshes": 1,
+  "center": [
+   -0.0579,
+   -0.0127,
+   0.0515
+  ],
+  "radius": 0.0312
+ },
+ "sharedassets3.assets:401": {
+  "name": "Cube_021",
+  "file": "sa3_401.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:402": {
+  "name": "mesh62",
+  "file": "sa3_402.msh",
+  "verts": 304,
+  "tris": 108,
+  "submeshes": 1,
+  "center": [
+   -0.0699,
+   -0.1506,
+   0.0265
+  ],
+  "radius": 0.0891
+ },
+ "sharedassets3.assets:403": {
+  "name": "Cube_020",
+  "file": "sa3_403.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:404": {
+  "name": "mesh63",
+  "file": "sa3_404.msh",
+  "verts": 290,
+  "tris": 104,
+  "submeshes": 1,
+  "center": [
+   -0.1516,
+   -0.0984,
+   0.0124
+  ],
+  "radius": 0.0814
+ },
+ "sharedassets3.assets:405": {
+  "name": "Cube_019",
+  "file": "sa3_405.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:406": {
+  "name": "mesh64",
+  "file": "sa3_406.msh",
+  "verts": 332,
+  "tris": 116,
+  "submeshes": 1,
+  "center": [
+   -0.1342,
+   -0.1203,
+   0.0179
+  ],
+  "radius": 0.0913
+ },
+ "sharedassets3.assets:407": {
+  "name": "Chair_010",
+  "file": "sa3_407.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:408": {
+  "name": "mesh65",
+  "file": "sa3_408.msh",
+  "verts": 80,
+  "tris": 28,
+  "submeshes": 1,
+  "center": [
+   -0.1052,
+   -0.0152,
+   0.0348
+  ],
+  "radius": 0.0365
+ },
+ "sharedassets3.assets:409": {
+  "name": "Chair_009",
+  "file": "sa3_409.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:410": {
+  "name": "mesh66",
+  "file": "sa3_410.msh",
+  "verts": 140,
+  "tris": 48,
+  "submeshes": 1,
+  "center": [
+   -0.0747,
+   0.0409,
+   0.087
+  ],
+  "radius": 0.045
+ },
+ "sharedassets3.assets:411": {
+  "name": "Cube_010",
+  "file": "sa3_411.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:412": {
+  "name": "mesh67",
+  "file": "sa3_412.msh",
+  "verts": 1088,
+  "tris": 364,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0767,
+   2.4418
+  ],
+  "radius": 0.1272
+ },
+ "sharedassets3.assets:413": {
+  "name": "Cube_008",
+  "file": "sa3_413.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:414": {
+  "name": "Cube_005",
+  "file": "sa3_414.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:415": {
+  "name": "Chair_008",
+  "file": "sa3_415.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:416": {
+  "name": "Chair_007",
+  "file": "sa3_416.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:417": {
+  "name": "Chair_006",
+  "file": "sa3_417.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:418": {
+  "name": "Chair_003",
+  "file": "sa3_418.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:419": {
+  "name": "Chair_002",
+  "file": "sa3_419.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:420": {
+  "name": "table2_004",
+  "file": "sa3_420.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -0.8685
+  ],
+  "radius": 2.727
+ },
+ "sharedassets3.assets:421": {
+  "name": "table2_001",
+  "file": "sa3_421.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -1.1991
+  ],
+  "radius": 2.8588
+ },
+ "sharedassets3.assets:422": {
+  "name": "table2",
+  "file": "sa3_422.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -0.8685
+  ],
+  "radius": 2.727
+ },
+ "sharedassets3.assets:423": {
+  "name": "Cube_002",
+  "file": "sa3_423.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -0.5573
+  ],
+  "radius": 2.6349
+ },
+ "sharedassets3.assets:424": {
+  "name": "pia_013",
+  "file": "sa3_424.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:425": {
+  "name": "vaso_013",
+  "file": "sa3_425.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:426": {
+  "name": "mesa_tv_007",
+  "file": "sa3_426.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:427": {
+  "name": "Television_007",
+  "file": "sa3_427.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:428": {
+  "name": "Television_006",
+  "file": "sa3_428.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:429": {
+  "name": "mesa_tv_006",
+  "file": "sa3_429.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:430": {
+  "name": "mesa_tv_005",
+  "file": "sa3_430.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:431": {
+  "name": "Television_005",
+  "file": "sa3_431.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:432": {
+  "name": "Television_004",
+  "file": "sa3_432.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:433": {
+  "name": "mesa_tv_004",
+  "file": "sa3_433.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:434": {
+  "name": "mesa_tv_003",
+  "file": "sa3_434.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:435": {
+  "name": "Television_003",
+  "file": "sa3_435.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:436": {
+  "name": "mesa_tv_001",
+  "file": "sa3_436.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:437": {
+  "name": "Television_001",
+  "file": "sa3_437.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:438": {
+  "name": "sofa_014",
+  "file": "sa3_438.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:439": {
+  "name": "sofa_013",
+  "file": "sa3_439.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:440": {
+  "name": "sofa_012",
+  "file": "sa3_440.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:441": {
+  "name": "sofa_011",
+  "file": "sa3_441.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:442": {
+  "name": "sofa_010",
+  "file": "sa3_442.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:443": {
+  "name": "sofa_009",
+  "file": "sa3_443.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:444": {
+  "name": "sofa_008",
+  "file": "sa3_444.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:445": {
+  "name": "closet1_003",
+  "file": "sa3_445.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:446": {
+  "name": "closet1_002",
+  "file": "sa3_446.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:447": {
+  "name": "closet1_001",
+  "file": "sa3_447.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:448": {
+  "name": "sofa2_002",
+  "file": "sa3_448.msh",
+  "verts": 536,
+  "tris": 720,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   0.0013,
+   0.5269
+  ],
+  "radius": 4.7118
+ },
+ "sharedassets3.assets:449": {
+  "name": "sofa_007",
+  "file": "sa3_449.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:450": {
+  "name": "sofa_006",
+  "file": "sa3_450.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:451": {
+  "name": "sofa_005",
+  "file": "sa3_451.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:452": {
+  "name": "sofa_004",
+  "file": "sa3_452.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:453": {
+  "name": "sofa2_001",
+  "file": "sa3_453.msh",
+  "verts": 536,
+  "tris": 720,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   0.0013,
+   0.5269
+  ],
+  "radius": 4.7118
+ },
+ "sharedassets3.assets:454": {
+  "name": "sofa_003",
+  "file": "sa3_454.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:455": {
+  "name": "sofa_002",
+  "file": "sa3_455.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:456": {
+  "name": "pia_012",
+  "file": "sa3_456.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:457": {
+  "name": "vaso_012",
+  "file": "sa3_457.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:458": {
+  "name": "sofa_001",
+  "file": "sa3_458.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:459": {
+  "name": "Toalha_001",
+  "file": "sa3_459.msh",
+  "verts": 289,
+  "tris": 512,
+  "submeshes": 1,
+  "center": [
+   0.2751,
+   0.3583,
+   -1.3698
+  ],
+  "radius": 0.611
+ },
+ "sharedassets3.assets:460": {
+  "name": "Table1_001",
+  "file": "sa3_460.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.3271,
+   0.2944,
+   1.5583
+  ],
+  "radius": 2.7517
+ },
+ "sharedassets3.assets:461": {
+  "name": "Chair_001",
+  "file": "sa3_461.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:462": {
+  "name": "Cube_018",
+  "file": "sa3_462.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:463": {
+  "name": "Cube_017",
+  "file": "sa3_463.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:464": {
+  "name": "Cube_016",
+  "file": "sa3_464.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:465": {
+  "name": "Cube_015",
+  "file": "sa3_465.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:466": {
+  "name": "Cube_012",
+  "file": "sa3_466.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:467": {
+  "name": "Cube_011",
+  "file": "sa3_467.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:468": {
+  "name": "pia_010",
+  "file": "sa3_468.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:469": {
+  "name": "vaso_010",
+  "file": "sa3_469.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:470": {
+  "name": "pia_009",
+  "file": "sa3_470.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:471": {
+  "name": "vaso_009",
+  "file": "sa3_471.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:472": {
+  "name": "pia_008",
+  "file": "sa3_472.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:473": {
+  "name": "vaso_008",
+  "file": "sa3_473.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:474": {
+  "name": "pia_007",
+  "file": "sa3_474.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:475": {
+  "name": "vaso_007",
+  "file": "sa3_475.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:476": {
+  "name": "pia_006",
+  "file": "sa3_476.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:477": {
+  "name": "vaso_006",
+  "file": "sa3_477.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:478": {
+  "name": "pia_005",
+  "file": "sa3_478.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:479": {
+  "name": "vaso_005",
+  "file": "sa3_479.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:480": {
+  "name": "pia_004",
+  "file": "sa3_480.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:481": {
+  "name": "vaso_004",
+  "file": "sa3_481.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:482": {
+  "name": "pia_003",
+  "file": "sa3_482.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:483": {
+  "name": "vaso_003",
+  "file": "sa3_483.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:484": {
+  "name": "vaso_002",
+  "file": "sa3_484.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:485": {
+  "name": "pia_002",
+  "file": "sa3_485.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:486": {
+  "name": "vaso_001",
+  "file": "sa3_486.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:487": {
+  "name": "pia_001",
+  "file": "sa3_487.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:488": {
+  "name": "Chair",
+  "file": "sa3_488.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:489": {
+  "name": "pia_Cozinha",
+  "file": "sa3_489.msh",
+  "verts": 576,
+  "tris": 496,
+  "submeshes": 3,
+  "center": [
+   1.9294,
+   0.3377,
+   0.1672
+  ],
+  "radius": 2.5596
+ },
+ "sharedassets3.assets:490": {
+  "name": "Cube_013",
+  "file": "sa3_490.msh",
+  "verts": 607,
+  "tris": 572,
+  "submeshes": 1,
+  "center": [
+   -0.1369,
+   0.0,
+   0.0
+  ],
+  "radius": 0.9517
+ },
+ "sharedassets3.assets:491": {
+  "name": "pia",
+  "file": "sa3_491.msh",
+  "verts": 977,
+  "tris": 1264,
+  "submeshes": 1,
+  "center": [
+   0.0848,
+   0.0,
+   -0.6666
+  ],
+  "radius": 1.3123
+ },
+ "sharedassets3.assets:492": {
+  "name": "vaso",
+  "file": "sa3_492.msh",
+  "verts": 508,
+  "tris": 484,
+  "submeshes": 1,
+  "center": [
+   -0.1795,
+   0.0,
+   0.5485
+  ],
+  "radius": 1.6226
+ },
+ "sharedassets3.assets:493": {
+  "name": "Cube_009",
+  "file": "sa3_493.msh",
+  "verts": 250,
+  "tris": 212,
+  "submeshes": 1,
+  "center": [
+   -0.0927,
+   0.0,
+   -0.6938
+  ],
+  "radius": 3.955
+ },
+ "sharedassets3.assets:494": {
+  "name": "Cube_006",
+  "file": "sa3_494.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:495": {
+  "name": "closet1",
+  "file": "sa3_495.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.154,
+   0.0888,
+   2.294
+  ],
+  "radius": 3.6312
+ },
+ "sharedassets3.assets:496": {
+  "name": "Television",
+  "file": "sa3_496.msh",
+  "verts": 109,
+  "tris": 92,
+  "submeshes": 2,
+  "center": [
+   -0.0583,
+   -0.106,
+   0.2889
+  ],
+  "radius": 1.142
+ },
+ "sharedassets3.assets:497": {
+  "name": "mesa_tv",
+  "file": "sa3_497.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:498": {
+  "name": "Cube_007",
+  "file": "sa3_498.msh",
+  "verts": 236,
+  "tris": 176,
+  "submeshes": 1,
+  "center": [
+   0.0327,
+   0.0,
+   0.6204
+  ],
+  "radius": 2.0724
+ },
+ "sharedassets3.assets:499": {
+  "name": "Table1",
+  "file": "sa3_499.msh",
+  "verts": 230,
+  "tris": 304,
+  "submeshes": 1,
+  "center": [
+   0.3271,
+   0.2944,
+   1.5583
+  ],
+  "radius": 2.7517
+ },
+ "sharedassets3.assets:500": {
+  "name": "Toalha",
+  "file": "sa3_500.msh",
+  "verts": 289,
+  "tris": 512,
+  "submeshes": 1,
+  "center": [
+   0.2751,
+   0.3583,
+   -1.3698
+  ],
+  "radius": 0.611
+ },
+ "sharedassets3.assets:501": {
+  "name": "Cube_004",
+  "file": "sa3_501.msh",
+  "verts": 44,
+  "tris": 42,
+  "submeshes": 1,
+  "center": [
+   0.3741,
+   -0.0544,
+   -1.6709
+  ],
+  "radius": 3.0905
+ },
+ "sharedassets3.assets:502": {
+  "name": "Cube_003",
+  "file": "sa3_502.msh",
+  "verts": 144,
+  "tris": 92,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   -0.5573
+  ],
+  "radius": 2.6349
+ },
+ "sharedassets3.assets:503": {
+  "name": "sofa2",
+  "file": "sa3_503.msh",
+  "verts": 536,
+  "tris": 720,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   0.0013,
+   0.5269
+  ],
+  "radius": 4.7118
+ },
+ "sharedassets3.assets:504": {
+  "name": "Cube_001",
+  "file": "sa3_504.msh",
+  "verts": 5730,
+  "tris": 5294,
+  "submeshes": 10,
+  "center": [
+   -60.9272,
+   43.0084,
+   5.9881
+  ],
+  "radius": 78.5535
+ },
+ "sharedassets3.assets:505": {
+  "name": "Stove",
+  "file": "sa3_505.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:506": {
+  "name": "Cube_033",
+  "file": "sa3_506.msh",
+  "verts": 762,
+  "tris": 594,
+  "submeshes": 2,
+  "center": [
+   7.9176,
+   9.3874,
+   3.6252
+  ],
+  "radius": 20.0796
+ },
+ "sharedassets3.assets:507": {
+  "name": "Cube_034",
+  "file": "sa3_507.msh",
+  "verts": 184,
+  "tris": 112,
+  "submeshes": 2,
+  "center": [
+   -1.4737,
+   0.0098,
+   1.2443
+  ],
+  "radius": 3.7936
+ },
+ "sharedassets3.assets:508": {
+  "name": "window_027",
+  "file": "sa3_508.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:509": {
+  "name": "window_026",
+  "file": "sa3_509.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:510": {
+  "name": "window_025",
+  "file": "sa3_510.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:511": {
+  "name": "window_024",
+  "file": "sa3_511.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:512": {
+  "name": "window_023",
+  "file": "sa3_512.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:513": {
+  "name": "window_022",
+  "file": "sa3_513.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:514": {
+  "name": "window_021",
+  "file": "sa3_514.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:515": {
+  "name": "window_020",
+  "file": "sa3_515.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:516": {
+  "name": "window_019",
+  "file": "sa3_516.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:517": {
+  "name": "window_018",
+  "file": "sa3_517.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:518": {
+  "name": "window_017",
+  "file": "sa3_518.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:519": {
+  "name": "window_016",
+  "file": "sa3_519.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:520": {
+  "name": "window_015",
+  "file": "sa3_520.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:521": {
+  "name": "window_014",
+  "file": "sa3_521.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:522": {
+  "name": "window_013",
+  "file": "sa3_522.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:523": {
+  "name": "window_012",
+  "file": "sa3_523.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:524": {
+  "name": "window_011",
+  "file": "sa3_524.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:525": {
+  "name": "window_010",
+  "file": "sa3_525.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:526": {
+  "name": "window_009",
+  "file": "sa3_526.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:527": {
+  "name": "window_008",
+  "file": "sa3_527.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:528": {
+  "name": "window_007",
+  "file": "sa3_528.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:529": {
+  "name": "window_006",
+  "file": "sa3_529.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:530": {
+  "name": "window_005",
+  "file": "sa3_530.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:531": {
+  "name": "window_004",
+  "file": "sa3_531.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:532": {
+  "name": "window_003",
+  "file": "sa3_532.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:533": {
+  "name": "window_002",
+  "file": "sa3_533.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:534": {
+  "name": "window_001",
+  "file": "sa3_534.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:535": {
+  "name": "window",
+  "file": "sa3_535.msh",
+  "verts": 292,
+  "tris": 212,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 2.4314
+ },
+ "sharedassets3.assets:536": {
+  "name": "mesa_tv_013",
+  "file": "sa3_536.msh",
+  "verts": 190,
+  "tris": 160,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   -0.4839
+  ],
+  "radius": 1.7559
+ },
+ "sharedassets3.assets:537": {
+  "name": "sofa_016",
+  "file": "sa3_537.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "sharedassets3.assets:538": {
+  "name": "Cube_043",
+  "file": "sa3_538.msh",
+  "verts": 607,
+  "tris": 572,
+  "submeshes": 1,
+  "center": [
+   -0.1369,
+   0.0,
+   0.0
+  ],
+  "radius": 0.9517
+ },
+ "sharedassets3.assets:539": {
+  "name": "Cube_042",
+  "file": "sa3_539.msh",
+  "verts": 607,
+  "tris": 572,
+  "submeshes": 1,
+  "center": [
+   -0.1369,
+   0.0,
+   0.0
+  ],
+  "radius": 0.9517
+ },
+ "sharedassets3.assets:540": {
+  "name": "Plane",
+  "file": "sa3_540.msh",
+  "verts": 289,
+  "tris": 512,
+  "submeshes": 1,
+  "center": [
+   -0.0267,
+   0.0102,
+   -0.3863
+  ],
+  "radius": 0.707
+ },
+ "sharedassets3.assets:541": {
+  "name": "Cube_048",
+  "file": "sa3_541.msh",
+  "verts": 296,
+  "tris": 190,
+  "submeshes": 8,
+  "center": [
+   -32.8103,
+   -9.2819,
+   0.4981
+  ],
+  "radius": 78.1732
+ },
+ "sharedassets3.assets:542": {
+  "name": "Cube_049",
+  "file": "sa3_542.msh",
+  "verts": 284,
+  "tris": 180,
+  "submeshes": 2,
+  "center": [
+   -32.8103,
+   -9.2819,
+   0.4981
+  ],
+  "radius": 78.1732
+ },
+ "sharedassets3.assets:543": {
+  "name": "Plane_010",
+  "file": "sa3_543.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:544": {
+  "name": "Plane_009",
+  "file": "sa3_544.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:545": {
+  "name": "Plane_008",
+  "file": "sa3_545.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:546": {
+  "name": "Plane_007",
+  "file": "sa3_546.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:547": {
+  "name": "Plane_006",
+  "file": "sa3_547.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:548": {
+  "name": "Plane_005",
+  "file": "sa3_548.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:549": {
+  "name": "Plane_004",
+  "file": "sa3_549.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:550": {
+  "name": "Plane_003",
+  "file": "sa3_550.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:551": {
+  "name": "Plane_002",
+  "file": "sa3_551.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:552": {
+  "name": "Plane_001",
+  "file": "sa3_552.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:553": {
+  "name": "WoodenBox_004",
+  "file": "sa3_553.msh",
+  "verts": 360,
+  "tris": 180,
+  "submeshes": 1,
+  "center": [
+   -0.1326,
+   0.1561,
+   -0.2316
+  ],
+  "radius": 0.7873
+ },
+ "sharedassets3.assets:554": {
+  "name": "WoodenBox_003",
+  "file": "sa3_554.msh",
+  "verts": 360,
+  "tris": 180,
+  "submeshes": 1,
+  "center": [
+   -0.1326,
+   0.1561,
+   -0.2316
+  ],
+  "radius": 0.7873
+ },
+ "sharedassets3.assets:555": {
+  "name": "WoodenBox_002",
+  "file": "sa3_555.msh",
+  "verts": 360,
+  "tris": 180,
+  "submeshes": 1,
+  "center": [
+   -0.1326,
+   0.1561,
+   -0.2316
+  ],
+  "radius": 0.7873
+ },
+ "sharedassets3.assets:556": {
+  "name": "WoodenBox_001",
+  "file": "sa3_556.msh",
+  "verts": 360,
+  "tris": 180,
+  "submeshes": 1,
+  "center": [
+   -0.1326,
+   0.1561,
+   -0.2316
+  ],
+  "radius": 0.7873
+ },
+ "sharedassets3.assets:557": {
+  "name": "Plane_014",
+  "file": "sa3_557.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:558": {
+  "name": "Plane_013",
+  "file": "sa3_558.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:559": {
+  "name": "Plane_012",
+  "file": "sa3_559.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1072
+  ],
+  "radius": 0.3162
+ },
+ "sharedassets3.assets:560": {
+  "name": "Plane_011",
+  "file": "sa3_560.msh",
+  "verts": 201,
+  "tris": 224,
+  "submeshes": 1,
+  "center": [
+   0.003,
+   0.0015,
+   -0.1071
+  ],
+  "radius": 0.3163
+ },
+ "sharedassets3.assets:561": {
+  "name": "Tanque",
+  "file": "sa3_561.msh",
+  "verts": 316,
+  "tris": 272,
+  "submeshes": 1,
+  "center": [
+   0.3309,
+   1.5856,
+   0.5055
+  ],
+  "radius": 2.4526
+ },
+ "sharedassets3.assets:562": {
+  "name": "WoodenBox",
+  "file": "sa3_562.msh",
+  "verts": 360,
+  "tris": 180,
+  "submeshes": 1,
+  "center": [
+   -0.1326,
+   0.1561,
+   -0.2316
+  ],
+  "radius": 0.7873
+ },
+ "sharedassets3.assets:563": {
+  "name": "Cube_096",
+  "file": "sa3_563.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:564": {
+  "name": "Cube_095",
+  "file": "sa3_564.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:565": {
+  "name": "Cube_094",
+  "file": "sa3_565.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:566": {
+  "name": "Cube_093",
+  "file": "sa3_566.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:567": {
+  "name": "Cube_092",
+  "file": "sa3_567.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:568": {
+  "name": "Cube_091",
+  "file": "sa3_568.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:569": {
+  "name": "Cube_090",
+  "file": "sa3_569.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:570": {
+  "name": "Cube_089",
+  "file": "sa3_570.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:571": {
+  "name": "Cube_088",
+  "file": "sa3_571.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:572": {
+  "name": "Cube_087",
+  "file": "sa3_572.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:573": {
+  "name": "Cube_086",
+  "file": "sa3_573.msh",
+  "verts": 255,
+  "tris": 320,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0103
+  ],
+  "radius": 0.8305
+ },
+ "sharedassets3.assets:574": {
+  "name": "Cube_083",
+  "file": "sa3_574.msh",
+  "verts": 255,
+  "tris": 320,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0103
+  ],
+  "radius": 0.8305
+ },
+ "sharedassets3.assets:575": {
+  "name": "Cylinder_001",
+  "file": "sa3_575.msh",
+  "verts": 408,
+  "tris": 380,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   9.6795
+  ],
+  "radius": 0.7643
+ },
+ "sharedassets3.assets:576": {
+  "name": "Cylinder",
+  "file": "sa3_576.msh",
+  "verts": 408,
+  "tris": 380,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   9.6795
+  ],
+  "radius": 0.7643
+ },
+ "sharedassets3.assets:577": {
+  "name": "Cube_144",
+  "file": "sa3_577.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:578": {
+  "name": "Stove_011",
+  "file": "sa3_578.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:579": {
+  "name": "Stove_010",
+  "file": "sa3_579.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:580": {
+  "name": "Cube_143",
+  "file": "sa3_580.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:581": {
+  "name": "Cube_142",
+  "file": "sa3_581.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:582": {
+  "name": "Stove_009",
+  "file": "sa3_582.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:583": {
+  "name": "Stove_008",
+  "file": "sa3_583.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:584": {
+  "name": "Cube_141",
+  "file": "sa3_584.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:585": {
+  "name": "Stove_007",
+  "file": "sa3_585.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:586": {
+  "name": "Cube_140",
+  "file": "sa3_586.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:587": {
+  "name": "Cube_139",
+  "file": "sa3_587.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:588": {
+  "name": "Stove_006",
+  "file": "sa3_588.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:589": {
+  "name": "Stove_005",
+  "file": "sa3_589.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:590": {
+  "name": "Cube_138",
+  "file": "sa3_590.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:591": {
+  "name": "Cube_137",
+  "file": "sa3_591.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:592": {
+  "name": "Stove_004",
+  "file": "sa3_592.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:593": {
+  "name": "Stove_003",
+  "file": "sa3_593.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:594": {
+  "name": "Cube_136",
+  "file": "sa3_594.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:595": {
+  "name": "Cube_135",
+  "file": "sa3_595.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:596": {
+  "name": "Stove_002",
+  "file": "sa3_596.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:597": {
+  "name": "Stove_001",
+  "file": "sa3_597.msh",
+  "verts": 1326,
+  "tris": 1208,
+  "submeshes": 3,
+  "center": [
+   -0.0754,
+   -0.0465,
+   0.4698
+  ],
+  "radius": 1.4588
+ },
+ "sharedassets3.assets:598": {
+  "name": "Cube_134",
+  "file": "sa3_598.msh",
+  "verts": 424,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0695
+  ],
+  "radius": 0.3198
+ },
+ "sharedassets3.assets:599": {
+  "name": "Cube_133",
+  "file": "sa3_599.msh",
+  "verts": 184,
+  "tris": 112,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   -0.3685,
+   1.2443
+  ],
+  "radius": 3.7936
+ },
+ "sharedassets3.assets:600": {
+  "name": "sofa2_003",
+  "file": "sa3_600.msh",
+  "verts": 536,
+  "tris": 720,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   0.0013,
+   0.5269
+  ],
+  "radius": 4.7118
+ },
+ "sharedassets3.assets:601": {
+  "name": "Cube_132",
+  "file": "sa3_601.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:602": {
+  "name": "Cube_131",
+  "file": "sa3_602.msh",
+  "verts": 432,
+  "tris": 480,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.591
+  ],
+  "radius": 0.7974
+ },
+ "sharedassets3.assets:603": {
+  "name": "Cube_130",
+  "file": "sa3_603.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:604": {
+  "name": "Cube_129",
+  "file": "sa3_604.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:605": {
+  "name": "Cube_128",
+  "file": "sa3_605.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:606": {
+  "name": "Cube_127",
+  "file": "sa3_606.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:607": {
+  "name": "Cube_126",
+  "file": "sa3_607.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:608": {
+  "name": "Cube_125",
+  "file": "sa3_608.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:609": {
+  "name": "Cube_124",
+  "file": "sa3_609.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:610": {
+  "name": "Cube_123",
+  "file": "sa3_610.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:611": {
+  "name": "Cube_122",
+  "file": "sa3_611.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:612": {
+  "name": "Cube_121",
+  "file": "sa3_612.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:613": {
+  "name": "Cube_120",
+  "file": "sa3_613.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:614": {
+  "name": "Cube_119",
+  "file": "sa3_614.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:615": {
+  "name": "Cube_118",
+  "file": "sa3_615.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:616": {
+  "name": "Cube_117",
+  "file": "sa3_616.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:617": {
+  "name": "Cube_116",
+  "file": "sa3_617.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:618": {
+  "name": "Cube_115",
+  "file": "sa3_618.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:619": {
+  "name": "Cube_114",
+  "file": "sa3_619.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:620": {
+  "name": "Cube_113",
+  "file": "sa3_620.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:621": {
+  "name": "Cube_112",
+  "file": "sa3_621.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:622": {
+  "name": "Cube_111",
+  "file": "sa3_622.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:623": {
+  "name": "Cube_110",
+  "file": "sa3_623.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:624": {
+  "name": "Cube_109",
+  "file": "sa3_624.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:625": {
+  "name": "Cube_108",
+  "file": "sa3_625.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:626": {
+  "name": "Cube_107",
+  "file": "sa3_626.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:627": {
+  "name": "Cube_106",
+  "file": "sa3_627.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:628": {
+  "name": "Cube_105",
+  "file": "sa3_628.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:629": {
+  "name": "Cube_104",
+  "file": "sa3_629.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:630": {
+  "name": "Cube_103",
+  "file": "sa3_630.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:631": {
+  "name": "Cube_102",
+  "file": "sa3_631.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:632": {
+  "name": "Cube_101",
+  "file": "sa3_632.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:633": {
+  "name": "Cube_100",
+  "file": "sa3_633.msh",
+  "verts": 158,
+  "tris": 192,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   -0.0504,
+   0.3571
+  ],
+  "radius": 0.7906
+ },
+ "sharedassets3.assets:634": {
+  "name": "Cube_098",
+  "file": "sa3_634.msh",
+  "verts": 197,
+  "tris": 124,
+  "submeshes": 2,
+  "center": [
+   0.6217,
+   -0.7369,
+   -1.5307
+  ],
+  "radius": 3.1826
+ },
+ "sharedassets3.assets:635": {
+  "name": "Cube_097",
+  "file": "sa3_635.msh",
+  "verts": 48,
+  "tris": 28,
+  "submeshes": 2,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 0.8841
+ },
+ "sharedassets3.assets:636": {
+  "name": "instance_0_001",
+  "file": "sa3_636.msh",
+  "verts": 424,
+  "tris": 316,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.1676
+  ],
+  "radius": 9.8425
+ },
+ "sharedassets3.assets:637": {
+  "name": "Plane_015",
+  "file": "sa3_637.msh",
+  "verts": 18,
+  "tris": 6,
+  "submeshes": 1,
+  "center": [
+   -14.5788,
+   0.3706,
+   5.0345
+  ],
+  "radius": 16.7709
+ },
+ "sharedassets3.assets:638": {
+  "name": "fComoda001",
+  "file": "sa3_638.msh",
+  "verts": 548,
+  "tris": 476,
+  "submeshes": 2,
+  "center": [
+   0.179,
+   0.0695,
+   1.2765
+  ],
+  "radius": 2.4465
+ },
+ "sharedassets3.assets:639": {
+  "name": "sofa_000",
+  "file": "sa3_639.msh",
+  "verts": 459,
+  "tris": 560,
+  "submeshes": 1,
+  "center": [
+   -0.2384,
+   -1.7106,
+   0.5269
+  ],
+  "radius": 3.3649
+ },
+ "library/unity default resources:10202": {
+  "name": "cube",
+  "file": "builtin_10202.msh",
+  "verts": 24,
+  "tris": 12,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 0.866
+ },
+ "library/unity default resources:10207": {
+  "name": "sphere",
+  "file": "builtin_10207.msh",
+  "verts": 187,
+  "tris": 320,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 0.5
+ },
+ "library/unity default resources:10209": {
+  "name": "plane",
+  "file": "builtin_10209.msh",
+  "verts": 4,
+  "tris": 2,
+  "submeshes": 1,
+  "center": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "radius": 7.0711
+ }
+}
