@@ -1,0 +1,212 @@
+{
+ "rate": 22050,
+ "clips": [
+  {
+   "source": "sharedassets0.assets",
+   "unity_id": 6,
+   "id": "sharedassets0.assets:6",
+   "name": "intro2",
+   "file": "sa0_6_intro2.pcm",
+   "bytes": 468992,
+   "seconds": 10.63
+  },
+  {
+   "source": "sharedassets2.assets",
+   "unity_id": 7,
+   "id": "sharedassets2.assets:7",
+   "name": "intro",
+   "file": "sa2_7_intro.pcm",
+   "bytes": 1923524,
+   "seconds": 43.62
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 655,
+   "id": "sharedassets3.assets:655",
+   "name": "efeitodemedo2",
+   "file": "sa3_655_efeitodemedo2.pcm",
+   "bytes": 270336,
+   "seconds": 6.13
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 656,
+   "id": "sharedassets3.assets:656",
+   "name": "falaLanterna",
+   "file": "sa3_656_falaLanterna.pcm",
+   "bytes": 107520,
+   "seconds": 2.44
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 657,
+   "id": "sharedassets3.assets:657",
+   "name": "falaDonaClotilde",
+   "file": "sa3_657_falaDonaClotilde.pcm",
+   "bytes": 264772,
+   "seconds": 6.0
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 658,
+   "id": "sharedassets3.assets:658",
+   "name": "doorSlam2",
+   "file": "sa3_658_doorSlam2.pcm",
+   "bytes": 163664,
+   "seconds": 3.71
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 659,
+   "id": "sharedassets3.assets:659",
+   "name": "falaObjetivos",
+   "file": "sa3_659_falaObjetivos.pcm",
+   "bytes": 214528,
+   "seconds": 4.86
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 660,
+   "id": "sharedassets3.assets:660",
+   "name": "correr",
+   "file": "sa3_660_correr.pcm",
+   "bytes": 255080,
+   "seconds": 5.78
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 661,
+   "id": "sharedassets3.assets:661",
+   "name": "getItem",
+   "file": "sa3_661_getItem.pcm",
+   "bytes": 39424,
+   "seconds": 0.89
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 662,
+   "id": "sharedassets3.assets:662",
+   "name": "caminhar_monstro",
+   "file": "sa3_662_caminhar_monstro.pcm",
+   "bytes": 58672,
+   "seconds": 1.33
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 663,
+   "id": "sharedassets3.assets:663",
+   "name": "efeitodemedo",
+   "file": "sa3_663_efeitodemedo.pcm",
+   "bytes": 183296,
+   "seconds": 4.16
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 664,
+   "id": "sharedassets3.assets:664",
+   "name": "call",
+   "file": "sa3_664_call.pcm",
+   "bytes": 81166,
+   "seconds": 1.84
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 665,
+   "id": "sharedassets3.assets:665",
+   "name": "door",
+   "file": "sa3_665_door.pcm",
+   "bytes": 31408,
+   "seconds": 0.71
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 666,
+   "id": "sharedassets3.assets:666",
+   "name": "heart",
+   "file": "sa3_666_heart.pcm",
+   "bytes": 24192,
+   "seconds": 0.55
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 667,
+   "id": "sharedassets3.assets:667",
+   "name": "falaSemChave",
+   "file": "sa3_667_falaSemChave.pcm",
+   "bytes": 135680,
+   "seconds": 3.08
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 668,
+   "id": "sharedassets3.assets:668",
+   "name": "passagem",
+   "file": "sa3_668_passagem.pcm",
+   "bytes": 90112,
+   "seconds": 2.04
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 669,
+   "id": "sharedassets3.assets:669",
+   "name": "terror",
+   "file": "sa3_669_terror.pcm",
+   "bytes": 77200,
+   "seconds": 1.75
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 670,
+   "id": "sharedassets3.assets:670",
+   "name": "metal",
+   "file": "sa3_670_metal.pcm",
+   "bytes": 26090,
+   "seconds": 0.59
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 671,
+   "id": "sharedassets3.assets:671",
+   "name": "box",
+   "file": "sa3_671_box.pcm",
+   "bytes": 24990,
+   "seconds": 0.57
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 672,
+   "id": "sharedassets3.assets:672",
+   "name": "caminhar",
+   "file": "sa3_672_caminhar.pcm",
+   "bytes": 466944,
+   "seconds": 10.59
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 673,
+   "id": "sharedassets3.assets:673",
+   "name": "attackMonster",
+   "file": "sa3_673_attackMonster.pcm",
+   "bytes": 156064,
+   "seconds": 3.54
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 674,
+   "id": "sharedassets3.assets:674",
+   "name": "efeitodemedo3",
+   "file": "sa3_674_efeitodemedo3.pcm",
+   "bytes": 214016,
+   "seconds": 4.85
+  },
+  {
+   "source": "sharedassets3.assets",
+   "unity_id": 675,
+   "id": "sharedassets3.assets:675",
+   "name": "doorSlam",
+   "file": "sa3_675_doorSlam.pcm",
+   "bytes": 120144,
+   "seconds": 2.72
+  }
+ ]
+}
