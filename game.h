@@ -4,7 +4,7 @@
 #define GAME_H
 
 #include "player.h"
-#include "audio.h"
+#include "engine/audio.h"
 
 #ifdef _EE
 #include <gsKit.h>
