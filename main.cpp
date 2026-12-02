@@ -119,6 +119,15 @@ int main()
             gfx.tex[i].Width = 0;
             continue;
         }
+        // Prueba temporal: omitir la textura 25 (sa3_169_pia.png)
+        // sin borrar el PNG ni desplazar su indice/materiales.
+        if (i == 24) {
+            gfx.tex[i].Width = 0;
+            diagScreen(&gfx, font, progress, path,
+                       "PRUEBA: textura 25 omitida",
+                       "El PNG original se conserva");
+            continue;
+        }
         // gsKit_texture_png() no solo decodifica: internamente reserva VRAM,
         // sube la textura al GS y libera Mem/Clut antes de retornar.
         // No llamar gsKit_texture_upload() otra vez: seria una segunda subida
