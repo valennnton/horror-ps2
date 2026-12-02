@@ -205,7 +205,7 @@ int main()
         int tris = 0;
         for (int i = 0; i < LEVEL2_MESHINST_COUNT; i++) {             // centros actuales (puertas y enemigos se mueven)
             for (int k = 0; k < 3; k++) g_cull[i].center[k] = g_game.icenter[i][k];
-            g_cull[i].radius = level2_meshinst[i].radius; g_cull[i].tris = level2_meshinst[i].tris;
+            g_cull[i].radius = level2_meshinst[i].radius; g_cull[i].tris = gameInstVisible(&g_game, i) ? level2_meshinst[i].tris : 0;
         }
         const int nvis = cullVisible(g_cull, LEVEL2_MESHINST_COUNT, cam.pos, cam.fwd, cs, vis, 1024, &tris);
 
