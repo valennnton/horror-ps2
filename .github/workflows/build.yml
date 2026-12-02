@@ -49,7 +49,7 @@ jobs:
           # Keep PS2SDK headers after the compiler's standard C/C++ headers.
           # Using -I for ps2sdk/include can shadow the toolchain's stdio.h,
           # which breaks <cstdio> and declarations such as FILE/fopen.
-          make EE_INCS="-I. -Iengine -Iaudio -I$GSKIT_INC -idirafter $PS2SDK/include -idirafter $PS2SDK/common/include -idirafter $PS2SDK/ee/include -idirafter $PS2SDK/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2SDK/ports/lib -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lpng -lz -lm -lc -lkernel"
+          make GAME_ROOT='"mass:/"' EE_INCS="-I. -Iengine -Iaudio -I$GSKIT_INC -idirafter $PS2SDK/include -idirafter $PS2SDK/common/include -idirafter $PS2SDK/ee/include -idirafter $PS2SDK/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2SDK/ports/lib -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lpng -lz -lm -lc -lkernel"
 
       - name: Package complete game (ELF + 3D + textures + audio)
         run: |
@@ -72,10 +72,10 @@ jobs:
           Este paquete incluye horror.elf y los recursos externos del juego:
           meshes/ (modelos 3D), textures/ (texturas) y audio/ (sonidos).
 
-          IMPORTANTE: el ELF compilado usa GAME_ROOT="host:".
-          Para ejecutarlo con PCSX2/ps2client, coloca TODO el contenido de esta
-          carpeta en el directorio compartido configurado como filesystem host.
-          audsrv.irx debe quedar junto a horror.elf.
+          IMPORTANTE: este ELF está compilado para buscar los recursos en mass:/.
+          Copia TODO el contenido de esta carpeta a la raíz del pendrive USB.
+          Ejecuta horror.elf desde wLaunchELF. El acceso mass: requiere que los
+          controladores USB (usbd y usbhdfsd) estén cargados por el entorno.
 
           No ejecutes solamente horror.elf: necesita las carpetas meshes,
           textures y audio en la ruta indicada.
