@@ -139,10 +139,9 @@ int main()
             continue;
         }
         unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM);
-        snprintf(line1, sizeof line1, "PNG OK: %ux%u PSM:%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height, (unsigned)gfx.tex[i].PSM);
-        snprintf(line2, sizeof line2, "GS antes:%u despues:%u", gsBefore, gsAfter);
-        snprintf(line3, sizeof line3, "VRAM usada estimada: %u KB", (textureVramUsed + texBytes) / 1024);
-        diagScreen(&gfx, font, progress, path, line1, line2);
+        // El PNG ya retorno correctamente. No refrescar el GS aqui:
+        // la siguiente iteracion mostrara el siguiente indice/archivo.
+        // Asi evitamos que el diagnostico interrumpa la transicion entre cargas.
         if (gfx.tex[i].PSM == GS_PSM_T8) texBytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
         else if (gfx.tex[i].PSM == GS_PSM_T4) texBytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
         textureVramUsed += texBytes;
