@@ -118,14 +118,21 @@ int main()
         // No llamar gsKit_texture_upload() otra vez: seria una segunda subida
         // usando buffers que gsKit ya libero.
         diagScreen(&gfx, font, progress, path, "Decodificando y subiendo PNG...", 0);
+        const unsigned int gsBefore = gfx.gs->CurrentPointer;
         int pngResult = gsKit_texture_png(gfx.gs, &gfx.tex[i], path);
+        const unsigned int gsAfter = gfx.gs->CurrentPointer;
         if (pngResult < 0) {
             gfx.tex[i].Width = 0;
-            // No forzar otro flip del GS desde la ruta de error: el siguiente
-            // ciclo mostrara el nombre del proximo recurso.
+            snprintf(line1, sizeof line1, "ERROR PNG #%d", i + 1);
+            snprintf(line2, sizeof line2, "GS antes:%u despues:%u", gsBefore, gsAfter);
+            diagScreen(&gfx, font, progress, path, line1, line2);
             continue;
         }
         unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM);
+        snprintf(line1, sizeof line1, "PNG OK: %ux%u PSM:%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height, (unsigned)gfx.tex[i].PSM);
+        snprintf(line2, sizeof line2, "GS antes:%u despues:%u", gsBefore, gsAfter);
+        snprintf(line3, sizeof line3, "VRAM usada estimada: %u KB", (textureVramUsed + texBytes) / 1024);
+        diagScreen(&gfx, font, progress, path, line1, line2);
         if (gfx.tex[i].PSM == GS_PSM_T8) texBytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
         else if (gfx.tex[i].PSM == GS_PSM_T4) texBytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
         textureVramUsed += texBytes;
