@@ -128,9 +128,13 @@ int main()
         if (gfx.tex[i].PSM == GS_PSM_T8) texBytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
         else if (gfx.tex[i].PSM == GS_PSM_T4) texBytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
         textureVramUsed += texBytes;
-        snprintf(line1, sizeof line1, "Textura subida: %ux%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height);
-        snprintf(line2, sizeof line2, "VRAM estimada: %u KB", textureVramUsed / 1024);
+        // Datos reales que expone gsKit: puntero de asignacion y direcciones
+        // de textura/paleta. No se confunden con RAM libre del sistema.
+        snprintf(line1, sizeof line1, "Subida: %ux%u PSM:%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height, (unsigned)gfx.tex[i].PSM);
+        snprintf(line2, sizeof line2, "GS ptr:%u Tex:%u", (unsigned)gfx.gs->CurrentPointer, (unsigned)gfx.tex[i].Vram);
+        snprintf(line3, sizeof line3, "CLUT:%u Mem:%s", (unsigned)gfx.tex[i].VramClut, gfx.tex[i].Mem ? "activa" : "liberada");
         diagScreen(&gfx, font, progress, path, line1, line2);
+        diagScreen(&gfx, font, progress, path, line3, "Preparando siguiente textura...");
         okTex++;
     }
     snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
