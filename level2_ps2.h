@@ -624,7 +624,7 @@ static const char* const level2_texture_files[] = {
     "textures/sa3_202_woodBox.png",
     "textures/sa3_169_pia.png",
     "textures/sa3_142_cortina.png",
-    "textures/sa3_156_quadro4.png",
+    "", // textura 26 retirada; indice reservado para no desplazar materiales
     "textures/sa3_211_container_padrão.png",
     "textures/sa3_230_piso2.png",
     "textures/sa3_187_fonte.png",

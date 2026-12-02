@@ -705,22 +705,6 @@
  },
  {
   "source": "sharedassets3.assets",
-  "unity_id": 156,
-  "name": "quadro4",
-  "file": "sa3_156_quadro4.png",
-  "orig": [
-   256,
-   256
-  ],
-  "size": [
-   128,
-   128
-  ],
-  "alpha": true,
-  "vram_bytes": 17408
- },
- {
-  "source": "sharedassets3.assets",
   "unity_id": 157,
   "name": "objetivo4Check",
   "file": "sa3_157_objetivo4Check.png",
