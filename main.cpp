@@ -113,14 +113,14 @@ int main()
     for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
         snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
-        // Prueba temporal: omitir SOLO la textura 27 para comprobar si
-        // ese archivo provoca el bloqueo. Se conserva su entrada e indice
-        // en el array; el PNG original sigue dentro del paquete del juego.
-        if (i == 26) {
+        // Prueba temporal: omitir SOLO la textura 26 para comprobar si
+        // su carga provoca el bloqueo. La textura 27 vuelve a probarse.
+        // Se conserva la entrada, el indice y el PNG original del paquete.
+        if (i == 25) {
             gfx.tex[i].Width = 0;
             diagScreen(&gfx, font, progress, path,
-                       "PRUEBA: textura omitida temporalmente",
-                       "El archivo original se conserva");
+                       "PRUEBA: textura 26 omitida",
+                       "Textura 27 se probara normalmente");
             continue;
         }
         // gsKit_texture_png() no solo decodifica: internamente reserva VRAM,
