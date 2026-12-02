@@ -24,8 +24,8 @@
 #ifndef GAME_ROOT
 #define GAME_ROOT "host:"        // "mass:/ps2_level/" (USB), "mc0:/ps2_level/" (memory card), "cdrom0:\\"...
 #endif
-#ifndef AUDSRV_IRX
-#define AUDSRV_IRX "host:audsrv.irx"      // audsrv.irx del PS2SDK ($PS2SDK/iop/irx/audsrv.irx)
+#ifndef AUDSRV_IRX_PATH
+#define AUDSRV_IRX_PATH "host:audsrv.irx" // Copiar audsrv.irx al filesystem host de PCSX2/ps2client.
 #endif
 
 static const float EYE_HEIGHT    = 1.47f;    // altura de la cámara sobre el CharacterController (de la escena Unity)
@@ -50,7 +50,7 @@ static void loadIopModules()
     SifLoadModule("rom0:SIO2MAN", 0, NULL);      // libpad
     SifLoadModule("rom0:PADMAN", 0, NULL);
     SifLoadModule("rom0:LIBSD", 0, NULL);        // audio
-    SifLoadModule(AUDSRV_IRX, 0, NULL);
+    SifLoadModule(AUDSRV_IRX_PATH, 0, NULL);
 }
 
 static PcmClip* clip(int idx) { return (idx >= 0 && idx < LEVEL2_CLIP_COUNT && g_clips[idx].frames) ? &g_clips[idx] : 0; }
