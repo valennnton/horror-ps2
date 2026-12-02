@@ -103,6 +103,7 @@ int main()
 
     // --- datos del nivel: mostrar en pantalla el archivo exacto antes de abrirlo ---
     int okTex = 0, okMesh = 0, okSnd = 0;
+    unsigned int meshRamUsed = 0, audioRamUsed = 0;
     char line1[96], line2[96], line3[96], path[256], progress[96];
     gfx.tex = (GSTEXTURE*)calloc(LEVEL2_TEXTURE_COUNT, sizeof(GSTEXTURE));
     gfx.ntex = LEVEL2_TEXTURE_COUNT;
@@ -141,21 +142,34 @@ int main()
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_mesh_files[i]);
         snprintf(progress, sizeof progress, "MODELO 3D %d/%d", i + 1, LEVEL2_MESH_COUNT);
         diagScreen(&gfx, font, line1, progress, path, "Abriendo MSH...");
-        okMesh += meshLoad(&g_meshes[i], path);
+        if (meshLoad(&g_meshes[i], path)) {
+            const Mesh& m = g_meshes[i];
+            const unsigned int sb = m.h.nsub * sizeof(MshSub);
+            const unsigned int vb = m.h.nverts * sizeof(MshVertex);
+            const unsigned int ib = (m.h.nindices * 2 + 3) & ~3u;
+            meshRamUsed += sb + vb + ib;
+            okMesh++;
+        }
     }
     snprintf(line2, sizeof line2, "Modelos 3D: %d/%d", okMesh, LEVEL2_MESH_COUNT);
     for (int i = 0; i < LEVEL2_CLIP_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_clip_files[i]);
         snprintf(progress, sizeof progress, "AUDIO PCM %d/%d", i + 1, LEVEL2_CLIP_COUNT);
         diagScreen(&gfx, font, line1, line2, progress, path);
-        okSnd += audioLoadClip(&g_clips[i], path);
+        if (audioLoadClip(&g_clips[i], path)) {
+            audioRamUsed += g_clips[i].frames * sizeof(short);
+            okSnd++;
+        }
     }
     snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
     diagScreen(&gfx, font, line1, line2, line3, "Inicializando audio...");
     audioInit(AUDIO_RATE);
     diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
     startSession();
-    diagScreen(&gfx, font, "Carga terminada", line1, line2, line3);
+    snprintf(line1, sizeof line1, "RAM modelos: %u KB", meshRamUsed / 1024);
+    snprintf(line2, sizeof line2, "RAM audio: %u KB", audioRamUsed / 1024);
+    snprintf(line3, sizeof line3, "VRAM texturas: %u KB / %u KB", textureVramUsed / 1024, textureVramBudget / 1024);
+    diagScreen(&gfx, font, "Carga terminada - memoria medida", line1, line2, line3);
 
     const float dt = 1.0f / 60.0f;               // NTSC; usá 1/50 en PAL (o medí el tiempo real)
     const float halfFov = 0.70f;                 // medio FOV horizontal + margen
