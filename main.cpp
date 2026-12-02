@@ -44,6 +44,18 @@ static float   g_pos[3], g_groundY;
 struct CullInst { float center[3]; float radius; unsigned short tris; };
 static CullInst g_cull[LEVEL2_MESHINST_COUNT];
 
+static void diagScreen(Gfx* gfx, GSFONTM* font, const char* a, const char* b, const char* c, const char* d)
+{
+    gfxBegin(gfx);
+    const u64 white = GS_SETREG_RGBAQ(0xFF, 0xFF, 0xFF, 0x80, 0x00);
+    gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 24.0f, 3, 0.75f, white, "DREAM FALLEN - DIAGNOSTICO");
+    if (a) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 90.0f, 3, 0.65f, white, a);
+    if (b) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 130.0f, 3, 0.65f, white, b);
+    if (c) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 170.0f, 3, 0.65f, white, c);
+    if (d) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 210.0f, 3, 0.65f, white, d);
+    gfxEnd(gfx);
+}
+
 static void loadIopModules()
 {
     SifInitRpc(0);
@@ -80,16 +92,22 @@ static void startSession()
 
 int main()
 {
-    loadIopModules();
-    audioInit(AUDIO_RATE);
-
     Gfx gfx; gfxInit(&gfx);
     GSFONTM* font = gsKit_init_fontm();
     gsKit_fontm_upload(gfx.gs, font);
     font->Spacing = 0.9f;
+    diagScreen(&gfx, font, "Video GS: inicializado", "Cargando modulos IOP...", 0, 0);
+
+    loadIopModules();
+    diagScreen(&gfx, font, "Video GS: OK", "Modulos IOP: cargados (verificar)", "Inicializando audio...", 0);
+    audioInit(AUDIO_RATE);
 
     // --- datos del nivel ---
+    diagScreen(&gfx, font, "Leyendo recursos desde mass:/", "Cargando texturas PNG...", 0, 0);
     int okTex = gfxLoadTextures(&gfx, GAME_ROOT, level2_texture_files, LEVEL2_TEXTURE_COUNT);
+    char line1[96], line2[96], line3[96];
+    snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
+    diagScreen(&gfx, font, line1, "Cargando modelos MSH...", 0, 0);
     int okMesh = 0, okSnd = 0; char path[256];
     for (int i = 0; i < LEVEL2_MESH_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_mesh_files[i]);
