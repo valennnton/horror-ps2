@@ -107,34 +107,30 @@ int main()
     char line1[96], line2[96], line3[96], path[256], progress[96];
     gfx.tex = (GSTEXTURE*)calloc(LEVEL2_TEXTURE_COUNT, sizeof(GSTEXTURE));
     gfx.ntex = LEVEL2_TEXTURE_COUNT;
-    // Reservar margen para framebuffer/Z-buffer y evitar agotar los 4 MB de VRAM.
-    // El tamaño se calcula con las dimensiones y el formato reales que devolvió gsKit.
-    const unsigned int textureVramBudget = 1500 * 1024;
+    // Estimación informativa de VRAM ocupada; gsKit administra y valida
+    // las reservas reales teniendo en cuenta framebuffer y Z-buffer.
     unsigned int textureVramUsed = 0;
     for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
         snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
-        diagScreen(&gfx, font, progress, path, "Decodificando PNG...", 0);
+        // gsKit_texture_png() no solo decodifica: internamente reserva VRAM,
+        // sube la textura al GS y libera Mem/Clut antes de retornar.
+        // No llamar gsKit_texture_upload() otra vez: seria una segunda subida
+        // usando buffers que gsKit ya libero.
+        diagScreen(&gfx, font, progress, path, "Decodificando y subiendo PNG...", 0);
         int pngResult = gsKit_texture_png(gfx.gs, &gfx.tex[i], path);
         if (pngResult < 0) {
             gfx.tex[i].Width = 0;
-            diagScreen(&gfx, font, progress, path, "ERROR: no se pudo decodificar", 0);
+            diagScreen(&gfx, font, progress, path, "ERROR: PNG o reserva VRAM", "Continuando con el resto...");
             continue;
         }
-        unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM) + 1024;
-        if (textureVramUsed + texBytes > textureVramBudget) {
-            gfx.tex[i].Width = 0; // renderiza este material con color plano, sin bloquear la consola
-            snprintf(line1, sizeof line1, "VRAM llena: omitida (%u KB)", texBytes / 1024);
-            snprintf(line2, sizeof line2, "Usada: %u KB / %u KB", textureVramUsed / 1024, textureVramBudget / 1024);
-            diagScreen(&gfx, font, progress, path, line1, line2);
-            continue;
-        }
-        snprintf(line1, sizeof line1, "Textura: %ux%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height);
-        snprintf(line2, sizeof line2, "VRAM: %u KB / %u KB", (textureVramUsed + texBytes) / 1024, textureVramBudget / 1024);
-        diagScreen(&gfx, font, progress, path, line1, "Subiendo textura a memoria GS");
-        gfx.tex[i].Filter = GS_FILTER_NEAREST;
-        gsKit_texture_upload(gfx.gs, &gfx.tex[i]);
+        unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM);
+        if (gfx.tex[i].PSM == GS_PSM_T8) texBytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
+        else if (gfx.tex[i].PSM == GS_PSM_T4) texBytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
         textureVramUsed += texBytes;
+        snprintf(line1, sizeof line1, "Textura subida: %ux%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height);
+        snprintf(line2, sizeof line2, "VRAM estimada: %u KB", textureVramUsed / 1024);
+        diagScreen(&gfx, font, progress, path, line1, line2);
         okTex++;
     }
     snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
@@ -168,7 +164,7 @@ int main()
     startSession();
     snprintf(line1, sizeof line1, "RAM modelos: %u KB", meshRamUsed / 1024);
     snprintf(line2, sizeof line2, "RAM audio: %u KB", audioRamUsed / 1024);
-    snprintf(line3, sizeof line3, "VRAM texturas: %u KB / %u KB", textureVramUsed / 1024, textureVramBudget / 1024);
+    snprintf(line3, sizeof line3, "VRAM texturas: %u KB (estimado)", textureVramUsed / 1024);
     diagScreen(&gfx, font, "Carga terminada - memoria medida", line1, line2, line3);
 
     const float dt = 1.0f / 60.0f;               // NTSC; usá 1/50 en PAL (o medí el tiempo real)
