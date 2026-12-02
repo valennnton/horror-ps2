@@ -106,6 +106,10 @@ int main()
     char line1[96], line2[96], line3[96], path[256], progress[96];
     gfx.tex = (GSTEXTURE*)calloc(LEVEL2_TEXTURE_COUNT, sizeof(GSTEXTURE));
     gfx.ntex = LEVEL2_TEXTURE_COUNT;
+    // Reservar margen para framebuffer/Z-buffer y evitar agotar los 4 MB de VRAM.
+    // El tamaño se calcula con las dimensiones y el formato reales que devolvió gsKit.
+    const unsigned int textureVramBudget = 1500 * 1024;
+    unsigned int textureVramUsed = 0;
     for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
         snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
@@ -116,9 +120,20 @@ int main()
             diagScreen(&gfx, font, progress, path, "ERROR: no se pudo decodificar", 0);
             continue;
         }
-        diagScreen(&gfx, font, progress, path, "PNG decodificado", "Subiendo textura a memoria GS");
+        unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM) + 1024;
+        if (textureVramUsed + texBytes > textureVramBudget) {
+            gfx.tex[i].Width = 0; // renderiza este material con color plano, sin bloquear la consola
+            snprintf(line1, sizeof line1, "VRAM llena: omitida (%u KB)", texBytes / 1024);
+            snprintf(line2, sizeof line2, "Usada: %u KB / %u KB", textureVramUsed / 1024, textureVramBudget / 1024);
+            diagScreen(&gfx, font, progress, path, line1, line2);
+            continue;
+        }
+        snprintf(line1, sizeof line1, "Textura: %ux%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height);
+        snprintf(line2, sizeof line2, "VRAM: %u KB / %u KB", (textureVramUsed + texBytes) / 1024, textureVramBudget / 1024);
+        diagScreen(&gfx, font, progress, path, line1, "Subiendo textura a memoria GS");
         gfx.tex[i].Filter = GS_FILTER_NEAREST;
         gsKit_texture_upload(gfx.gs, &gfx.tex[i]);
+        textureVramUsed += texBytes;
         okTex++;
     }
     snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
