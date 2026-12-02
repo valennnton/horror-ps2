@@ -50,6 +50,10 @@ int cullVisible(const T* inst, int count, const float cam[3], const float fwd[3]
     int n = 0;
     for (int i = 0; i < count && n < outMax; i++)
     {
+        // Las instancias ocultas llegan con tris == 0: no deben entrar al ordenamiento
+        // ni ocupar espacio del listado visible.
+        if (inst[i].tris == 0) continue;
+
         const float vx = inst[i].center[0] - cam[0];
         const float vy = inst[i].center[1] - cam[1];
         const float vz = inst[i].center[2] - cam[2];
