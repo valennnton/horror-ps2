@@ -121,20 +121,18 @@ int main()
         int pngResult = gsKit_texture_png(gfx.gs, &gfx.tex[i], path);
         if (pngResult < 0) {
             gfx.tex[i].Width = 0;
-            diagScreen(&gfx, font, progress, path, "ERROR: PNG o reserva VRAM", "Continuando con el resto...");
+            // No forzar otro flip del GS desde la ruta de error: el siguiente
+            // ciclo mostrara el nombre del proximo recurso.
             continue;
         }
         unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM);
         if (gfx.tex[i].PSM == GS_PSM_T8) texBytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
         else if (gfx.tex[i].PSM == GS_PSM_T4) texBytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
         textureVramUsed += texBytes;
-        // Datos reales que expone gsKit: puntero de asignacion y direcciones
-        // de textura/paleta. No se confunden con RAM libre del sistema.
-        snprintf(line1, sizeof line1, "Subida: %ux%u PSM:%u", (unsigned)gfx.tex[i].Width, (unsigned)gfx.tex[i].Height, (unsigned)gfx.tex[i].PSM);
-        snprintf(line2, sizeof line2, "GS ptr:%u Tex:%u", (unsigned)gfx.gs->CurrentPointer, (unsigned)gfx.tex[i].Vram);
-        snprintf(line3, sizeof line3, "CLUT:%u Mem:%s", (unsigned)gfx.tex[i].VramClut, gfx.tex[i].Mem ? "activa" : "liberada");
-        diagScreen(&gfx, font, progress, path, line1, line2);
-        diagScreen(&gfx, font, progress, path, line3, "Preparando siguiente textura...");
+        // Contabilizar y guardar datos en RAM solamente. Evitamos dos flips
+        // adicionales por textura: el proximo ciclo mostrara el siguiente
+        // archivo antes de abrirlo. Asi distinguimos un bloqueo de pantalla
+        // de un bloqueo dentro del decodificador/subida PNG.
         okTex++;
     }
     snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
