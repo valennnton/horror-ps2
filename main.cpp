@@ -113,13 +113,16 @@ int main()
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_mesh_files[i]);
         okMesh += meshLoad(&g_meshes[i], path);
     }
+    snprintf(line2, sizeof line2, "Modelos 3D: %d/%d", okMesh, LEVEL2_MESH_COUNT);
+    diagScreen(&gfx, font, line1, line2, "Cargando audio PCM...", 0);
     for (int i = 0; i < LEVEL2_CLIP_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_clip_files[i]);
         okSnd += audioLoadClip(&g_clips[i], path);
     }
-    printf("texturas %d/%d, mallas %d/%d, sonidos %d/%d\n", okTex, LEVEL2_TEXTURE_COUNT, okMesh, LEVEL2_MESH_COUNT, okSnd, LEVEL2_CLIP_COUNT);
-
+    snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
+    diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
     startSession();
+    diagScreen(&gfx, font, "Carga terminada", line1, line2, line3);
 
     const float dt = 1.0f / 60.0f;               // NTSC; usá 1/50 en PAL (o medí el tiempo real)
     const float halfFov = 0.70f;                 // medio FOV horizontal + margen
