@@ -109,8 +109,14 @@ int main()
     for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
         snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
-        diagScreen(&gfx, font, progress, path, "Abriendo PNG...", 0);
-        if (gsKit_texture_png(gfx.gs, &gfx.tex[i], path) < 0) { gfx.tex[i].Width = 0; continue; }
+        diagScreen(&gfx, font, progress, path, "Decodificando PNG...", 0);
+        int pngResult = gsKit_texture_png(gfx.gs, &gfx.tex[i], path);
+        if (pngResult < 0) {
+            gfx.tex[i].Width = 0;
+            diagScreen(&gfx, font, progress, path, "ERROR: no se pudo decodificar", 0);
+            continue;
+        }
+        diagScreen(&gfx, font, progress, path, "PNG decodificado", "Subiendo textura a memoria GS");
         gfx.tex[i].Filter = GS_FILTER_NEAREST;
         gsKit_texture_upload(gfx.gs, &gfx.tex[i]);
         okTex++;
