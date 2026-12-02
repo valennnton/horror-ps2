@@ -113,6 +113,16 @@ int main()
     for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
         snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
+        // Prueba temporal: omitir SOLO la textura 27 para comprobar si
+        // ese archivo provoca el bloqueo. Se conserva su entrada e indice
+        // en el array; el PNG original sigue dentro del paquete del juego.
+        if (i == 26) {
+            gfx.tex[i].Width = 0;
+            diagScreen(&gfx, font, progress, path,
+                       "PRUEBA: textura omitida temporalmente",
+                       "El archivo original se conserva");
+            continue;
+        }
         // gsKit_texture_png() no solo decodifica: internamente reserva VRAM,
         // sube la textura al GS y libera Mem/Clut antes de retornar.
         // No llamar gsKit_texture_upload() otra vez: seria una segunda subida
