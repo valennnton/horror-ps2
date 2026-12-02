@@ -2,7 +2,6 @@
 //   Controles: stick izq = caminar | stick der = mirar | R1 = correr | Cuadrado = linterna
 //              X = interactuar | Select = objetivos | Start = salir (o reiniciar al ganar/perder)
 #include <stdio.h>
-#include <cstdio>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
