@@ -39,8 +39,8 @@ jobs:
 
           GSKIT_INC=$(find /usr/local/ps2dev -name "gsKit.h" | head -1 | xargs dirname)
           GSKIT_LIB=$(find /usr/local/ps2dev -name "libgskit*" | head -1 | xargs dirname)
-          AUDSRV_INC=$(find /usr/local/ps2dev -name "audsrv.h" | head -1 | xargs dirname)
-          AUDSRV_LIB=$(find /usr/local/ps2dev -name "libaudsrv*" | head -1 | xargs dirname)
+          AUDSRV_INC=$PS2SDK/ee/include
+          AUDSRV_LIB=$PS2SDK/ee/lib
 
           echo "GSKIT_INC=$GSKIT_INC"
           echo "GSKIT_LIB=$GSKIT_LIB"
