@@ -99,27 +99,39 @@ int main()
     diagScreen(&gfx, font, "Video GS: inicializado", "Cargando modulos IOP...", 0, 0);
 
     loadIopModules();
-    diagScreen(&gfx, font, "Video GS: OK", "Modulos IOP: cargados (verificar)", "Inicializando audio...", 0);
-    audioInit(AUDIO_RATE);
+    diagScreen(&gfx, font, "Video GS: OK", "Modulos IOP: cargados (verificar)", "Preparando carga de archivos...", 0);
 
-    // --- datos del nivel ---
-    diagScreen(&gfx, font, "Leyendo recursos desde mass:/", "Cargando texturas PNG...", 0, 0);
-    int okTex = gfxLoadTextures(&gfx, GAME_ROOT, level2_texture_files, LEVEL2_TEXTURE_COUNT);
-    char line1[96], line2[96], line3[96];
+    // --- datos del nivel: mostrar en pantalla el archivo exacto antes de abrirlo ---
+    int okTex = 0, okMesh = 0, okSnd = 0;
+    char line1[96], line2[96], line3[96], path[256], progress[96];
+    gfx.tex = (GSTEXTURE*)calloc(LEVEL2_TEXTURE_COUNT, sizeof(GSTEXTURE));
+    gfx.ntex = LEVEL2_TEXTURE_COUNT;
+    for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
+        snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
+        snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
+        diagScreen(&gfx, font, progress, path, "Abriendo PNG...", 0);
+        if (gsKit_texture_png(gfx.gs, &gfx.tex[i], path) < 0) { gfx.tex[i].Width = 0; continue; }
+        gfx.tex[i].Filter = GS_FILTER_NEAREST;
+        gsKit_texture_upload(gfx.gs, &gfx.tex[i]);
+        okTex++;
+    }
     snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
-    diagScreen(&gfx, font, line1, "Cargando modelos MSH...", 0, 0);
-    int okMesh = 0, okSnd = 0; char path[256];
     for (int i = 0; i < LEVEL2_MESH_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_mesh_files[i]);
+        snprintf(progress, sizeof progress, "MODELO 3D %d/%d", i + 1, LEVEL2_MESH_COUNT);
+        diagScreen(&gfx, font, line1, progress, path, "Abriendo MSH...");
         okMesh += meshLoad(&g_meshes[i], path);
     }
     snprintf(line2, sizeof line2, "Modelos 3D: %d/%d", okMesh, LEVEL2_MESH_COUNT);
-    diagScreen(&gfx, font, line1, line2, "Cargando audio PCM...", 0);
     for (int i = 0; i < LEVEL2_CLIP_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_clip_files[i]);
+        snprintf(progress, sizeof progress, "AUDIO PCM %d/%d", i + 1, LEVEL2_CLIP_COUNT);
+        diagScreen(&gfx, font, line1, line2, progress, path);
         okSnd += audioLoadClip(&g_clips[i], path);
     }
     snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
+    diagScreen(&gfx, font, line1, line2, line3, "Inicializando audio...");
+    audioInit(AUDIO_RATE);
     diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
     startSession();
     diagScreen(&gfx, font, "Carga terminada", line1, line2, line3);
