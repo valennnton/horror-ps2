@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <gsKit.h>
+#include <gsToolkit.h>  // gsKit_texture_png()
 #include <dmaKit.h>
 #include "render.h"
 
