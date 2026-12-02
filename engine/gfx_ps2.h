@@ -5,7 +5,6 @@
 #define GFX_PS2_H
 
 #include <stdio.h>
-#include <cstdio>
 #include <math.h>
 #include <gsKit.h>
 #include <gsToolkit.h>  // gsKit_texture_png()
