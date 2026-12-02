@@ -51,6 +51,41 @@ jobs:
           # which breaks <cstdio> and declarations such as FILE/fopen.
           make EE_INCS="-I. -Iengine -Iaudio -I$GSKIT_INC -idirafter $PS2SDK/include -idirafter $PS2SDK/common/include -idirafter $PS2SDK/ee/include -idirafter $PS2SDK/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2SDK/ports/lib -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lpng -lz -lm -lc -lkernel"
 
+      - name: Package complete game (ELF + 3D + textures + audio)
+        run: |
+          mkdir -p dist
+          cp horror.elf dist/
+          cp -R meshes textures audio dist/
+
+          # audsrv.irx is needed by the PS2 audio driver; include it when present in PS2SDK.
+          AUDSRV_IRX=$(find "$PS2DEV" -iname "audsrv.irx" -print -quit)
+          if [ -n "$AUDSRV_IRX" ]; then
+            cp "$AUDSRV_IRX" dist/audsrv.irx
+          else
+            echo "WARNING: audsrv.irx was not found; audio may not initialize until it is supplied."
+          fi
+
+          cat > dist/LEEME.txt <<'EOF'
+          DREAM FALLEN - PAQUETE PS2
+
+          Este paquete incluye horror.elf y los recursos externos del juego:
+          meshes/ (modelos 3D), textures/ (texturas) y audio/ (sonidos).
+
+          IMPORTANTE: el ELF compilado usa GAME_ROOT="host:".
+          Para ejecutarlo con PCSX2/ps2client, coloca TODO el contenido de esta
+          carpeta en el directorio compartido configurado como filesystem host.
+          audsrv.irx debe quedar junto a horror.elf.
+
+          No ejecutes solamente horror.elf: necesita las carpetas meshes,
+          textures y audio en la ruta indicada.
+          EOF
+
+      - name: Upload complete game package
+        uses: actions/upload-artifact@v4
+        with:
+          name: horror-ps2-completo
+          path: dist/
+
       - name: Upload ELF
         uses: actions/upload-artifact@v4
         with:
