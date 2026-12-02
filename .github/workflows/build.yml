@@ -58,6 +58,7 @@ jobs:
           cp -R meshes textures audio dist/
 
           # audsrv.irx is needed by the PS2 audio driver; include it when present in PS2SDK.
+          PS2DEV=/usr/local/ps2dev
           AUDSRV_IRX=$(find "$PS2DEV" -iname "audsrv.irx" -print -quit)
           if [ -n "$AUDSRV_IRX" ]; then
             cp "$AUDSRV_IRX" dist/audsrv.irx
