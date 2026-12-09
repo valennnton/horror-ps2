@@ -123,7 +123,15 @@ static int nearestPendingTexture(const float playerPos[3], float maxDistanceSq)
             const float dy = g_game.icenter[i][1] - playerPos[1];
             const float dz = g_game.icenter[i][2] - playerPos[2];
             const float d2 = dx*dx + dy*dy + dz*dz;
-            if (d2 < nearestSq) nearestSq = d2;
+
+            // Medir hasta la superficie de la malla, no hasta su centro.
+            // El piso ocupa gran parte del nivel: su centro puede quedar lejos
+            // aunque el jugador ya esté encima y necesite su textura.
+            const float centerDistance = sqrtf(d2);
+            const float surfaceDistance = centerDistance - inst.radius;
+            const float surfaceDistanceSq = surfaceDistance > 0.0f
+                ? surfaceDistance * surfaceDistance : 0.0f;
+            if (surfaceDistanceSq < nearestSq) nearestSq = surfaceDistanceSq;
         }
 
         if (nearestSq <= bestDistanceSq) {
