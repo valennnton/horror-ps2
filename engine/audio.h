@@ -36,7 +36,7 @@ struct AudioMixer {
     int   n, rate;
     int   deviceReady;
     float master, carry;
-    AudioMixer() : n(0), rate(22050), master(1.0f), carry(0.0f), deviceReady(0) {}
+    AudioMixer() : n(0), rate(22050), deviceReady(0), master(1.0f), carry(0.0f) {}
 };
 // Una única instancia compartida por todos los .cpp (inline + static local: ODR de C++11).
 inline AudioMixer& audioMixer() { static AudioMixer m; return m; }
