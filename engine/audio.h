@@ -94,19 +94,21 @@ inline void audioInit(int rate, int enableDevice = 0)
 // Llamar una vez por frame con el tiempo real transcurrido (segundos).
 inline void audioUpdate(float dt)
 {
-#ifdef _EE
-    if (!g_mixer.deviceReady) return;
-#endif
+    // El mezclador debe avanzar también cuando el dispositivo está desactivado:
+    // la lógica del juego consulta isPlaying() para terminar diálogos/eventos.
     g_mixer.carry += dt * g_mixer.rate;
-    int frames = (int)g_mixer.carry; g_mixer.carry -= frames;
-    frames &= ~15;                                   // audsrv trabaja mejor con bloques múltiplos de 32 bytes
+    int frames = (int)g_mixer.carry;
+    frames &= ~15;                                   // bloques múltiplos de 32 bytes
+    g_mixer.carry -= frames;                         // conservar las muestras que no entraron en el bloque
     if (frames <= 0) return;
     static short buf[4096];
     if (frames > 4096) frames = 4096;
     audioMix(buf, frames);
 #ifdef _EE
-    audsrv_wait_audio(frames * 2);
-    audsrv_play_audio((const char*)buf, frames * 2);
+    if (g_mixer.deviceReady) {
+        audsrv_wait_audio(frames * 2);
+        audsrv_play_audio((const char*)buf, frames * 2);
+    }
 #endif
 }
 
