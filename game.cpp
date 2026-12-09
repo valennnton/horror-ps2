@@ -269,15 +269,17 @@ static void eventMachine(Game* g, float dt, const PadInput& in)
     switch (g->currentEvent) {
     case EV_START:
         P.enabled = false; P.footsteps.mute = true;
+        if (in.skipIntro) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); break; }
         g->tStart += dt;
         if (g->tStart > LEVEL2_TIME_TO_START) { gameSwitchEvent(g, EV_OBJECTIVE); playOn(g, g->voice, LEVEL2_CLIP_SPEAK_OBJECTIVE); }
         break;
     case EV_OBJECTIVE:
-        if (!g->voice.isPlaying()) gameSwitchEvent(g, EV_SHOW_OBJECTIVES);
+        if (in.skipIntro) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); }
+        else if (!g->voice.isPlaying()) gameSwitchEvent(g, EV_SHOW_OBJECTIVES);
         break;
     case EV_SHOW_OBJECTIVES:
         g->message = "Aperte SELECT para mostrar os objetivos!";
-        if (in.objectives) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); }
+        if (in.objectives || in.skipIntro) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); }
         break;
     case EV_CLOTILDE:  playOn(g, g->voice, LEVEL2_CLIP_CLOTILDE); gameSwitchEvent(g, EV_NONE); break;
     case EV_FLASHLIGHT:
