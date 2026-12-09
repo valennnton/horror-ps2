@@ -62,7 +62,7 @@ static void loadIopModules()
     SifLoadModule("rom0:SIO2MAN", 0, NULL);      // libpad
     SifLoadModule("rom0:PADMAN", 0, NULL);
     SifLoadModule("rom0:LIBSD", 0, NULL);        // audio
-    SifLoadModule(AUDSRV_IRX_PATH, 0, NULL);
+    // audsrv se desactiva temporalmente: en hardware real su inicializacion\n    // deja el arranque bloqueado. Primero verificamos que el juego avance sin audio.
 }
 
 static PcmClip* clip(int idx) { return (idx >= 0 && idx < LEVEL2_CLIP_COUNT && g_clips[idx].frames) ? &g_clips[idx] : 0; }
@@ -242,8 +242,8 @@ int main()
         }
     }
     snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
-    diagScreen(&gfx, font, line1, line2, line3, "Inicializando audio...");
-    audioInit(AUDIO_RATE);
+    diagScreen(&gfx, font, line1, line2, line3, "Audio desactivado para prueba - continuando...");
+    audioInit(AUDIO_RATE, 0);
     diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
     startSession();
     const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
