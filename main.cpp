@@ -75,6 +75,37 @@ static unsigned char g_textureState[LEVEL2_TEXTURE_COUNT];
 static const float TEXTURE_INITIAL_RADIUS = 25.0f;
 static const float TEXTURE_STREAM_RADIUS  = 48.0f;
 
+// Ultimo intento de carga: se conserva para mostrar el archivo exacto en el panel.
+static int g_lastTextureIndex = -1;
+static int g_lastTextureResult = 0; // -1 o menor = fallo; 0 = aun no intentado; positivo = OK
+
+static const char* gameEventName(int event)
+{
+    switch (event) {
+    case EV_START: return "INTRO";
+    case EV_OBJECTIVE: return "VOZ OBJETIVOS";
+    case EV_SHOW_OBJECTIVES: return "ESPERANDO SELECT";
+    case EV_CLOTILDE: return "VOZ CLOTILDE";
+    case EV_FLASHLIGHT: return "ESPERANDO LINTERNA";
+    case EV_RETURNFLASHLIGHT: return "ESPERANDO CUADRADO";
+    case EV_TRAPSKULL: return "SUSTO";
+    case EV_BACK_DARK: return "OSCURIDAD";
+    case EV_BACK_DARK_END: return "VOLVIENDO LUZ";
+    case EV_MONSTER1: return "ACTIVAR MONSTRUO 1";
+    case EV_MONSTER2: return "ACTIVAR MONSTRUO 2";
+    case EV_SKULL1: return "SUSTO CALAVERA 1";
+    case EV_SKULL2: return "SUSTO CALAVERA 2";
+    case EV_TRIGGERMADRUGA: return "TRIGGER MADRUGA";
+    case EV_MADRUGA: return "SUSTO MADRUGA";
+    case EV_BOXS: return "VOZ CAJAS";
+    case EV_NOKEY: return "VOZ SIN LLAVE";
+    case EV_KIKO: return "SUSTO KIKO";
+    case EV_CHAVES: return "SUSTO LLAVES";
+    case EV_QUIT: return "CONFIRMAR SALIDA";
+    default: return "NINGUNO";
+    }
+}
+
 static int nearestPendingTexture(const float playerPos[3], float maxDistanceSq)
 {
     int bestTexture = -1;
@@ -107,7 +138,10 @@ static int loadOneTexture(Gfx* gfx, int index, unsigned int* vramBytes)
 {
     if (!gfx || index < 0 || index >= LEVEL2_TEXTURE_COUNT) return 0;
     if (g_textureState[index] != 0) return g_textureState[index] == 1;
+    g_lastTextureIndex = index;
+    g_lastTextureResult = 0;
     if (!level2_texture_files[index][0]) {
+        g_lastTextureResult = -2;
         // El slot 25 (textura retirada con autorización) queda vacío para
         // conservar los indices originales de los materiales.
         g_textureState[index] = 2;
@@ -120,6 +154,7 @@ static int loadOneTexture(Gfx* gfx, int index, unsigned int* vramBytes)
     // gsKit_texture_png decodifica, reserva VRAM, sube al GS y libera sus
     // buffers temporales. No llamar gsKit_texture_upload() por segunda vez.
     const int result = gsKit_texture_png(gfx->gs, &gfx->tex[index], path);
+    g_lastTextureResult = result;
     if (result < 0) {
         gfx->tex[index].Width = 0;
         g_textureState[index] = 2;
@@ -170,6 +205,59 @@ static void streamNearbyTextures(Gfx* gfx, const float playerPos[3], int* loaded
     const int index = nearestPendingTexture(playerPos, radiusSq);
     if (index >= 0 && loadOneTexture(gfx, index, vramBytes) && loaded)
         (*loaded)++;
+}
+
+// Panel persistente de diagnóstico: se dibuja encima del juego y no detiene el loop.
+static void drawRuntimePanel(Gfx* gfx, GSFONTM* font, const PadInput& in,
+                             int loaded, unsigned int vramBytes, const float playerPos[3])
+{
+    int failed = 0, pending = 0;
+    for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
+        if (g_textureState[i] == 2) failed++;
+        else if (g_textureState[i] == 0 && level2_texture_files[i][0]) pending++;
+    }
+
+    const u64 white = GS_SETREG_RGBAQ(0xFF, 0xFF, 0xFF, 0x80, 0x00);
+    char line[128];
+    const float x = 350.0f;
+    float y = 12.0f;
+    const float scale = 0.43f;
+
+    snprintf(line, sizeof line, "PS2 DEBUG  TEX %d/%d", loaded, LEVEL2_TEXTURE_COUNT);
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+    snprintf(line, sizeof line, "OK:%d  ERROR:%d  PEND:%d", loaded, failed, pending);
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+
+    if (g_lastTextureIndex >= 0 && g_lastTextureIndex < LEVEL2_TEXTURE_COUNT) {
+        const char* file = level2_texture_files[g_lastTextureIndex];
+        const char* base = strrchr(file, '/');
+        base = base ? base + 1 : file;
+        snprintf(line, sizeof line, "ULTIMA %d: %.28s", g_lastTextureIndex, base);
+    } else snprintf(line, sizeof line, "ULTIMA: ninguna");
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+
+    if (g_lastTextureResult < 0) snprintf(line, sizeof line, "PNG ERROR: %d", g_lastTextureResult);
+    else if (g_lastTextureIndex >= 0) snprintf(line, sizeof line, "PNG RESULT: %d", g_lastTextureResult);
+    else snprintf(line, sizeof line, "PNG: esperando");
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+
+    snprintf(line, sizeof line, "VRAM estimada: %u KB", vramBytes / 1024);
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+    snprintf(line, sizeof line, "EVENTO: %s", gameEventName(g_game.currentEvent));
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+    snprintf(line, sizeof line, "PLAYER:%s MOTOR:%s",
+             g_player.enabled ? "ON" : "OFF", g_player.motor.canControl ? "ON" : "OFF");
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+    snprintf(line, sizeof line, "PAD X:%+.1f Y:%+.1f",
+             in.horizontal, in.vertical);
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+    snprintf(line, sizeof line, "POS %.1f %.1f %.1f",
+             playerPos[0], playerPos[1], playerPos[2]);
+    gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, line); y += 17.0f;
+
+    if (g_game.currentEvent == EV_SHOW_OBJECTIVES) {
+        gsKit_fontm_print_scaled(gfx->gs, font, x, y, 3, scale, white, "PULSA SELECT PARA JUGAR");
+    }
 }
 
 // Prepara una partida nueva (también se usa para reiniciar tras ganar o perder).
@@ -322,6 +410,7 @@ int main()
         }
         g_player.OnGUI(gfx.gs, font, dt);
         gameHud(&g_game, gfx.gs, font);
+        drawRuntimePanel(&gfx, font, in, okTex, textureVramUsed, g_pos);
         gfxEnd(&gfx);
     }
     return 0;
