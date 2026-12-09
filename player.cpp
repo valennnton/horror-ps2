@@ -408,6 +408,7 @@ void Player::readPad(PadInput& in)
     in.vertical   = v;
     in.interact   = (pad & PAD_CROSS)   != 0;
     in.objectives = (pad & PAD_SELECT)  != 0;
+    in.skipIntro  = (pad & PAD_R2)      != 0;
     in.sprint     = (pad & PAD_R1)      != 0;
     in.jump       = (pad & PAD_CIRCLE)  != 0;
     in.flashlight = (pressed & PAD_SQUARE) != 0;
