@@ -44,7 +44,7 @@ static float   g_pos[3], g_groundY;
 struct CullInst { float center[3]; float radius; unsigned short tris; };
 static CullInst g_cull[LEVEL2_MESHINST_COUNT];
 
-static void diagScreen(Gfx* gfx, GSFONTM* font, const char* a, const char* b, const char* c, const char* d)
+static void diagScreen(Gfx* gfx, GSFONTM* font, const char* a, const char* b, const char* c, const char* d, const char* e = 0)
 {
     gfxBegin(gfx);
     const u64 white = GS_SETREG_RGBAQ(0xFF, 0xFF, 0xFF, 0x80, 0x00);
@@ -53,6 +53,7 @@ static void diagScreen(Gfx* gfx, GSFONTM* font, const char* a, const char* b, co
     if (b) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 130.0f, 3, 0.65f, white, b);
     if (c) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 170.0f, 3, 0.65f, white, c);
     if (d) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 210.0f, 3, 0.65f, white, d);
+    if (e) gsKit_fontm_print_scaled(gfx->gs, font, 18.0f, 250.0f, 3, 0.65f, white, e);
     gfxEnd(gfx);
 }
 
