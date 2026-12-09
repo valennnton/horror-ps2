@@ -28,7 +28,7 @@ struct CullItem { int index; float dist; };
 static inline CullSettings cullDefaults()
 {
     CullSettings s;
-    s.drawDistance = 40.0f;
+    s.drawDistance = 25.0f;
     s.smallRadius  = 1.0f;
     s.smallFactor  = 0.5f;
     s.halfFov      = 0.70f;      // ~40 grados: FOV vertical 60 en pantalla 4:3 + margen
