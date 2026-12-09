@@ -33,7 +33,8 @@ struct AudioSource {
 #define AUDIO_MAX_SOURCES 32
 struct AudioMixer {
     AudioSource* src[AUDIO_MAX_SOURCES];
-    int   n, rate;\n    int   deviceReady;
+    int   n, rate;
+    int   deviceReady;
     float master, carry;
     AudioMixer() : n(0), rate(22050), master(1.0f), carry(0.0f), deviceReady(0) {}
 };
