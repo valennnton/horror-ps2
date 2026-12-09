@@ -67,6 +67,110 @@ static void loadIopModules()
 
 static PcmClip* clip(int idx) { return (idx >= 0 && idx < LEVEL2_CLIP_COUNT && g_clips[idx].frames) ? &g_clips[idx] : 0; }
 
+
+// Carga progresiva de texturas: los indices y referencias de materiales no cambian.
+// Estado: 0 pendiente, 1 cargada en VRAM, 2 fallo (no reintentar cada frame).
+static unsigned char g_textureState[LEVEL2_TEXTURE_COUNT];
+static const float TEXTURE_INITIAL_RADIUS = 25.0f;
+static const float TEXTURE_STREAM_RADIUS  = 48.0f;
+
+static int nearestPendingTexture(const float playerPos[3], float maxDistanceSq)
+{
+    int bestTexture = -1;
+    float bestDistanceSq = maxDistanceSq;
+
+    for (int t = 0; t < LEVEL2_TEXTURE_COUNT; t++) {
+        if (g_textureState[t] != 0 || !level2_texture_files[t][0]) continue;
+
+        float nearestSq = 1.0e30f;
+        for (int i = 0; i < LEVEL2_MESHINST_COUNT; i++) {
+            const LevelMeshInst& inst = level2_meshinst[i];
+            if (inst.tex[0] != t && inst.tex[1] != t && inst.tex[2] != t) continue;
+
+            const float dx = g_game.icenter[i][0] - playerPos[0];
+            const float dy = g_game.icenter[i][1] - playerPos[1];
+            const float dz = g_game.icenter[i][2] - playerPos[2];
+            const float d2 = dx*dx + dy*dy + dz*dz;
+            if (d2 < nearestSq) nearestSq = d2;
+        }
+
+        if (nearestSq <= bestDistanceSq) {
+            bestDistanceSq = nearestSq;
+            bestTexture = t;
+        }
+    }
+    return bestTexture;
+}
+
+static int loadOneTexture(Gfx* gfx, int index, unsigned int* vramBytes)
+{
+    if (!gfx || index < 0 || index >= LEVEL2_TEXTURE_COUNT) return 0;
+    if (g_textureState[index] != 0) return g_textureState[index] == 1;
+    if (!level2_texture_files[index][0]) {
+        // El slot 25 (textura retirada con autorización) queda vacío para
+        // conservar los indices originales de los materiales.
+        g_textureState[index] = 2;
+        return 0;
+    }
+
+    char path[256];
+    snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[index]);
+
+    // gsKit_texture_png decodifica, reserva VRAM, sube al GS y libera sus
+    // buffers temporales. No llamar gsKit_texture_upload() por segunda vez.
+    const int result = gsKit_texture_png(gfx->gs, &gfx->tex[index], path);
+    if (result < 0) {
+        gfx->tex[index].Width = 0;
+        g_textureState[index] = 2;
+        return 0;
+    }
+
+    gfx->tex[index].Filter = GS_FILTER_NEAREST;
+    if (vramBytes) {
+        unsigned int bytes = gsKit_texture_size(gfx->tex[index].Width,
+                                                gfx->tex[index].Height,
+                                                gfx->tex[index].PSM);
+        if (gfx->tex[index].PSM == GS_PSM_T8)
+            bytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
+        else if (gfx->tex[index].PSM == GS_PSM_T4)
+            bytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
+        *vramBytes += bytes;
+    }
+    g_textureState[index] = 1;
+    return 1;
+}
+
+static int loadInitialZoneTextures(Gfx* gfx, GSFONTM* font, const float playerPos[3],
+                                   int* loaded, unsigned int* vramBytes)
+{
+    int count = 0;
+    const float radiusSq = TEXTURE_INITIAL_RADIUS * TEXTURE_INITIAL_RADIUS;
+    for (;;) {
+        const int index = nearestPendingTexture(playerPos, radiusSq);
+        if (index < 0) break;
+
+        char progress[96], path[256];
+        snprintf(progress, sizeof progress, "ZONA INICIAL - TEXTURA %d/%d", count + 1, LEVEL2_TEXTURE_COUNT);
+        snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[index]);
+        diagScreen(gfx, font, progress, path, "Preparando texturas de la primera zona...", 0);
+
+        if (loadOneTexture(gfx, index, vramBytes)) {
+            count++;
+            if (loaded) (*loaded)++;
+        }
+    }
+    return count;
+}
+
+static void streamNearbyTextures(Gfx* gfx, const float playerPos[3], int* loaded,
+                                 unsigned int* vramBytes)
+{
+    const float radiusSq = TEXTURE_STREAM_RADIUS * TEXTURE_STREAM_RADIUS;
+    const int index = nearestPendingTexture(playerPos, radiusSq);
+    if (index >= 0 && loadOneTexture(gfx, index, vramBytes) && loaded)
+        (*loaded)++;
+}
+
 // Prepara una partida nueva (también se usa para reiniciar tras ganar o perder).
 static void startSession()
 {
@@ -101,61 +205,19 @@ int main()
     loadIopModules();
     diagScreen(&gfx, font, "Video GS: OK", "Modulos IOP: cargados (verificar)", "Preparando carga de archivos...", 0);
 
-    // --- datos del nivel: mostrar en pantalla el archivo exacto antes de abrirlo ---
+    // Reservar la tabla con los indices originales. Las texturas se cargan
+    // primero para la zona inicial y luego de forma progresiva durante el juego.
     int okTex = 0, okMesh = 0, okSnd = 0;
-    unsigned int meshRamUsed = 0, audioRamUsed = 0;
+    unsigned int meshRamUsed = 0, audioRamUsed = 0, textureVramUsed = 0;
     char line1[96], line2[96], line3[96], path[256], progress[96];
     gfx.tex = (GSTEXTURE*)calloc(LEVEL2_TEXTURE_COUNT, sizeof(GSTEXTURE));
     gfx.ntex = LEVEL2_TEXTURE_COUNT;
-    // Estimación informativa de VRAM ocupada; gsKit administra y valida
-    // las reservas reales teniendo en cuenta framebuffer y Z-buffer.
-    unsigned int textureVramUsed = 0;
-    for (int i = 0; i < LEVEL2_TEXTURE_COUNT; i++) {
-        snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_texture_files[i]);
-        snprintf(progress, sizeof progress, "TEXTURA %d/%d", i + 1, LEVEL2_TEXTURE_COUNT);
-        // La textura 26 fue retirada. Se conserva su indice vacio para
-        // no desplazar las referencias de materiales de los modelos.
-        if (!level2_texture_files[i][0]) {
-            gfx.tex[i].Width = 0;
-            continue;
-        }
-        // Prueba temporal: omitir la textura 25 (sa3_169_pia.png)
-        // sin borrar el PNG ni desplazar su indice/materiales.
-        if (i == 24) {
-            // Omitir la textura 25 sin dibujar otra pantalla desde esta rama.
-            // El siguiente ciclo actualiza el diagnóstico con TEXTURA 26/70.
-            gfx.tex[i].Width = 0;
-            continue;
-        }
-        // gsKit_texture_png() no solo decodifica: internamente reserva VRAM,
-        // sube la textura al GS y libera Mem/Clut antes de retornar.
-        // No llamar gsKit_texture_upload() otra vez: seria una segunda subida
-        // usando buffers que gsKit ya libero.
-        diagScreen(&gfx, font, progress, path, "Decodificando y subiendo PNG...", 0);
-        const unsigned int gsBefore = gfx.gs->CurrentPointer;
-        int pngResult = gsKit_texture_png(gfx.gs, &gfx.tex[i], path);
-        const unsigned int gsAfter = gfx.gs->CurrentPointer;
-        if (pngResult < 0) {
-            gfx.tex[i].Width = 0;
-            snprintf(line1, sizeof line1, "ERROR PNG #%d", i + 1);
-            snprintf(line2, sizeof line2, "GS antes:%u despues:%u", gsBefore, gsAfter);
-            diagScreen(&gfx, font, progress, path, line1, line2);
-            continue;
-        }
-        unsigned int texBytes = gsKit_texture_size(gfx.tex[i].Width, gfx.tex[i].Height, gfx.tex[i].PSM);
-        // El PNG ya retorno correctamente. No refrescar el GS aqui:
-        // la siguiente iteracion mostrara el siguiente indice/archivo.
-        // Asi evitamos que el diagnostico interrumpa la transicion entre cargas.
-        if (gfx.tex[i].PSM == GS_PSM_T8) texBytes += gsKit_texture_size(16, 16, GS_PSM_CT32);
-        else if (gfx.tex[i].PSM == GS_PSM_T4) texBytes += gsKit_texture_size(8, 2, GS_PSM_CT32);
-        textureVramUsed += texBytes;
-        // Contabilizar y guardar datos en RAM solamente. Evitamos dos flips
-        // adicionales por textura: el proximo ciclo mostrara el siguiente
-        // archivo antes de abrirlo. Asi distinguimos un bloqueo de pantalla
-        // de un bloqueo dentro del decodificador/subida PNG.
-        okTex++;
+    memset(g_textureState, 0, sizeof(g_textureState));
+    if (!gfx.tex) {
+        diagScreen(&gfx, font, "ERROR: no hay RAM para tabla de texturas", 0, 0, 0);
+        return 1;
     }
-    snprintf(line1, sizeof line1, "Texturas PNG: %d/%d", okTex, LEVEL2_TEXTURE_COUNT);
+
     for (int i = 0; i < LEVEL2_MESH_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_mesh_files[i]);
         snprintf(progress, sizeof progress, "MODELO 3D %d/%d", i + 1, LEVEL2_MESH_COUNT);
@@ -184,6 +246,8 @@ int main()
     audioInit(AUDIO_RATE);
     diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
     startSession();
+    const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
+    snprintf(line1, sizeof line1, "Zona inicial: %d texturas", initialTextureCount);
     snprintf(line1, sizeof line1, "RAM modelos: %u KB", meshRamUsed / 1024);
     snprintf(line2, sizeof line2, "RAM audio: %u KB", audioRamUsed / 1024);
     snprintf(line3, sizeof line3, "VRAM texturas: %u KB (estimado)", textureVramUsed / 1024);
@@ -195,9 +259,14 @@ int main()
     static CullItem vis[1024];
     RCamera cam;
 
+    unsigned int textureStreamFrame = 0;
     for (;;)
     {
-        PadInput in; g_player.readPad(in);                       // el joystick se lee UNA vez por frame
+        PadInput in; g_player.readPad(in);
+        // Una textura cada cuatro frames como maximo: evita una rafaga de
+        // decodificaciones y prepara las zonas cercanas mientras se juega.
+        if ((++textureStreamFrame & 3u) == 0u)
+            streamNearbyTextures(&gfx, g_pos, &okTex, &textureVramUsed);                       // el joystick se lee UNA vez por frame
 
         const float eye[3] = { g_pos[0], g_pos[1] + EYE_HEIGHT, g_pos[2] };
         camSet(&cam, eye, g_player.yaw, g_player.pitch, g_player.cam.fieldOfView, SCREEN_W, SCREEN_H);
