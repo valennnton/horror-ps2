@@ -209,7 +209,7 @@ int main()
     // primero para la zona inicial y luego de forma progresiva durante el juego.
     int okTex = 0, okMesh = 0, okSnd = 0;
     unsigned int meshRamUsed = 0, audioRamUsed = 0, textureVramUsed = 0;
-    char line1[96], line2[96], line3[96], path[256], progress[96];
+    char line1[96] = "Cargando recursos...", line2[96], line3[96], line4[96], path[256], progress[96];
     gfx.tex = (GSTEXTURE*)calloc(LEVEL2_TEXTURE_COUNT, sizeof(GSTEXTURE));
     gfx.ntex = LEVEL2_TEXTURE_COUNT;
     memset(g_textureState, 0, sizeof(g_textureState));
@@ -248,10 +248,10 @@ int main()
     startSession();
     const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
     snprintf(line1, sizeof line1, "Zona inicial: %d texturas", initialTextureCount);
-    snprintf(line1, sizeof line1, "RAM modelos: %u KB", meshRamUsed / 1024);
-    snprintf(line2, sizeof line2, "RAM audio: %u KB", audioRamUsed / 1024);
-    snprintf(line3, sizeof line3, "VRAM texturas: %u KB (estimado)", textureVramUsed / 1024);
-    diagScreen(&gfx, font, "Carga terminada - memoria medida", line1, line2, line3);
+    snprintf(line2, sizeof line2, "RAM modelos: %u KB", meshRamUsed / 1024);
+    snprintf(line3, sizeof line3, "RAM audio: %u KB", audioRamUsed / 1024);
+    snprintf(line4, sizeof line4, "VRAM texturas: %u KB (estimado)", textureVramUsed / 1024);
+    diagScreen(&gfx, font, "Carga terminada - memoria medida", line1, line2, line3, line4);
 
     const float dt = 1.0f / 60.0f;               // NTSC; usá 1/50 en PAL (o medí el tiempo real)
     const float halfFov = 0.70f;                 // medio FOV horizontal + margen
