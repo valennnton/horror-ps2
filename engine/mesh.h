@@ -48,6 +48,9 @@ static inline int meshLoad(Mesh* m, const char* path)
     size_t maxSize = (size_t)-1;
     size_t sb = 0, vb = 0, ib = 0, payload = 0;
     void* blob = 0;
+    MshSub* subs = 0;
+    MshVertex* verts = 0;
+    unsigned short* indices = 0;
 
     if (fseek(f, 0, SEEK_END) != 0) goto done;
     fileSize = ftell(f);
@@ -80,9 +83,9 @@ static inline int meshLoad(Mesh* m, const char* path)
     if (!blob) goto done;
     if (fread(blob, 1, payload, f) != payload) goto done;
 
-    MshSub* subs = (MshSub*)blob;
-    MshVertex* verts = (MshVertex*)((char*)blob + sb);
-    unsigned short* indices = (unsigned short*)((char*)blob + sb + vb);
+    subs = (MshSub*)blob;
+    verts = (MshVertex*)((char*)blob + sb);
+    indices = (unsigned short*)((char*)blob + sb + vb);
 
     // Cada submalla debe apuntar dentro del array y contener triángulos completos.
     for (unsigned s = 0; s < m->h.nsub; s++) {
