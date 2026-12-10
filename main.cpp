@@ -505,14 +505,13 @@ int main()
     startSession();
     const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
 
-    // Audio y modelos esqueléticos se difieren: desde USB mass:/, leer
-    // todos los PCM/SKM en el arranque puede aparentar un cuelgue. El audio
-    // permanece desactivado (audioInit(..., 0)); los modelos usan respaldo
-    // estático hasta que implementemos streaming incremental sin bloquear.
+    // El audio PCM sigue diferido/desactivado para evitar el bloqueo USB.
+    // No desactivar los personajes: cargar los SKM despues de las texturas
+    // iniciales, mostrando progreso archivo por archivo en pantalla.
     memset(g_clips, 0, sizeof(g_clips));
     audioInit(AUDIO_RATE, 0);
-    const int okSkm = 0;
     unsigned int skinRamUsed = 0;
+    const int okSkm = loadAnimatedModels(&gfx, font, &skinRamUsed);
 
     snprintf(line1, sizeof line1, "Zona inicial: %d texturas", initialTextureCount);
     snprintf(line2, sizeof line2, "RAM modelos: %u KB", meshRamUsed / 1024);
