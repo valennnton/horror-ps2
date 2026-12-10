@@ -27,11 +27,17 @@ static void setGroup(Game* g, int gs, int gc, bool visible)
             g->hidden[inst] = visible ? 0 : 1;
     }
 }
-static void setEntityVisible(Game* g, int e, bool v) { setGroup(g, level2_entities[e].groupStart, level2_entities[e].groupCount, v); }
+static void setEntityVisible(Game* g, int e, bool v)
+{
+    if (!g || e < 0 || e >= LEVEL2_ENTITY_COUNT) return;
+    setGroup(g, level2_entities[e].groupStart, level2_entities[e].groupCount, v);
+}
 static void disableCollider(Game* g, int e)
 {
+    if (!g || e < 0 || e >= LEVEL2_ENTITY_COUNT) return;
     const int c = level2_entities[e].collider;
-    if (c >= 0) g->colliders[c].kind = 3;             // 3 = desactivado (collide.h solo bloquea kind 0)
+    if (c >= 0 && c < LEVEL2_COLLIDER_COUNT)
+        g->colliders[c].kind = 3;             // 3 = desactivado (collide.h solo bloquea kind 0)
 }
 static bool insideBox(const float p[3], const LevelCollider& b, float margin)
 {
@@ -88,7 +94,9 @@ static void setNewObjective(Game* g, int index)                 // ObjectivesBeh
 // ---------------------------------------------------------------- interacción (SendMessage "Interact")
 static void onInteract(void* ud)
 {
-    EntityLink* l = (EntityLink*)ud; Game* g = l->g; const int e = l->ent;
+    EntityLink* l = (EntityLink*)ud;
+    if (!l || !l->g || !l->g->player || l->ent < 0 || l->ent >= LEVEL2_ENTITY_COUNT) return;
+    Game* g = l->g; const int e = l->ent;
     const LevelEntity& E = level2_entities[e];
     Player& P = *g->player;
     if (g->entState[e] & (ST_USED | ST_OPEN)) return;
@@ -102,8 +110,18 @@ static void onInteract(void* ud)
             playOn(g, g->sfx, E.clip);
             if (needKey) P.haveKey = false;
             // elige hacia qué lado gira: el que aleja la hoja del jugador
-            float cx = 0, cz = 0; int n = E.groupCount;
-            for (int i = 0; i < n; i++) { const LevelMeshInst& m = level2_meshinst[level2_group_idx[E.groupStart + i]]; cx += m.center[0]; cz += m.center[2]; }
+            float cx = 0, cz = 0; int n = 0;
+            if (E.groupStart >= 0 && E.groupCount > 0 &&
+                E.groupStart <= LEVEL2_GROUP_COUNT &&
+                E.groupCount <= LEVEL2_GROUP_COUNT - E.groupStart) {
+                for (int i = 0; i < E.groupCount; i++) {
+                    const int inst = level2_group_idx[E.groupStart + i];
+                    if (inst < 0 || inst >= LEVEL2_MESHINST_COUNT) continue;
+                    cx += level2_meshinst[inst].center[0];
+                    cz += level2_meshinst[inst].center[2];
+                    ++n;
+                }
+            }
             if (n) { cx /= n; cz /= n; }
             const float dx = cx - E.pos[0], dz = cz - E.pos[2];
             float best = -1, sign = 1;
@@ -338,7 +356,8 @@ static void updateTriggers(Game* g, const float pp[3])
 {
     for (int e = 0; e < LEVEL2_ENTITY_COUNT; e++) {
         const LevelEntity& E = level2_entities[e];
-        if (E.type != ENT_TRIGGER_EVENT || (g->entState[e] & (ST_USED | ST_OFF)) || E.collider < 0) continue;
+        if (E.type != ENT_TRIGGER_EVENT || (g->entState[e] & (ST_USED | ST_OFF)) ||
+            E.collider < 0 || E.collider >= LEVEL2_COLLIDER_COUNT) continue;
         LevelCollider b; b.kind = 2;
         for (int k = 0; k < 3; k++) { b.pos[k] = g->colliders[E.collider].pos[k]; b.half[k] = g->colliders[E.collider].half[k]; }
         for (int k = 0; k < 4; k++) b.rot[k] = g->colliders[E.collider].rot[k];
