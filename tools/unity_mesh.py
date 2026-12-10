@@ -101,3 +101,37 @@ def decimate(verts, subs, target_tris):
     nv = [tuple(Pa[i]) + tuple(Na[i]) + tuple(Ua[i]) for i in range(len(used))]
     ns = [list(remap[t].reshape(-1)) for t in tt]
     return nv, ns
+
+
+def decimate_skinned(verts, subs, skin, target_tris):
+    """Reduce geometría y conserva las influencias de huesos del vértice original más cercano."""
+    import numpy as np
+    nv0 = len(verts)
+    if sum(len(s) for s in subs) // 3 <= target_tris:
+        return verts, subs, skin
+    nv, ns = decimate(verts, subs, target_tris)
+    P = np.array([v[:3] for v in verts])
+    UV = np.array([v[6:8] for v in verts])
+    newskin = []
+    cells = {}
+    for i in range(nv0):
+        k = tuple(round(float(x) * 40) for x in P[i])
+        cells.setdefault(k, []).append(i)
+    for v in nv:
+        px, py, pz = v[:3]
+        k0 = (round(px * 40), round(py * 40), round(pz * 40))
+        candidates = []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    candidates.extend(cells.get((k0[0]+dx, k0[1]+dy, k0[2]+dz), []))
+        if not candidates:
+            candidates = range(nv0)
+        best, best_d = 0, float("inf")
+        for i in candidates:
+            d = ((P[i][0]-px)**2 + (P[i][1]-py)**2 + (P[i][2]-pz)**2
+                 + 0.05*((UV[i][0]-v[6])**2 + (UV[i][1]-v[7])**2))
+            if d < best_d:
+                best, best_d = i, d
+        newskin.append(skin[best])
+    return nv, ns, newskin
