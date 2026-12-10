@@ -19,8 +19,8 @@ static void playOn(Game* g, AudioSource& s, int clipIdx, float vol = 1.0f)
 }
 static void setGroup(Game* g, int gs, int gc, bool visible)
 {
-    if (!g || gs < 0 || gc <= 0 || gs > LEVEL2_GROUP_INDEX_COUNT ||
-        gc > LEVEL2_GROUP_INDEX_COUNT - gs) return;
+    if (!g || gs < 0 || gc <= 0 || gs > LEVEL2_GROUP_COUNT ||
+        gc > LEVEL2_GROUP_COUNT - gs) return;
     for (int i = 0; i < gc; i++) {
         const int inst = level2_group_idx[gs + i];
         if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT)
