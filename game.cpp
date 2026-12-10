@@ -268,11 +268,16 @@ static void scare(Game* g, int ref, float heart)                // activa un obj
 // Mueve y gira las piezas del modelo del enemigo (están horneadas en la pose de la escena) con el enemigo.
 static void applyEnemyTransform(Game* g, const EnemyRt& r)
 {
+    if (!g || r.ent < 0 || r.ent >= LEVEL2_ENTITY_COUNT) return;
     const LevelEntity& E = level2_entities[r.ent];
+    if (E.groupStart < 0 || E.groupCount <= 0 ||
+        E.groupStart > LEVEL2_GROUP_COUNT ||
+        E.groupCount > LEVEL2_GROUP_COUNT - E.groupStart) return;
     const float d = r.yaw - r.yaw0, c = cosf(d), s = sinf(d);
     const float qy[4] = { 0, sinf(d * 0.5f), 0, cosf(d * 0.5f) };
     for (int i = 0; i < E.groupCount; i++) {
         const int m = level2_group_idx[E.groupStart + i];
+        if (m < 0 || m >= LEVEL2_MESHINST_COUNT) continue;
         const LevelMeshInst& L = level2_meshinst[m];
         float rx = L.pos[0] - E.pos[0], rz = L.pos[2] - E.pos[2];
         g->ipos[m][0] = r.pos[0] + rx * c + rz * s; g->ipos[m][2] = r.pos[2] - rx * s + rz * c; g->ipos[m][1] = L.pos[1];
@@ -377,6 +382,9 @@ static void updateDoors(Game* g, float dt)
         const int ai = g->doorAnim[e];
         if (ai >= 0 && ai < LEVEL2_DOOR_ANIM_COUNT) {
             const LevelDoorAnim& A = level2_door_anims[ai];
+            if (!(A.duration > 0.0f) || !isfinite(A.duration) ||
+                A.pivot[0] != A.pivot[0] || A.pivot[1] != A.pivot[1] || A.pivot[2] != A.pivot[2])
+                continue;
             if (g->doorT[e] >= A.duration) continue;
             g->doorT[e] += dt;
             if (g->doorT[e] > A.duration) g->doorT[e] = A.duration;
@@ -388,6 +396,9 @@ static void updateDoors(Game* g, float dt)
                                 ((float)level2_door_angle[frame] * 0.0001f);
             const float cs = cosf(angle), sn = sinf(angle);
             const float qy[4] = { 0.0f, sinf(angle * 0.5f), 0.0f, cosf(angle * 0.5f) };
+            if (E.groupStart < 0 || E.groupCount <= 0 ||
+                E.groupStart > LEVEL2_GROUP_COUNT ||
+                E.groupCount > LEVEL2_GROUP_COUNT - E.groupStart) continue;
             for (int i = 0; i < E.groupCount; i++) {
                 const int m = level2_group_idx[E.groupStart + i];
                 if (m < 0 || m >= LEVEL2_MESHINST_COUNT) continue;
