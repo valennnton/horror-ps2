@@ -34,7 +34,7 @@ def material_textures(srcfile):
     _matcache[srcfile] = out
     return out
 
-def export(lv):
+def export(lv, include_tree=False):
     f, gos, trs = load_level(lv)
     scripts = load_names('sharedassets0.assets', 115)      # MonoScript -> nombre de clase
     meshes = {}
@@ -46,10 +46,17 @@ def export(lv):
     comp = {}   # go pathID -> dict de componentes
     for pid, o in f.objs.items():
         c = o['cid']; r = R(f.data(pid))
-        if c in (33, 65, 64, 135, 143, 108, 114, 82, 54, 20, 23, 137):
+        if c in (33, 65, 64, 135, 143, 108, 114, 82, 54, 20, 23, 137, 111):
             go = r.pptr()[1]
             d = comp.setdefault(go, {})
-            if c == 33:
+            if c == 111:                                   # Animation: clip por defecto + lista de clips
+                r.u8(); r.align(); dfid, dpid = r.pptr(); cn = r.i32()
+                if cn < 0 or cn > 4096:
+                    raise ValueError(f"Animation: cantidad de clips inválida {cn}")
+                lst = [r.pptr() for _ in range(cn)]
+                d['anim'] = dict(default=(ext_file(f, dfid) or lv, dpid) if dpid else None,
+                                 clips=[((ext_file(f, fid) or lv), cid) for fid, cid in lst if cid])
+            elif c == 33:
                 fid, mid = r.pptr()
                 src = ext_file(f, fid) or lv
                 d['mesh'] = meshes.get(src, {}).get(mid, f'?{src}:{mid}'); d['mesh_id'] = f'{src}:{mid}'
@@ -121,6 +128,10 @@ def export(lv):
                         parent=trs[tid]['father'], pos=[round(v,4) for v in p],
                         rot=[round(v,5) for v in q], scale=[round(v,4) for v in s], **d))
     tworld = {tid: world(trs, tid, cache) for tid in trs}
+    if include_tree:
+        ttree = {tid: dict(name=gos.get(t['go'], {}).get('name', '?'), parent=t['father'],
+                           lp=t['p'], lq=t['q'], ls=t['s'], go=t['go']) for tid, t in trs.items()}
+        return out, comp2go, tworld, ttree
     return out, comp2go, tworld
 
 if __name__ == '__main__':
