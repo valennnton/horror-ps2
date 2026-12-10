@@ -131,15 +131,38 @@ static inline unsigned skinFrame(const SkinMesh* s, float t)
 // Actualiza vértices en espacio mundo. W es una matriz 3x4 por filas.
 static inline const Mesh* skinPose(SkinMesh* s, float t, const float W[12])
 {
-    if (!s || !s->blob || !s->out || !W) return 0;
-    const float* M0 = s->mats + (size_t)skinFrame(s, t) * s->h.nbones * 12;
+    if (!s || !s->blob || !s->out || !W || !s->h.nframes || !s->h.nbones) return 0;
+
+    // Interpolar entre cuadros para evitar animaciones a saltos. En clips en loop,
+    // el último cuadro interpola con el primero; en clips no-loop se congela al final.
+    if (t < 0.0f) t = 0.0f;
+    float framePos = t * s->h.fps;
+    unsigned f0 = (unsigned)framePos;
+    float blend = framePos - (float)f0;
+    unsigned f1;
+    if (s->h.loop) {
+        f0 %= s->h.nframes;
+        f1 = (f0 + 1) % s->h.nframes;
+    } else {
+        if (f0 >= s->h.nframes - 1) {
+            f0 = s->h.nframes - 1;
+            f1 = f0;
+            blend = 0.0f;
+        } else f1 = f0 + 1;
+    }
+    const float* M0 = s->mats + (size_t)f0 * s->h.nbones * 12;
+    const float* M1 = s->mats + (size_t)f1 * s->h.nbones * 12;
     for (unsigned i = 0; i < s->h.nverts; ++i) {
         const SkmVertex& v = s->verts[i];
         float px = 0.0f, py = 0.0f, pz = 0.0f, weightSum = 0.0f;
         for (int k = 0; k < 4; ++k) {
             if (!v.bw[k]) continue;
             const float w = v.bw[k] * (1.0f / 255.0f);
-            const float* m = M0 + (size_t)v.bi[k] * 12;
+            const size_t base = (size_t)v.bi[k] * 12;
+            float m[12];
+            const float* a = M0 + base;
+            const float* b = M1 + base;
+            for (int q = 0; q < 12; ++q) m[q] = a[q] + (b[q] - a[q]) * blend;
             px += w * (m[0]*v.x + m[1]*v.y + m[2]*v.z + m[3]);
             py += w * (m[4]*v.x + m[5]*v.y + m[6]*v.z + m[7]);
             pz += w * (m[8]*v.x + m[9]*v.y + m[10]*v.z + m[11]);
