@@ -82,9 +82,18 @@ static inline int rSubmit(const RCamera* c, int tx, const float* A, const float*
 static inline int renderInstance(const Mesh* m, const short tex[3], const float uv[3][4], const float pos[3], const float rot[4],
                                  const float scale[3], const RCamera* c, TriFunc tri, void* ctx)
 {
+    // Evita continuar si una malla inválida o una falta de memoria impide
+    // reservar el búfer temporal de transformación.
+    if (!m || !m->verts || !m->indices || !m->subs || !m->h.nverts) return 0;
     if (g_rscratchCap < m->h.nverts) {
-        g_rscratchCap = m->h.nverts + 1024;
-        g_rscratch = (float*)realloc(g_rscratch, g_rscratchCap * 5 * sizeof(float));
+        const unsigned extra = 1024;
+        if (m->h.nverts > 0xFFFFFFFFu - extra) return 0;
+        const unsigned newCap = m->h.nverts + extra;
+        if (newCap > 0xFFFFFFFFu / (5u * (unsigned)sizeof(float))) return 0;
+        float* newScratch = (float*)realloc(g_rscratch, (size_t)newCap * 5u * sizeof(float));
+        if (!newScratch) return 0;
+        g_rscratch = newScratch;
+        g_rscratchCap = newCap;
     }
     // Rotación del objeto (cuaternión de Unity) -> matriz R
     const float qx = rot[0], qy = rot[1], qz = rot[2], qw = rot[3];
