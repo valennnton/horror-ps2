@@ -40,7 +40,8 @@ static const int   AUDIO_RATE = 22050;
 static Mesh    g_meshes[LEVEL2_MESH_COUNT];
 static SkinMesh g_skm[LEVEL2_SKM_COUNT];
 static unsigned char g_skmState[LEVEL2_SKM_COUNT];
-static float g_animTime = 0.0f;
+static float g_charAnimTime[LEVEL2_CHAR_COUNT];
+static unsigned char g_charWasVisible[LEVEL2_CHAR_COUNT];
 static PcmClip g_clips[LEVEL2_CLIP_COUNT];
 static PcmClip g_walkFallback;
 static Player  g_player;
@@ -162,6 +163,17 @@ static int animatedPlaceholderInstance(int inst)
     return 0;
 }
 
+static void updateAnimatedCharacterTimes(float dt)
+{
+    for (int ci = 0; ci < LEVEL2_CHAR_COUNT; ++ci) {
+        const int visible = animatedCharVisible(level2_chars[ci]);
+        if (!visible) { g_charWasVisible[ci] = 0; continue; }
+        if (!g_charWasVisible[ci]) g_charAnimTime[ci] = 0.0f;
+        g_charAnimTime[ci] += dt;
+        g_charWasVisible[ci] = 1;
+    }
+}
+
 static void drawAnimatedCharacters(const RCamera* cam, TriFunc tri, void* ctx)
 {
     const float identityRot[4] = { 0, 0, 0, 1 };
@@ -169,14 +181,15 @@ static void drawAnimatedCharacters(const RCamera* cam, TriFunc tri, void* ctx)
     const float zeroPos[3] = { 0, 0, 0 };
     for (int ci = 0; ci < LEVEL2_CHAR_COUNT; ++ci) {
         const LevelChar& ch = level2_chars[ci];
-        if (!animatedCharVisible(ch)) continue;
+        // No mezclar piezas animadas incompletas con el modelo estático de respaldo.
+        if (!animatedCharVisible(ch) || !animatedCharReady(ch)) continue;
         float W[12];
         animatedCharWorld(ch, W);
         for (int p = 0; p < ch.partCount; ++p) {
             const LevelCharPart& part = level2_charparts[ch.partStart + p];
             if (part.skm < 0 || part.skm >= LEVEL2_SKM_COUNT || !g_skmState[part.skm] ||
                 !g_skm[part.skm].blob) continue;
-            const Mesh* posed = skinPose(&g_skm[part.skm], g_animTime, W);
+            const Mesh* posed = skinPose(&g_skm[part.skm], g_charAnimTime[ci], W);
             if (posed) renderInstance(posed, part.tex, part.uv, zeroPos, identityRot,
                                       identityScale, cam, tri, ctx);
         }
@@ -389,6 +402,8 @@ static void drawRuntimePanel(Gfx* gfx, GSFONTM* font, const PadInput& in,
 static void startSession()
 {
     audioClearSources();
+    memset(g_charAnimTime, 0, sizeof(g_charAnimTime));
+    memset(g_charWasVisible, 0, sizeof(g_charWasVisible));
     g_player = Player();
     g_player.Awake();
     g_player.walk = clip(LEVEL2_CLIP_WALK);
@@ -508,8 +523,8 @@ int main()
         else if (in.quit) startSession();                        // pantalla de victoria/derrota: Start reinicia
         if (g_game.wantQuit) break;
 
+        updateAnimatedCharacterTimes(dt);
         audioUpdate(dt);
-        g_animTime += dt;
 
         // 4) cámara y niebla
         const float eye2[3] = { g_pos[0], g_pos[1] + EYE_HEIGHT, g_pos[2] };
