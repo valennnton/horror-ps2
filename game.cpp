@@ -19,7 +19,13 @@ static void playOn(Game* g, AudioSource& s, int clipIdx, float vol = 1.0f)
 }
 static void setGroup(Game* g, int gs, int gc, bool visible)
 {
-    for (int i = 0; i < gc; i++) g->hidden[level2_group_idx[gs + i]] = visible ? 0 : 1;
+    if (!g || gs < 0 || gc <= 0 || gs > LEVEL2_GROUP_INDEX_COUNT ||
+        gc > LEVEL2_GROUP_INDEX_COUNT - gs) return;
+    for (int i = 0; i < gc; i++) {
+        const int inst = level2_group_idx[gs + i];
+        if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT)
+            g->hidden[inst] = visible ? 0 : 1;
+    }
 }
 static void setEntityVisible(Game* g, int e, bool v) { setGroup(g, level2_entities[e].groupStart, level2_entities[e].groupCount, v); }
 static void disableCollider(Game* g, int e)
