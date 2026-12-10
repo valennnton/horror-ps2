@@ -27,6 +27,7 @@ struct SkinMesh {
     const float* mats;
     void* blob;
     MshVertex* out;
+    float* poseMats;
     Mesh view;
 };
 
@@ -35,6 +36,7 @@ static inline void skinFree(SkinMesh* s)
     if (!s) return;
     free(s->blob);
     free(s->out);
+    free(s->poseMats);
     memset(s, 0, sizeof(*s));
 }
 
@@ -89,7 +91,8 @@ static inline int skinLoad(SkinMesh* s, const char* path)
 
     s->blob = malloc(total);
     s->out = (MshVertex*)malloc((size_t)s->h.nverts * sizeof(MshVertex));
-    if (!s->blob || !s->out) goto done;
+    s->poseMats = (float*)malloc((size_t)s->h.nbones * 12 * sizeof(float));
+    if (!s->blob || !s->out || !s->poseMats) goto done;
     if (fread(s->blob, 1, total, f) != total) goto done;
 
     s->subs = (MshSub*)s->blob;
@@ -168,17 +171,20 @@ static inline const Mesh* skinPose(SkinMesh* s, float t, const float W[12])
     }
     const float* M0 = s->mats + (size_t)f0 * s->h.nbones * 12;
     const float* M1 = s->mats + (size_t)f1 * s->h.nbones * 12;
+    // Interpolar por hueso una sola vez, no por cada influencia de cada vértice.
+    for (unsigned bone = 0; bone < s->h.nbones; ++bone) {
+        float* dst = s->poseMats + (size_t)bone * 12;
+        const float* a = M0 + (size_t)bone * 12;
+        const float* b = M1 + (size_t)bone * 12;
+        for (int q = 0; q < 12; ++q) dst[q] = a[q] + (b[q] - a[q]) * blend;
+    }
     for (unsigned i = 0; i < s->h.nverts; ++i) {
         const SkmVertex& v = s->verts[i];
         float px = 0.0f, py = 0.0f, pz = 0.0f, weightSum = 0.0f;
         for (int k = 0; k < 4; ++k) {
             if (!v.bw[k]) continue;
             const float w = v.bw[k] * (1.0f / 255.0f);
-            const size_t base = (size_t)v.bi[k] * 12;
-            float m[12];
-            const float* a = M0 + base;
-            const float* b = M1 + base;
-            for (int q = 0; q < 12; ++q) m[q] = a[q] + (b[q] - a[q]) * blend;
+            const float* m = s->poseMats + (size_t)v.bi[k] * 12;
             px += w * (m[0]*v.x + m[1]*v.y + m[2]*v.z + m[3]);
             py += w * (m[4]*v.x + m[5]*v.y + m[6]*v.z + m[7]);
             pz += w * (m[8]*v.x + m[9]*v.y + m[10]*v.z + m[11]);
