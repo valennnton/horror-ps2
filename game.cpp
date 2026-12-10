@@ -234,7 +234,7 @@ void gameInit(Game* g, Player* p, PcmClip* clips, int nclips)
 }
 
 void gameSwitchEvent(Game* g, int ev) { g->currentEvent = ev; }
-bool gameInstVisible(const Game* g, int i) { return !g->hidden[i]; }
+bool gameInstVisible(const Game* g, int i) { return g && i >= 0 && i < LEVEL2_MESHINST_COUNT && !g->hidden[i]; }
 float gameBrightness(const Game* g) { const float b = 1.0f - g->fog; return b < 0.02f ? 0.02f : b; }
 
 // ---------------------------------------------------------------- EventsBehaviour.EventMachine
