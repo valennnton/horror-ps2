@@ -72,7 +72,7 @@ def bake_characters(objs, ttree, tworld, data_dir, out_dir, budget=3500, exclude
             if tid == animator['tid']: return np.eye(4)
             if (tid, fi) in memo: return memo[(tid, fi)]
             tr = ttree[tid]; pth = path_of(tid); tm = times[fi]
-            q = sample(clip['rot'].get(pth, []), tm, 4, dur if loop else None) if pth in clip['rot'] else tr['lq']
+            q = sample(clip['rot'].get(pth, []), tm, 4, dur if loop else None, quat=True) if pth in clip['rot'] else tr['lq']
             scale = sample(clip['scale'].get(pth, []), tm, 3, dur if loop else None) if pth in clip['scale'] else tr['ls']
             pos = sample(clip['pos'].get(pth, []), tm, 3, dur if loop else None) if pth in clip['pos'] else tr['lp']
             M = A(tr['parent'], fi) @ _mat(pos, q, scale)
