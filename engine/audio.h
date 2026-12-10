@@ -34,8 +34,9 @@ struct AudioSource {
 struct AudioMixer {
     AudioSource* src[AUDIO_MAX_SOURCES];
     int   n, rate;
+    int   deviceReady;
     float master, carry;
-    AudioMixer() : n(0), rate(22050), master(1.0f), carry(0.0f) {}
+    AudioMixer() : n(0), rate(22050), deviceReady(0), master(1.0f), carry(0.0f) {}
 };
 // Una única instancia compartida por todos los .cpp (inline + static local: ODR de C++11).
 inline AudioMixer& audioMixer() { static AudioMixer m; return m; }
@@ -75,30 +76,39 @@ inline int audioLoadClip(PcmClip* c, const char* path)
     return 1;
 }
 
-inline void audioInit(int rate)
+inline void audioInit(int rate, int enableDevice = 0)
 {
     g_mixer.rate = rate;
+    g_mixer.deviceReady = 0;
 #ifdef _EE
-    audsrv_init();
-    struct audsrv_fmt_t fmt; fmt.bits = 16; fmt.freq = rate; fmt.channels = 1;
-    audsrv_set_format(&fmt);
-    audsrv_set_volume(MAX_VOLUME);
+    if (enableDevice) {
+        if (audsrv_init() < 0) return;
+        struct audsrv_fmt_t fmt; fmt.bits = 16; fmt.freq = rate; fmt.channels = 1;
+        if (audsrv_set_format(&fmt) < 0) return;
+        audsrv_set_volume(MAX_VOLUME);
+        g_mixer.deviceReady = 1;
+    }
 #endif
 }
 
 // Llamar una vez por frame con el tiempo real transcurrido (segundos).
 inline void audioUpdate(float dt)
 {
+    // El mezclador debe avanzar también cuando el dispositivo está desactivado:
+    // la lógica del juego consulta isPlaying() para terminar diálogos/eventos.
     g_mixer.carry += dt * g_mixer.rate;
-    int frames = (int)g_mixer.carry; g_mixer.carry -= frames;
-    frames &= ~15;                                   // audsrv trabaja mejor con bloques múltiplos de 32 bytes
+    int frames = (int)g_mixer.carry;
+    frames &= ~15;                                   // bloques múltiplos de 32 bytes
+    g_mixer.carry -= frames;                         // conservar las muestras que no entraron en el bloque
     if (frames <= 0) return;
     static short buf[4096];
     if (frames > 4096) frames = 4096;
     audioMix(buf, frames);
 #ifdef _EE
-    audsrv_wait_audio(frames * 2);
-    audsrv_play_audio((const char*)buf, frames * 2);
+    if (g_mixer.deviceReady) {
+        audsrv_wait_audio(frames * 2);
+        audsrv_play_audio((const char*)buf, frames * 2);
+    }
 #endif
 }
 

@@ -364,12 +364,11 @@ void Player::initPad()
     padInit(0);
     padPortOpen(0, 0, s_padBuf);
 
-    int state;
-    do {
-        state = padGetState(0, 0);
-    } while (state != PAD_STATE_STABLE && state != PAD_STATE_FINDCTP1);
-
-    padSetMainMode(0, 0, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK);
+    // No bloquear el arranque esperando un mando: algunas PS2/adaptadores
+    // tardan en estabilizarse o no tienen mando conectado.
+    int state = padGetState(0, 0);
+    if (state == PAD_STATE_STABLE || state == PAD_STATE_FINDCTP1)
+        padSetMainMode(0, 0, PAD_MMODE_DUALSHOCK, PAD_MMODE_LOCK);
 }
 
 // ---------------------------------------------------------------------------
@@ -409,6 +408,7 @@ void Player::readPad(PadInput& in)
     in.vertical   = v;
     in.interact   = (pad & PAD_CROSS)   != 0;
     in.objectives = (pad & PAD_SELECT)  != 0;
+    in.skipIntro  = (pad & PAD_R2)      != 0;
     in.sprint     = (pad & PAD_R1)      != 0;
     in.jump       = (pad & PAD_CIRCLE)  != 0;
     in.flashlight = (pressed & PAD_SQUARE) != 0;

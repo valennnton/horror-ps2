@@ -105,13 +105,14 @@ struct PadInput {
     float vertical;     // stick izquierdo Y (-1..1, arriba = +1)
     bool  interact;     // X (Cruz)       -> tecla E
     bool  objectives;   // Select         -> tecla Tab
+    bool  skipIntro;    // R2             -> saltar introducción
     bool  sprint;       // R1             -> Shift izquierdo
     bool  flashlight;   // Cuadrado (flanco) -> tecla F
     bool  jump;         // Círculo        -> Jump
     bool  quit;         // Start (flanco) -> Escape
     bool  confirm;      // X (flanco)             -> tecla S
     bool  cancel;       // Círculo (flanco)       -> tecla N
-    PadInput() : lookX(0), lookY(0), horizontal(0), vertical(0), interact(false), objectives(false),
+    PadInput() : lookX(0), lookY(0), horizontal(0), vertical(0), interact(false), objectives(false), skipIntro(false),
                  sprint(false), flashlight(false), jump(false), quit(false), confirm(false), cancel(false) {}
 };
 

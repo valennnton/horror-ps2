@@ -1,4 +1,3 @@
-
 name: Build PS2
 
 on: [push, pull_request]
@@ -14,7 +13,7 @@ jobs:
       - name: Install tools
         run: |
           apk update
-          apk add make git cmake pkgconf
+          apk add make git cmake pkgconf libpng-dev
 
       - name: Build gsKit
         run: |
@@ -39,17 +38,62 @@ jobs:
 
           GSKIT_INC=$(find /usr/local/ps2dev -name "gsKit.h" | head -1 | xargs dirname)
           GSKIT_LIB=$(find /usr/local/ps2dev -name "libgskit*" | head -1 | xargs dirname)
-          AUDSRV_INC=$(find /usr/local/ps2dev -name "audsrv.h" | head -1 | xargs dirname)
-          AUDSRV_LIB=$(find /usr/local/ps2dev -name "libaudsrv*" | head -1 | xargs dirname)
+          AUDSRV_LIB=$PS2SDK/ee/lib
 
           echo "GSKIT_INC=$GSKIT_INC"
           echo "GSKIT_LIB=$GSKIT_LIB"
-          echo "AUDSRV_INC=$AUDSRV_INC"
           echo "AUDSRV_LIB=$AUDSRV_LIB"
 
           make clean
 
-          make EE_INCS="-I. -Iengine -Iaudio -I$PS2SDK/include -I$PS2SDK/common/include -I$PS2SDK/ee/include -I$GSKIT_INC -I$AUDSRV_INC -I$PS2DEV/ps2sdk/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2DEV/ps2sdk/ports/lib -lgskit -ldmakit -laudsrv -lpad"
+          # Keep PS2SDK headers after the compiler's standard C/C++ headers.
+          # Using -I for ps2sdk/include can shadow the toolchain's stdio.h,
+          # which breaks <cstdio> and declarations such as FILE/fopen.
+          make GAME_ROOT='"mass:/"' EE_INCS="-I. -Iengine -Iaudio -I$GSKIT_INC -idirafter $PS2SDK/include -idirafter $PS2SDK/common/include -idirafter $PS2SDK/ee/include -idirafter $PS2SDK/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2SDK/ports/lib -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lpng -lz -lm -lc -lkernel"
+
+      - name: Validate animated character assets
+        run: |
+          if [ -f meshes/char_82.skm ]; then
+            python3 tools/validate_skm_assets.py meshes
+          else
+            echo "WARNING: SKM assets are not installed yet; animated characters will use static fallback."
+          fi
+
+      - name: Package complete game (ELF + 3D + textures + audio)
+        run: |
+          mkdir -p dist
+          cp horror.elf dist/
+          cp -R meshes textures audio dist/
+
+          # audsrv.irx is needed by the PS2 audio driver; include it when present in PS2SDK.
+          PS2DEV=/usr/local/ps2dev
+          AUDSRV_IRX=$(find "$PS2DEV" -iname "audsrv.irx" -print -quit)
+          if [ -n "$AUDSRV_IRX" ]; then
+            cp "$AUDSRV_IRX" dist/audsrv.irx
+          else
+            echo "WARNING: audsrv.irx was not found; audio may not initialize until it is supplied."
+          fi
+
+          cat > dist/LEEME.txt <<'EOF'
+          DREAM FALLEN - PAQUETE PS2
+
+          Este paquete incluye horror.elf y los recursos externos del juego:
+          meshes/ (modelos 3D), textures/ (texturas) y audio/ (sonidos).
+
+          IMPORTANTE: este ELF está compilado para buscar los recursos en mass:/.
+          Copia TODO el contenido de esta carpeta a la raíz del pendrive USB.
+          Ejecuta horror.elf desde wLaunchELF. El acceso mass: requiere que los
+          controladores USB (usbd y usbhdfsd) estén cargados por el entorno.
+
+          No ejecutes solamente horror.elf: necesita las carpetas meshes,
+          textures y audio en la ruta indicada.
+          EOF
+
+      - name: Upload complete game package
+        uses: actions/upload-artifact@v4
+        with:
+          name: horror-ps2-completo
+          path: dist/
 
       - name: Upload ELF
         uses: actions/upload-artifact@v4

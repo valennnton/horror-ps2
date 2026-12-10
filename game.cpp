@@ -4,6 +4,7 @@
 #include <math.h>
 #include "game.h"
 #include "level2_ps2.h"
+#include "engine/level2_door_anim.h"
 
 static Game* s_game = 0;
 
@@ -18,7 +19,13 @@ static void playOn(Game* g, AudioSource& s, int clipIdx, float vol = 1.0f)
 }
 static void setGroup(Game* g, int gs, int gc, bool visible)
 {
-    for (int i = 0; i < gc; i++) g->hidden[level2_group_idx[gs + i]] = visible ? 0 : 1;
+    if (!g || gs < 0 || gc <= 0 || gs > LEVEL2_GROUP_COUNT ||
+        gc > LEVEL2_GROUP_COUNT - gs) return;
+    for (int i = 0; i < gc; i++) {
+        const int inst = level2_group_idx[gs + i];
+        if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT)
+            g->hidden[inst] = visible ? 0 : 1;
+    }
 }
 static void setEntityVisible(Game* g, int e, bool v) { setGroup(g, level2_entities[e].groupStart, level2_entities[e].groupCount, v); }
 static void disableCollider(Game* g, int e)
@@ -153,8 +160,10 @@ static Interactable* hookRaycast(const Vec3& o, const Vec3& d, float maxDist)
             E.type != ENT_FLASHLIGHT && E.type != ENT_DRAGGABLE) continue;
         if (g->entState[e] & (ST_USED | ST_OPEN)) continue;
         float t;
-        if (E.collider >= 0) t = rayBox(org, dir, g->colliders[E.collider].pos, g->colliders[E.collider].rot, g->colliders[E.collider].half);
-        else                 t = raySphere(org, dir, E.pos, E.radius);
+        if (E.collider >= 0 && E.collider < LEVEL2_COLLIDER_COUNT)
+            t = rayBox(org, dir, g->colliders[E.collider].pos, g->colliders[E.collider].rot, g->colliders[E.collider].half);
+        else
+            t = raySphere(org, dir, E.pos, E.radius);
         if (t >= 0 && t < bt) { bt = t; best = e; }
     }
     if (best < 0) return 0;
@@ -185,6 +194,11 @@ void gameInit(Game* g, Player* p, PcmClip* clips, int nclips)
     s_game = g;
     memset(g->hidden, 0, sizeof g->hidden); memset(g->entState, 0, sizeof g->entState);
     memset(g->objDone, 0, sizeof g->objDone); memset(g->doorT, 0, sizeof g->doorT);
+    for (int e = 0; e < GAME_MAX_ENT; ++e) g->doorAnim[e] = -1;
+    for (int i = 0; i < LEVEL2_DOOR_ANIM_COUNT; ++i) {
+        const int e = level2_door_anims[i].entity;
+        if (e >= 0 && e < LEVEL2_ENTITY_COUNT) g->doorAnim[e] = i;
+    }
     g->player = p; g->clips = clips; g->nclips = nclips;
     g->currentEvent = EV_START; g->tStart = g->tBack = g->fog = g->heartTimer = 0;
     g->message = ""; g->wantQuit = false; g->result = GAME_PLAYING; g->nEnemy = 0; g->nTimed = 0;
@@ -220,7 +234,7 @@ void gameInit(Game* g, Player* p, PcmClip* clips, int nclips)
 }
 
 void gameSwitchEvent(Game* g, int ev) { g->currentEvent = ev; }
-bool gameInstVisible(const Game* g, int i) { return !g->hidden[i]; }
+bool gameInstVisible(const Game* g, int i) { return g && i >= 0 && i < LEVEL2_MESHINST_COUNT && !g->hidden[i]; }
 float gameBrightness(const Game* g) { const float b = 1.0f - g->fog; return b < 0.02f ? 0.02f : b; }
 
 // ---------------------------------------------------------------- EventsBehaviour.EventMachine
@@ -269,15 +283,17 @@ static void eventMachine(Game* g, float dt, const PadInput& in)
     switch (g->currentEvent) {
     case EV_START:
         P.enabled = false; P.footsteps.mute = true;
+        if (in.skipIntro) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); break; }
         g->tStart += dt;
         if (g->tStart > LEVEL2_TIME_TO_START) { gameSwitchEvent(g, EV_OBJECTIVE); playOn(g, g->voice, LEVEL2_CLIP_SPEAK_OBJECTIVE); }
         break;
     case EV_OBJECTIVE:
-        if (!g->voice.isPlaying()) gameSwitchEvent(g, EV_SHOW_OBJECTIVES);
+        if (in.skipIntro) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); }
+        else if (!g->voice.isPlaying()) gameSwitchEvent(g, EV_SHOW_OBJECTIVES);
         break;
     case EV_SHOW_OBJECTIVES:
         g->message = "Aperte SELECT para mostrar os objetivos!";
-        if (in.objectives) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); }
+        if (in.objectives || in.skipIntro) { P.enabled = true; P.footsteps.mute = false; gameSwitchEvent(g, EV_NONE); }
         break;
     case EV_CLOTILDE:  playOn(g, g->voice, LEVEL2_CLIP_CLOTILDE); gameSwitchEvent(g, EV_NONE); break;
     case EV_FLASHLIGHT:
@@ -337,17 +353,68 @@ static void updateDoors(Game* g, float dt)
 {
     for (int e = 0; e < LEVEL2_ENTITY_COUNT; e++) {
         const LevelEntity& E = level2_entities[e];
-        if (E.type != ENT_DOOR || !(g->entState[e] & ST_OPEN) || g->doorT[e] >= 1.0f) continue;
-        g->doorT[e] += dt / 0.8f; if (g->doorT[e] > 1.0f) g->doorT[e] = 1.0f;
+        if (E.type != ENT_DOOR || !(g->entState[e] & ST_OPEN)) continue;
+
+        const int ai = g->doorAnim[e];
+        if (ai >= 0 && ai < LEVEL2_DOOR_ANIM_COUNT) {
+            const LevelDoorAnim& A = level2_door_anims[ai];
+            if (g->doorT[e] >= A.duration) continue;
+            g->doorT[e] += dt;
+            if (g->doorT[e] > A.duration) g->doorT[e] = A.duration;
+            int frame = (int)(g->doorT[e] / A.duration * (LEVEL2_DOOR_FRAMES - 1) + 0.5f);
+            if (frame < 0) frame = 0;
+            if (frame >= LEVEL2_DOOR_FRAMES) frame = LEVEL2_DOOR_FRAMES - 1;
+
+            const float angle = (float)level2_door_sign[ai] *
+                                ((float)level2_door_angle[frame] * 0.0001f);
+            const float cs = cosf(angle), sn = sinf(angle);
+            const float qy[4] = { 0.0f, sinf(angle * 0.5f), 0.0f, cosf(angle * 0.5f) };
+            for (int i = 0; i < E.groupCount; i++) {
+                const int m = level2_group_idx[E.groupStart + i];
+                if (m < 0 || m >= LEVEL2_MESHINST_COUNT) continue;
+                const LevelMeshInst& L = level2_meshinst[m];
+                const float dx = L.pos[0] - A.pivot[0];
+                const float dy = L.pos[1] - A.pivot[1];
+                const float dz = L.pos[2] - A.pivot[2];
+                g->ipos[m][0] = A.pivot[0] + dx * cs + dz * sn;
+                g->ipos[m][1] = A.pivot[1] + dy;
+                g->ipos[m][2] = A.pivot[2] - dx * sn + dz * cs;
+
+                const float* q = L.rot;
+                g->irot[m][0] = qy[3]*q[0] + qy[0]*q[3] + qy[1]*q[2] - qy[2]*q[1];
+                g->irot[m][1] = qy[3]*q[1] - qy[0]*q[2] + qy[1]*q[3] + qy[2]*q[0];
+                g->irot[m][2] = qy[3]*q[2] + qy[0]*q[1] - qy[1]*q[0] + qy[2]*q[3];
+                g->irot[m][3] = qy[3]*q[3] - qy[0]*q[0] - qy[1]*q[1] - qy[2]*q[2];
+
+                const float cx = L.center[0] - A.pivot[0];
+                const float cy = L.center[1] - A.pivot[1];
+                const float cz = L.center[2] - A.pivot[2];
+                g->icenter[m][0] = A.pivot[0] + cx * cs + cz * sn;
+                g->icenter[m][1] = A.pivot[1] + cy;
+                g->icenter[m][2] = A.pivot[2] - cx * sn + cz * cs;
+            }
+            continue;
+        }
+
+        // Respaldo para puertas que no tengan una curva original.
+        if (g->doorT[e] >= 1.0f) continue;
+        g->doorT[e] += dt / 0.8f;
+        if (g->doorT[e] > 1.0f) g->doorT[e] = 1.0f;
         const float t = g->doorT[e], ease = t * t * (3 - 2 * t);
-        const float a = g->doorSign[e] * 1.5708f * ease, c = cosf(a), s = sinf(a);
+        const float a = g->doorSign[e] * 1.5708f * ease, cs = cosf(a), sn = sinf(a);
         const float qy[4] = { 0, sinf(a * 0.5f), 0, cosf(a * 0.5f) };
         for (int i = 0; i < E.groupCount; i++) {
             const int m = level2_group_idx[E.groupStart + i];
-            const float dx = level2_meshinst[m].pos[0] - E.pos[0], dz = level2_meshinst[m].pos[2] - E.pos[2];
-            g->ipos[m][0] = E.pos[0] + dx * c + dz * s; g->ipos[m][2] = E.pos[2] - dx * s + dz * c; g->ipos[m][1] = level2_meshinst[m].pos[1];
-            { const float cx = level2_meshinst[m].center[0] - E.pos[0], cz = level2_meshinst[m].center[2] - E.pos[2];
-              g->icenter[m][0] = E.pos[0] + cx * c + cz * s; g->icenter[m][2] = E.pos[2] - cx * s + cz * c; }
+            if (m < 0 || m >= LEVEL2_MESHINST_COUNT) continue;
+            const float dx = level2_meshinst[m].pos[0] - E.pos[0];
+            const float dz = level2_meshinst[m].pos[2] - E.pos[2];
+            g->ipos[m][0] = E.pos[0] + dx * cs + dz * sn;
+            g->ipos[m][2] = E.pos[2] - dx * sn + dz * cs;
+            g->ipos[m][1] = level2_meshinst[m].pos[1];
+            const float cx = level2_meshinst[m].center[0] - E.pos[0];
+            const float cz = level2_meshinst[m].center[2] - E.pos[2];
+            g->icenter[m][0] = E.pos[0] + cx * cs + cz * sn;
+            g->icenter[m][2] = E.pos[2] - cx * sn + cz * cs;
             const float* q = level2_meshinst[m].rot;
             g->irot[m][0] = qy[3]*q[0] + qy[0]*q[3] + qy[1]*q[2] - qy[2]*q[1];
             g->irot[m][1] = qy[3]*q[1] - qy[0]*q[2] + qy[1]*q[3] + qy[2]*q[0];

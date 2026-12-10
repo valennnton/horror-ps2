@@ -57,6 +57,7 @@ struct Game {
     float icenter[GAME_MAX_INST][3];                         // centro de culling actual
     unsigned char entState[GAME_MAX_ENT];                    // ver ST_*
     float doorT[GAME_MAX_ENT], doorSign[GAME_MAX_ENT];
+    int   doorAnim[GAME_MAX_ENT];             // animación original de Unity por puerta (-1 = giro genérico)
     struct { int kind; float pos[3], rot[4], half[3]; } colliders[GAME_MAX_COLL];
 
     Interactable inter[GAME_MAX_ENT];
