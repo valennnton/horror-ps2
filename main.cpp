@@ -140,6 +140,28 @@ static void animatedCharWorld(const LevelChar& ch, float W[12])
     }
 }
 
+static int animatedCharReady(const LevelChar& ch)
+{
+    for (int p = 0; p < ch.partCount; ++p) {
+        const int skm = level2_charparts[ch.partStart + p].skm;
+        if (skm < 0 || skm >= LEVEL2_SKM_COUNT || !g_skmState[skm] || !g_skm[skm].blob)
+            return 0;
+    }
+    return 1;
+}
+
+static int animatedPlaceholderInstance(int inst)
+{
+    for (int ci = 0; ci < LEVEL2_CHAR_COUNT; ++ci) {
+        const LevelChar& ch = level2_chars[ci];
+        if (!animatedCharReady(ch) || !animatedCharVisible(ch)) continue;
+        const LevelRef& ref = level2_refs[ch.ref];
+        for (int k = 0; k < ref.groupCount; ++k)
+            if (level2_group_idx[ref.groupStart + k] == inst) return 1;
+    }
+    return 0;
+}
+
 static void drawAnimatedCharacters(const RCamera* cam, TriFunc tri, void* ctx)
 {
     const float identityRot[4] = { 0, 0, 0, 1 };
@@ -510,7 +532,7 @@ int main()
         for (int i = 0; i < nvis; i++) {
             const int idx = vis[i].index;
             const LevelMeshInst& m = level2_meshinst[idx];
-            if (!gameInstVisible(&g_game, idx) || !g_meshes[m.mesh].blob) continue;
+            if (!gameInstVisible(&g_game, idx) || !g_meshes[m.mesh].blob || animatedPlaceholderInstance(idx)) continue;
             const short tx[3] = { m.tex[0], m.tex[1], m.tex[2] };
             renderInstance(&g_meshes[m.mesh], tx, m.uv, g_game.ipos[idx], g_game.irot[idx], m.scale, &cam, gfxTri, &gfx);
         }
