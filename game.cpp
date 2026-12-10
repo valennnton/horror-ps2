@@ -160,8 +160,10 @@ static Interactable* hookRaycast(const Vec3& o, const Vec3& d, float maxDist)
             E.type != ENT_FLASHLIGHT && E.type != ENT_DRAGGABLE) continue;
         if (g->entState[e] & (ST_USED | ST_OPEN)) continue;
         float t;
-        if (E.collider >= 0) t = rayBox(org, dir, g->colliders[E.collider].pos, g->colliders[E.collider].rot, g->colliders[E.collider].half);
-        else                 t = raySphere(org, dir, E.pos, E.radius);
+        if (E.collider >= 0 && E.collider < LEVEL2_COLLIDER_COUNT)
+            t = rayBox(org, dir, g->colliders[E.collider].pos, g->colliders[E.collider].rot, g->colliders[E.collider].half);
+        else
+            t = raySphere(org, dir, E.pos, E.radius);
         if (t >= 0 && t < bt) { bt = t; best = e; }
     }
     if (best < 0) return 0;
