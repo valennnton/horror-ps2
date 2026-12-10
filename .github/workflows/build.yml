@@ -13,7 +13,7 @@ jobs:
       - name: Install tools
         run: |
           apk update
-          apk add make git cmake pkgconf libpng-dev
+          apk add make git cmake pkgconf libpng-dev python3
 
       - name: Build gsKit
         run: |
