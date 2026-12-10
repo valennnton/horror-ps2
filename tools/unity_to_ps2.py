@@ -39,7 +39,7 @@ CLIP_ROLES = dict(CLIP_WALK=672, CLIP_RUN=660, CLIP_LASTWORDS=663, CLIP_FEAR=673
                   CLIP_SPEAK_NOKEY=667, CLIP_CLOTILDE=657, CLIP_LANTERNA=656, CLIP_SUSTO=669, CLIP_MONSTER_WALK=672,
                   CLIP_MONSTER_RUN=662, CLIP_HEART=666, CLIP_DOOR_SLAM=675, CLIP_DOOR_SLAM2=658)
 
-objs, comp2go, tworld = export(a.level)
+objs, comp2go, tworld, ttree = export(a.level)
 byid = {o['id']: o for o in objs}
 by_tid = {o['tid']: o for o in objs}
 children = collections.defaultdict(list)
