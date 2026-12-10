@@ -433,6 +433,9 @@ static void updateDoors(Game* g, float dt)
         const float t = g->doorT[e], ease = t * t * (3 - 2 * t);
         const float a = g->doorSign[e] * 1.5708f * ease, cs = cosf(a), sn = sinf(a);
         const float qy[4] = { 0, sinf(a * 0.5f), 0, cosf(a * 0.5f) };
+        if (E.groupStart < 0 || E.groupCount <= 0 ||
+            E.groupStart > LEVEL2_GROUP_COUNT ||
+            E.groupCount > LEVEL2_GROUP_COUNT - E.groupStart) continue;
         for (int i = 0; i < E.groupCount; i++) {
             const int m = level2_group_idx[E.groupStart + i];
             if (m < 0 || m >= LEVEL2_MESHINST_COUNT) continue;
