@@ -51,6 +51,10 @@ jobs:
           # which breaks <cstdio> and declarations such as FILE/fopen.
           make GAME_ROOT='"mass:/"' EE_INCS="-I. -Iengine -Iaudio -I$GSKIT_INC -idirafter $PS2SDK/include -idirafter $PS2SDK/common/include -idirafter $PS2SDK/ee/include -idirafter $PS2SDK/ports/include" EE_LIBS="-L$GSKIT_LIB -L$AUDSRV_LIB -L$PS2SDK/ports/lib -lgskit_toolkit -lgskit -ldmakit -laudsrv -lpad -lpng -lz -lm -lc -lkernel"
 
+      - name: Validate animated character assets
+        run: |
+          python3 tools/validate_skm_assets.py meshes
+
       - name: Package complete game (ELF + 3D + textures + audio)
         run: |
           mkdir -p dist
