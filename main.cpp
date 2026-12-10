@@ -20,6 +20,8 @@
 #include "render.h"
 #include "collide.h"
 #include "gfx_ps2.h"
+#include "engine/skin.h"
+#include "engine/level2_anim.h"
 
 #ifndef GAME_ROOT
 #define GAME_ROOT "host:"        // "mass:/ps2_level/" (USB), "mc0:/ps2_level/" (memory card), "cdrom0:\\"...
@@ -36,6 +38,9 @@ static const int   SCREEN_W = 640, SCREEN_H = 448;
 static const int   AUDIO_RATE = 22050;
 
 static Mesh    g_meshes[LEVEL2_MESH_COUNT];
+static SkinMesh g_skm[LEVEL2_SKM_COUNT];
+static unsigned char g_skmState[LEVEL2_SKM_COUNT];
+static float g_animTime = 0.0f;
 static PcmClip g_clips[LEVEL2_CLIP_COUNT];
 static PcmClip g_walkFallback;
 static Player  g_player;
@@ -64,6 +69,96 @@ static void loadIopModules()
     SifLoadModule("rom0:PADMAN", 0, NULL);
     SifLoadModule("rom0:LIBSD", 0, NULL);        // audio
     // audsrv se desactiva temporalmente: en hardware real su inicializacion\n    // deja el arranque bloqueado. Primero verificamos que el juego avance sin audio.
+}
+
+
+static int loadAnimatedModels(Gfx* gfx, GSFONTM* font, unsigned int* ramBytes)
+{
+    int loaded = 0;
+    memset(g_skmState, 0, sizeof(g_skmState));
+    for (int i = 0; i < LEVEL2_SKM_COUNT; ++i) {
+        char path[256], line[96];
+        snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_skm_files[i]);
+        snprintf(line, sizeof line, "MODELO ANIMADO %d/%d", i + 1, LEVEL2_SKM_COUNT);
+        diagScreen(gfx, font, "Cargando personajes...", line, path, "SKM esquelético");
+        if (skinLoad(&g_skm[i], path)) {
+            g_skmState[i] = 1;
+            loaded++;
+            if (ramBytes) {
+                const SkinMesh& sk = g_skm[i];
+                *ramBytes += sk.h.nsub * sizeof(MshSub) +
+                    sk.h.nverts * sizeof(SkmVertex) +
+                    ((sk.h.nindices * 2 + 3) & ~3u) +
+                    sk.h.nframes * sk.h.nbones * 12 * sizeof(float) +
+                    sk.h.nverts * sizeof(MshVertex);
+            }
+        } else {
+            g_skmState[i] = 2;
+        }
+    }
+    return loaded;
+}
+
+static int animatedCharVisible(const LevelChar& ch)
+{
+    if (ch.ref < 0 || ch.ref >= REF_COUNT) return 0;
+    const LevelRef& ref = level2_refs[ch.ref];
+    for (int i = 0; i < ref.groupCount; ++i) {
+        const int inst = level2_group_idx[ref.groupStart + i];
+        if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT && !g_game.hidden[inst])
+            return 1;
+    }
+    return 0;
+}
+
+static void animatedCharWorld(const LevelChar& ch, float W[12])
+{
+    for (int i = 0; i < 12; ++i) W[i] = ch.root[i];
+    if (ch.entity < 0) return;
+
+    for (int e = 0; e < g_game.nEnemy; ++e) {
+        const EnemyRt& enemy = g_game.enemy[e];
+        if (enemy.ent != ch.entity) continue;
+        const LevelEntity& base = level2_entities[ch.entity];
+        const float d = enemy.yaw - enemy.yaw0;
+        const float c = cosf(d), sn = sinf(d);
+        const float r0[3] = { ch.root[0], ch.root[1], ch.root[2] };
+        const float r1[3] = { ch.root[4], ch.root[5], ch.root[6] };
+        const float r2[3] = { ch.root[8], ch.root[9], ch.root[10] };
+        for (int k = 0; k < 3; ++k) {
+            W[k] = c * r0[k] + sn * r2[k];
+            W[4+k] = r1[k];
+            W[8+k] = -sn * r0[k] + c * r2[k];
+        }
+        const float ox = ch.root[3] - base.pos[0];
+        const float oy = ch.root[7] - base.pos[1];
+        const float oz = ch.root[11] - base.pos[2];
+        W[3] = enemy.pos[0] + c * ox + sn * oz;
+        W[7] = enemy.pos[1] + oy;
+        W[11] = enemy.pos[2] - sn * ox + c * oz;
+        return;
+    }
+}
+
+static void drawAnimatedCharacters(const RCamera* cam, TriFunc tri, void* ctx)
+{
+    const float identityRot[4] = { 0, 0, 0, 1 };
+    const float identityScale[3] = { 1, 1, 1 };
+    const float zeroPos[3] = { 0, 0, 0 };
+    for (int ci = 0; ci < LEVEL2_CHAR_COUNT; ++ci) {
+        const LevelChar& ch = level2_chars[ci];
+        if (!animatedCharVisible(ch)) continue;
+        float W[12];
+        animatedCharWorld(ch, W);
+        for (int p = 0; p < ch.partCount; ++p) {
+            const LevelCharPart& part = level2_charparts[ch.partStart + p];
+            if (part.skm < 0 || part.skm >= LEVEL2_SKM_COUNT || !g_skmState[part.skm] ||
+                !g_skm[part.skm].blob) continue;
+            const Mesh* posed = skinPose(&g_skm[part.skm], g_animTime, W);
+            if (posed) renderInstance(posed, part.tex, part.uv, zeroPos, identityRot,
+                                      identityScale, cam, tri, ctx);
+        }
+    }
 }
 
 static PcmClip* clip(int idx) { return (idx >= 0 && idx < LEVEL2_CLIP_COUNT && g_clips[idx].frames) ? &g_clips[idx] : 0; }
@@ -339,6 +434,8 @@ int main()
         }
     }
     snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
+    unsigned int skinRamUsed = 0;
+    const int okSkm = loadAnimatedModels(&gfx, font, &skinRamUsed);
     diagScreen(&gfx, font, line1, line2, line3, "Audio desactivado para prueba - continuando...");
     audioInit(AUDIO_RATE, 0);
     diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
@@ -347,7 +444,7 @@ int main()
     snprintf(line1, sizeof line1, "Zona inicial: %d texturas", initialTextureCount);
     snprintf(line2, sizeof line2, "RAM modelos: %u KB", meshRamUsed / 1024);
     snprintf(line3, sizeof line3, "RAM audio: %u KB", audioRamUsed / 1024);
-    snprintf(line4, sizeof line4, "VRAM texturas: %u KB (estimado)", textureVramUsed / 1024);
+    snprintf(line4, sizeof line4, "SKM: %d/%d - RAM %u KB", okSkm, LEVEL2_SKM_COUNT, skinRamUsed / 1024);
     diagScreen(&gfx, font, "Carga terminada - memoria medida", line1, line2, line3, line4);
 
     const float dt = 1.0f / 60.0f;               // NTSC; usá 1/50 en PAL (o medí el tiempo real)
@@ -390,6 +487,7 @@ int main()
         if (g_game.wantQuit) break;
 
         audioUpdate(dt);
+        g_animTime += dt;
 
         // 4) cámara y niebla
         const float eye2[3] = { g_pos[0], g_pos[1] + EYE_HEIGHT, g_pos[2] };
@@ -416,6 +514,7 @@ int main()
             const short tx[3] = { m.tex[0], m.tex[1], m.tex[2] };
             renderInstance(&g_meshes[m.mesh], tx, m.uv, g_game.ipos[idx], g_game.irot[idx], m.scale, &cam, gfxTri, &gfx);
         }
+        drawAnimatedCharacters(&cam, gfxTri, &gfx);
         g_player.OnGUI(gfx.gs, font, dt);
         gameHud(&g_game, gfx.gs, font);
         drawRuntimePanel(&gfx, font, in, okTex, textureVramUsed, g_pos);
