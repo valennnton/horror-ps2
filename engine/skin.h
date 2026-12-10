@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 #include "mesh.h"
 
 struct SkmHeader {
@@ -53,15 +54,21 @@ static inline int skinLoad(SkinMesh* s, const char* path)
     if (!f) return 0;
 
     int ok = 0;
+    long fileSize = 0;
     size_t sb = 0, vb = 0, rawIb = 0, ib = 0, mb = 0, total = 0, tmp = 0;
+    if (fseek(f, 0, SEEK_END) != 0) goto done;
+    fileSize = ftell(f);
+    if (fileSize < (long)sizeof(SkmHeader) || fseek(f, 0, SEEK_SET) != 0) goto done;
     if (fread(&s->h, sizeof(SkmHeader), 1, f) != 1) goto done;
     if (memcmp(s->h.magic, "SKM1", 4) != 0) goto done;
 
     // Límites defensivos: índices de 16 bits y huesos referenciados con un byte.
     if (!s->h.nverts || s->h.nverts > 65535 || !s->h.nsub || s->h.nsub > 64 ||
-        !s->h.nindices || s->h.nindices > 1000000 || !s->h.nbones || s->h.nbones > 255 ||
-        !s->h.nframes || s->h.nframes > 600 || !(s->h.fps > 0.0f) || s->h.fps > 120.0f ||
-        s->h.duration < 0.0f || s->h.duration > 1200.0f || s->h.loop > 1) goto done;
+        !s->h.nindices || s->h.nindices > 1000000 || s->h.nindices % 3 ||
+        !s->h.nbones || s->h.nbones > 255 || !s->h.nframes || s->h.nframes > 600 ||
+        !(s->h.fps > 0.0f) || !isfinite(s->h.fps) || s->h.fps > 120.0f ||
+        !isfinite(s->h.duration) || s->h.duration < 0.0f || s->h.duration > 1200.0f ||
+        s->h.loop > 1) goto done;
     if (!skinMulSize(s->h.nsub, sizeof(MshSub), &sb) ||
         !skinMulSize(s->h.nverts, sizeof(SkmVertex), &vb) ||
         !skinMulSize(s->h.nindices, sizeof(unsigned short), &rawIb) ||
@@ -75,6 +82,10 @@ static inline int skinLoad(SkinMesh* s, const char* path)
     total += ib;
     if (total > ((size_t)-1) - mb) goto done;
     total += mb;
+    // El tamaño debe coincidir exactamente con el formato SKM1: evita aceptar
+    // archivos truncados o datos sobrantes que oculten una exportación corrupta.
+    if (total > (size_t)-1 - sizeof(SkmHeader) ||
+        (size_t)fileSize != sizeof(SkmHeader) + total) goto done;
 
     s->blob = malloc(total);
     s->out = (MshVertex*)malloc((size_t)s->h.nverts * sizeof(MshVertex));
@@ -93,7 +104,12 @@ static inline int skinLoad(SkinMesh* s, const char* path)
     }
     for (unsigned i = 0; i < s->h.nindices; ++i)
         if (s->indices[i] >= s->h.nverts) goto done;
+    for (size_t i = 0; i < (size_t)s->h.nframes * s->h.nbones * 12; ++i)
+        if (!isfinite(s->mats[i])) goto done;
     for (unsigned i = 0; i < s->h.nverts; ++i) {
+        if (!isfinite(s->verts[i].x) || !isfinite(s->verts[i].y) ||
+            !isfinite(s->verts[i].z) || !isfinite(s->verts[i].u) ||
+            !isfinite(s->verts[i].v)) goto done;
         unsigned sum = 0;
         for (int k = 0; k < 4; ++k) {
             sum += s->verts[i].bw[k];
