@@ -104,6 +104,9 @@ static int animatedCharVisible(const LevelChar& ch)
 {
     if (ch.ref < 0 || ch.ref >= REF_COUNT) return 0;
     const LevelRef& ref = level2_refs[ch.ref];
+    if (ref.groupStart < 0 || ref.groupCount <= 0 ||
+        ref.groupStart > LEVEL2_GROUP_COUNT ||
+        ref.groupCount > LEVEL2_GROUP_COUNT - ref.groupStart) return 0;
     for (int i = 0; i < ref.groupCount; ++i) {
         const int inst = level2_group_idx[ref.groupStart + i];
         if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT && !g_game.hidden[inst])
@@ -115,9 +118,11 @@ static int animatedCharVisible(const LevelChar& ch)
 static void animatedCharWorld(const LevelChar& ch, float W[12])
 {
     for (int i = 0; i < 12; ++i) W[i] = ch.root[i];
-    if (ch.entity < 0) return;
+    if (ch.entity < 0 || ch.entity >= LEVEL2_ENTITY_COUNT) return;
 
-    for (int e = 0; e < g_game.nEnemy; ++e) {
+    const int enemyCount = g_game.nEnemy < 0 ? 0 :
+        (g_game.nEnemy > GAME_MAX_ENEMY ? GAME_MAX_ENEMY : g_game.nEnemy);
+    for (int e = 0; e < enemyCount; ++e) {
         const EnemyRt& enemy = g_game.enemy[e];
         if (enemy.ent != ch.entity) continue;
         const LevelEntity& base = level2_entities[ch.entity];
@@ -143,6 +148,9 @@ static void animatedCharWorld(const LevelChar& ch, float W[12])
 
 static int animatedCharReady(const LevelChar& ch)
 {
+    if (ch.partStart < 0 || ch.partCount <= 0 ||
+        ch.partStart > LEVEL2_CHARPART_COUNT ||
+        ch.partCount > LEVEL2_CHARPART_COUNT - ch.partStart) return 0;
     for (int p = 0; p < ch.partCount; ++p) {
         const int skm = level2_charparts[ch.partStart + p].skm;
         if (skm < 0 || skm >= LEVEL2_SKM_COUNT || !g_skmState[skm] || !g_skm[skm].blob)
@@ -161,7 +169,11 @@ static void rebuildAnimatedPlaceholderMask()
     for (int ci = 0; ci < LEVEL2_CHAR_COUNT; ++ci) {
         const LevelChar& ch = level2_chars[ci];
         if (!animatedCharReady(ch) || !animatedCharVisible(ch)) continue;
+        if (ch.ref < 0 || ch.ref >= REF_COUNT) continue;
         const LevelRef& ref = level2_refs[ch.ref];
+        if (ref.groupStart < 0 || ref.groupCount <= 0 ||
+            ref.groupStart > LEVEL2_GROUP_COUNT ||
+            ref.groupCount > LEVEL2_GROUP_COUNT - ref.groupStart) continue;
         for (int k = 0; k < ref.groupCount; ++k) {
             const int inst = level2_group_idx[ref.groupStart + k];
             if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT)
