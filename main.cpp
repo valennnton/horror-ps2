@@ -185,6 +185,23 @@ static void drawAnimatedCharacters(const RCamera* cam, TriFunc tri, void* ctx)
         if (!animatedCharVisible(ch) || !animatedCharReady(ch)) continue;
         float W[12];
         animatedCharWorld(ch, W);
+
+        // Rechazo de esfera en espacio de cámara antes de hacer skinning por CPU.
+        // El centro local se transforma con la matriz raíz del personaje.
+        const float cx = W[0]*ch.center[0] + W[1]*ch.center[1] + W[2]*ch.center[2] + W[3];
+        const float cy = W[4]*ch.center[0] + W[5]*ch.center[1] + W[6]*ch.center[2] + W[7];
+        const float cz = W[8]*ch.center[0] + W[9]*ch.center[1] + W[10]*ch.center[2] + W[11];
+        const float dx = cx - cam->pos[0], dy = cy - cam->pos[1], dz = cz - cam->pos[2];
+        const float vx = dx*cam->right[0] + dy*cam->right[1] + dz*cam->right[2];
+        const float vy = dx*cam->up[0] + dy*cam->up[1] + dz*cam->up[2];
+        const float vz = dx*cam->fwd[0] + dy*cam->fwd[1] + dz*cam->fwd[2];
+        const float radius = ch.radius > 0.0f ? ch.radius : 2.0f;
+        if (vz + radius < cam->nearZ || vz - radius > cam->fogEnd) continue;
+        const float safeZ = vz > cam->nearZ ? vz : cam->nearZ;
+        const float halfW = safeZ * cam->width / (2.0f * cam->fx) + radius;
+        const float halfH = safeZ * cam->height / (2.0f * cam->fy) + radius;
+        if (fabsf(vx) > halfW || fabsf(vy) > halfH) continue;
+
         for (int p = 0; p < ch.partCount; ++p) {
             const LevelCharPart& part = level2_charparts[ch.partStart + p];
             if (part.skm < 0 || part.skm >= LEVEL2_SKM_COUNT || !g_skmState[part.skm] ||
