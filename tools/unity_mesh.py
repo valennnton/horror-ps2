@@ -101,3 +101,44 @@ def decimate(verts, subs, target_tris):
     nv = [tuple(Pa[i]) + tuple(Na[i]) + tuple(Ua[i]) for i in range(len(used))]
     ns = [list(remap[t].reshape(-1)) for t in tt]
     return nv, ns
+
+
+
+def decimate_skinned(verts, subs, skin, target_tris):
+    """Reduce malla conservando las influencias de huesos de cada vértice resultante."""
+    import numpy as np
+    nv0 = len(verts)
+    if sum(len(s) for s in subs) // 3 <= target_tris:
+        return verts, subs, skin
+    nv, ns = decimate(verts, subs, target_tris)
+    if nv is verts:
+        return verts, subs, skin
+
+    # decimate() no expone el mapa de vértices fusionados; asociamos cada salida
+    # con la influencia original más cercana en posición y UV.
+    P = np.array([v[:3] for v in verts])
+    UV = np.array([v[6:8] for v in verts])
+    cells = {}
+    for i in range(nv0):
+        key = tuple(int(round(float(x) * 40.0)) for x in P[i])
+        cells.setdefault(key, []).append(i)
+
+    newskin = []
+    for v in nv:
+        px, py, pz = v[0], v[1], v[2]
+        key = (int(round(px * 40.0)), int(round(py * 40.0)), int(round(pz * 40.0)))
+        candidates = []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    candidates.extend(cells.get((key[0]+dx, key[1]+dy, key[2]+dz), []))
+        if not candidates:
+            candidates = range(nv0)
+        best, best_d = 0, float("inf")
+        for i in candidates:
+            d = ((P[i, 0]-px)**2 + (P[i, 1]-py)**2 + (P[i, 2]-pz)**2 +
+                 0.05*((UV[i, 0]-v[6])**2 + (UV[i, 1]-v[7])**2))
+            if d < best_d:
+                best, best_d = i, d
+        newskin.append(skin[best])
+    return nv, ns, newskin
