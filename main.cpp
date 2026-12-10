@@ -497,6 +497,16 @@ int main()
         }
     }
     snprintf(line2, sizeof line2, "Modelos 3D: %d/%d", okMesh, LEVEL2_MESH_COUNT);
+
+    // Inicializar la partida y cargar primero las texturas de la zona inicial.
+    // Los PCM y SKM se cargan despues: si un archivo de audio tarda o falla,
+    // no debe impedir que el juego llegue a preparar las texturas del escenario.
+    diagScreen(&gfx, font, line1, line2, "Iniciando jugador...", "Preparando zona inicial...");
+    startSession();
+    const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
+
+    // Audio: carga posterior a las texturas iniciales para evitar que el arranque
+    // quede detenido en la etapa PCM antes de mostrar el escenario.
     for (int i = 0; i < LEVEL2_CLIP_COUNT; i++) {
         snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_clip_files[i]);
         snprintf(progress, sizeof progress, "AUDIO PCM %d/%d", i + 1, LEVEL2_CLIP_COUNT);
@@ -507,13 +517,12 @@ int main()
         }
     }
     snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
+    audioInit(AUDIO_RATE, 0);
+
+    // Modelos animados: no bloquean la primera carga de texturas.
     unsigned int skinRamUsed = 0;
     const int okSkm = loadAnimatedModels(&gfx, font, &skinRamUsed);
-    diagScreen(&gfx, font, line1, line2, line3, "Audio desactivado para prueba - continuando...");
-    audioInit(AUDIO_RATE, 0);
-    diagScreen(&gfx, font, line1, line2, line3, "Iniciando jugador...");
-    startSession();
-    const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
+
     snprintf(line1, sizeof line1, "Zona inicial: %d texturas", initialTextureCount);
     snprintf(line2, sizeof line2, "RAM modelos: %u KB", meshRamUsed / 1024);
     snprintf(line3, sizeof line3, "RAM audio: %u KB", audioRamUsed / 1024);
