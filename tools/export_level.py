@@ -46,7 +46,7 @@ def export(lv):
     comp = {}   # go pathID -> dict de componentes
     for pid, o in f.objs.items():
         c = o['cid']; r = R(f.data(pid))
-        if c in (33, 65, 64, 135, 143, 108, 114, 82, 54, 20, 23, 137):
+        if c in (33, 65, 64, 135, 143, 108, 114, 82, 54, 20, 23, 137, 111):
             go = r.pptr()[1]
             d = comp.setdefault(go, {})
             if c == 33:
@@ -61,6 +61,14 @@ def export(lv):
                     refs.append(material_textures(src).get(mid) if mid else None)
                 d['tex_refs'] = [list(x) if x else None for x in refs]
                 d['lightmap'] = dict(index=fl[3], st=[round(v, 4) for v in st])
+            elif c == 111:                                   # Animation legacy de Unity 3.5
+                r.u8(); r.align()
+                dfid, dpid = r.pptr()
+                count = r.i32()
+                if count < 0 or count > 4096: raise ValueError("cantidad de clips Animation inválida")
+                clip_refs = [r.pptr() for _ in range(count)]
+                d['anim'] = dict(default=(ext_file(f, dfid) or lv, dpid) if dpid else None,
+                                 clips=[((ext_file(f, fid) or lv), clip_id) for fid, clip_id in clip_refs if clip_id])
             elif c == 137:                                   # SkinnedMeshRenderer: se dibuja en pose de bind (sin animación)
                 fl = r.b[r.p:r.p+4]; r.p += 4; st = r.fl(4); n = r.i32()
                 refs = []
@@ -121,11 +129,13 @@ def export(lv):
                         parent=trs[tid]['father'], pos=[round(v,4) for v in p],
                         rot=[round(v,5) for v in q], scale=[round(v,4) for v in s], **d))
     tworld = {tid: world(trs, tid, cache) for tid in trs}
-    return out, comp2go, tworld
+    ttree = {tid: dict(name=gos.get(t['go'], {}).get('name', '?'), parent=t['father'],
+                       lp=t['p'], lq=t['q'], ls=t['s'], go=t['go']) for tid, t in trs.items()}
+    return out, comp2go, tworld, ttree
 
 if __name__ == '__main__':
     lv = sys.argv[1]
-    data, _c2g, _tw = export(lv)
+    data, _c2g, _tw, _tt = export(lv)
     os.makedirs('/mnt/user-data/outputs', exist_ok=True)
     json.dump(data, open(f'/mnt/user-data/outputs/{lv}.json', 'w'), indent=1)
     from collections import Counter
