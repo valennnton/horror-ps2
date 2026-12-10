@@ -1,0 +1,166 @@
+{
+  "format": "SKM1",
+  "count": 16,
+  "assets": [
+    {
+      "file": "char_1136.skm",
+      "bytes": 21524,
+      "sha256": "9be2e21b4017eb70c9604ee46787ecfbe47a361b6fa6b6070080f346768cf9f9",
+      "vertices": 558,
+      "submeshes": 1,
+      "indices": 2184,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_1178.skm",
+      "bytes": 46036,
+      "sha256": "6a4f6d452ea5ece9771657f87d3dab0604b362edb36065ac52e38b9d6e69e666",
+      "vertices": 1242,
+      "submeshes": 2,
+      "indices": 4860,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_165.skm",
+      "bytes": 44340,
+      "sha256": "3b28e6f7436e4cd10ef8dd4f143873edd4de5fdf97b07c7fc292ed5691ba67fe",
+      "vertices": 1190,
+      "submeshes": 2,
+      "indices": 4740,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_211.skm",
+      "bytes": 11116,
+      "sha256": "8b25fa413dfe676d70c3a17972ac03d9dbf9566df82557d8aea204d9ab9055cf",
+      "vertices": 269,
+      "submeshes": 1,
+      "indices": 1026,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_322.skm",
+      "bytes": 33512,
+      "sha256": "7557c2c6cbfacb9b4cf17e9d092479352a01f99906c628f367db7651dbf01b81",
+      "vertices": 100,
+      "submeshes": 1,
+      "indices": 453,
+      "bones": 31,
+      "frames": 20
+    },
+    {
+      "file": "char_331.skm",
+      "bytes": 44176,
+      "sha256": "4681fb2cad8e2a4492a5ca4639ec6a81901383eacf3ef96289796bba0ca7508f",
+      "vertices": 374,
+      "submeshes": 1,
+      "indices": 1950,
+      "bones": 31,
+      "frames": 20
+    },
+    {
+      "file": "char_451.skm",
+      "bytes": 47872,
+      "sha256": "1b6ac4b4965a0538b4871513d89a6681ee05a7254d4f7b9ca2dc4fc58471a0b6",
+      "vertices": 1293,
+      "submeshes": 2,
+      "indices": 5064,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_545.skm",
+      "bytes": 14724,
+      "sha256": "6472fdf3db2518020777507532aff3d9881c162b27035f01d7e79e8cfa70e4fe",
+      "vertices": 367,
+      "submeshes": 1,
+      "indices": 1458,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_578.skm",
+      "bytes": 37712,
+      "sha256": "cc60850e6a37bdb7878ab9afbefd5488cf1e17de02ca92afbdb327520fc50808",
+      "vertices": 205,
+      "submeshes": 1,
+      "indices": 1083,
+      "bones": 31,
+      "frames": 20
+    },
+    {
+      "file": "char_653.skm",
+      "bytes": 21524,
+      "sha256": "d55e0d581c884733362242c171e3145f07f5f1913ace607d9da873b35973b434",
+      "vertices": 558,
+      "submeshes": 1,
+      "indices": 2184,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_747.skm",
+      "bytes": 9752,
+      "sha256": "0edd55287c6c2230ab4aa3493da1667eadb8073eb84c6fcc9422d187a786ecf2",
+      "vertices": 225,
+      "submeshes": 1,
+      "indices": 960,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_758.skm",
+      "bytes": 14724,
+      "sha256": "dd14d1bb1b80fa9615f246ebe54837157d55aa037bdf3eb863d077f939388676",
+      "vertices": 367,
+      "submeshes": 1,
+      "indices": 1458,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_82.skm",
+      "bytes": 21524,
+      "sha256": "9be2e21b4017eb70c9604ee46787ecfbe47a361b6fa6b6070080f346768cf9f9",
+      "vertices": 558,
+      "submeshes": 1,
+      "indices": 2184,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_872.skm",
+      "bytes": 79560,
+      "sha256": "327c4ce55577514153a3e2dc0f98b35779dfbc6227d6d2915901dba13fa14140",
+      "vertices": 1273,
+      "submeshes": 1,
+      "indices": 7056,
+      "bones": 31,
+      "frames": 20
+    },
+    {
+      "file": "char_915.skm",
+      "bytes": 15016,
+      "sha256": "effd4e3a92135e46fc0134f0c6890e4bd60dd438fe0dd76f3e8c9daf604ccc50",
+      "vertices": 389,
+      "submeshes": 1,
+      "indices": 1296,
+      "bones": 31,
+      "frames": 1
+    },
+    {
+      "file": "char_955.skm",
+      "bytes": 9248,
+      "sha256": "daa3e18894eb63c2f11e508a6f1f92476e5ecc88c729436300d6396d3a9d0c77",
+      "vertices": 207,
+      "submeshes": 1,
+      "indices": 960,
+      "bones": 31,
+      "frames": 1
+    }
+  ]
+}
