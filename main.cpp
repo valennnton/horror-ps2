@@ -151,16 +151,23 @@ static int animatedCharReady(const LevelChar& ch)
     return 1;
 }
 
-static int animatedPlaceholderInstance(int inst)
+static unsigned char g_animatedPlaceholder[LEVEL2_MESHINST_COUNT];
+
+// Construir una vez por cuadro la máscara de instancias sustituidas por modelos
+// esqueléticos. Evita recorrer los grupos de los 5 personajes por cada instancia.
+static void rebuildAnimatedPlaceholderMask()
 {
+    memset(g_animatedPlaceholder, 0, sizeof(g_animatedPlaceholder));
     for (int ci = 0; ci < LEVEL2_CHAR_COUNT; ++ci) {
         const LevelChar& ch = level2_chars[ci];
         if (!animatedCharReady(ch) || !animatedCharVisible(ch)) continue;
         const LevelRef& ref = level2_refs[ch.ref];
-        for (int k = 0; k < ref.groupCount; ++k)
-            if (level2_group_idx[ref.groupStart + k] == inst) return 1;
+        for (int k = 0; k < ref.groupCount; ++k) {
+            const int inst = level2_group_idx[ref.groupStart + k];
+            if (inst >= 0 && inst < LEVEL2_MESHINST_COUNT)
+                g_animatedPlaceholder[inst] = 1;
+        }
     }
-    return 0;
 }
 
 static void updateAnimatedCharacterTimes(float dt)
@@ -552,6 +559,7 @@ int main()
         gfx.brightness = gameBrightness(&g_game);
 
         // 5) qué dibujar (distancia + cono de visión + presupuesto de triángulos)
+        rebuildAnimatedPlaceholderMask();
         int tris = 0;
         for (int i = 0; i < LEVEL2_MESHINST_COUNT; i++) {             // centros actuales (puertas y enemigos se mueven)
             for (int k = 0; k < 3; k++) g_cull[i].center[k] = g_game.icenter[i][k];
@@ -564,7 +572,7 @@ int main()
         for (int i = 0; i < nvis; i++) {
             const int idx = vis[i].index;
             const LevelMeshInst& m = level2_meshinst[idx];
-            if (!gameInstVisible(&g_game, idx) || !g_meshes[m.mesh].blob || animatedPlaceholderInstance(idx)) continue;
+            if (!gameInstVisible(&g_game, idx) || !g_meshes[m.mesh].blob || g_animatedPlaceholder[idx]) continue;
             const short tx[3] = { m.tex[0], m.tex[1], m.tex[2] };
             renderInstance(&g_meshes[m.mesh], tx, m.uv, g_game.ipos[idx], g_game.irot[idx], m.scale, &cam, gfxTri, &gfx);
         }
