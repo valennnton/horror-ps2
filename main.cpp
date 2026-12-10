@@ -505,23 +505,14 @@ int main()
     startSession();
     const int initialTextureCount = loadInitialZoneTextures(&gfx, font, g_pos, &okTex, &textureVramUsed);
 
-    // Audio: carga posterior a las texturas iniciales para evitar que el arranque
-    // quede detenido en la etapa PCM antes de mostrar el escenario.
-    for (int i = 0; i < LEVEL2_CLIP_COUNT; i++) {
-        snprintf(path, sizeof path, "%s%s", GAME_ROOT, level2_clip_files[i]);
-        snprintf(progress, sizeof progress, "AUDIO PCM %d/%d", i + 1, LEVEL2_CLIP_COUNT);
-        diagScreen(&gfx, font, line1, line2, progress, path);
-        if (audioLoadClip(&g_clips[i], path)) {
-            audioRamUsed += g_clips[i].frames * sizeof(short);
-            okSnd++;
-        }
-    }
-    snprintf(line3, sizeof line3, "Audio PCM: %d/%d", okSnd, LEVEL2_CLIP_COUNT);
+    // Audio y modelos esqueléticos se difieren: desde USB mass:/, leer
+    // todos los PCM/SKM en el arranque puede aparentar un cuelgue. El audio
+    // permanece desactivado (audioInit(..., 0)); los modelos usan respaldo
+    // estático hasta que implementemos streaming incremental sin bloquear.
+    memset(g_clips, 0, sizeof(g_clips));
     audioInit(AUDIO_RATE, 0);
-
-    // Modelos animados: no bloquean la primera carga de texturas.
+    const int okSkm = 0;
     unsigned int skinRamUsed = 0;
-    const int okSkm = loadAnimatedModels(&gfx, font, &skinRamUsed);
 
     snprintf(line1, sizeof line1, "Zona inicial: %d texturas", initialTextureCount);
     snprintf(line2, sizeof line2, "RAM modelos: %u KB", meshRamUsed / 1024);
